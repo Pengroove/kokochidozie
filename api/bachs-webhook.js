@@ -1,5 +1,5 @@
 import { webhooks } from '@bachs/sdk';
-import { sql, ensureTables, json } from '../lib/db.js';
+import { sql, ensureTables, json, note } from '../lib/db.js';
 import { confirmBooking, markPaid, syncPayments } from '../lib/pay.js';
 
 // Bachs calls this when a payment succeeds. The signature is checked before anything happens.
@@ -14,6 +14,7 @@ export async function POST(request) {
   await ensureTables();
   const fresh = await sql`INSERT INTO kc_webhook_events (id) VALUES (${event.id}) ON CONFLICT DO NOTHING RETURNING id`;
   if (!fresh.length) return json({ ok: true, duplicate: true });
+  await note('bachs_last', String(event.type || ''));
 
   if (/succeeded|completed|paid/i.test(String(event.type || ''))) {
     const d = event.data || {};

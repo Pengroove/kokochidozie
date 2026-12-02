@@ -1,5 +1,5 @@
 import { createHmac, timingSafeEqual } from 'node:crypto';
-import { sql, ensureTables, json } from '../lib/db.js';
+import { sql, ensureTables, json, note } from '../lib/db.js';
 import { sendOnce } from '../lib/email.js';
 
 // Cal.com calls this when someone books, moves or cancels their call time.
@@ -13,7 +13,7 @@ export async function POST(request) {
   }
   let body;
   try { body = JSON.parse(raw); } catch { return json({ error: 'bad json' }, 400); }
-  if (body.triggerEvent === 'PING') return json({ ok: true });
+  if (body.triggerEvent === 'PING') { await note('cal_last', 'PING'); return json({ ok: true }); }
   const p = body.payload || {};
   const ev = String(body.triggerEvent || '');
   await ensureTables();
@@ -28,7 +28,8 @@ export async function POST(request) {
                         ORDER BY (call_at IS NULL) DESC, paid_at DESC LIMIT 1`;
     id = r[0]?.id || null;
   }
-  if (!id) return json({ ok: true, matched: false });
+  await note('cal_last', ev);
+  if (!id) { await note('cal_unmatched', `${ev}: ${emails.join(', ') || 'no email'}`); return json({ ok: true, matched: false }); }
 
   if (ev === 'BOOKING_CANCELLED') {
     await sql`UPDATE kc_bookings SET call_at = NULL, stage = 'paid', emails = emails - 'scheduled' - 'remind_day' - 'remind_morning' WHERE id = ${id}`;

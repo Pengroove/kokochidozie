@@ -1,4 +1,4 @@
-import { sql, ensureTables, json } from '../lib/db.js';
+import { sql, ensureTables, json, note } from '../lib/db.js';
 import { sendOnce, emailsOn } from '../lib/email.js';
 import { syncPayments } from '../lib/pay.js';
 
@@ -24,5 +24,6 @@ export async function GET(request) {
   for (const [kind, q] of due) {
     for (const r of await q) if (await sendOnce(r.id, kind)) sent[kind] = (sent[kind] || 0) + 1;
   }
+  await note('cron_hourly', JSON.stringify(sent));
   return json({ ok: true, sent });
 }

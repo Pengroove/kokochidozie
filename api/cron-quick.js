@@ -1,4 +1,4 @@
-import { sql, ensureTables, json } from '../lib/db.js';
+import { sql, ensureTables, json, note } from '../lib/db.js';
 import { sendOnce, sendLeadOnce, sendWelcome, emailsOn, abGroup, AB_MINUTES } from '../lib/email.js';
 import { syncPayments, confirmBooking } from '../lib/pay.js';
 
@@ -47,5 +47,6 @@ export async function GET(request) {
   const fresh = await sql`SELECT vid FROM kc_popup WHERE email IS NOT NULL AND welcome_at IS NULL AND unsubscribed_at IS NULL
     AND email_at > now() - interval '1 hour' LIMIT 20`;
   for (const p of fresh) if (await sendWelcome(p.vid)) add('welcome');
+  await note('cron_quick', JSON.stringify(sent));
   return json({ ok: true, sent });
 }

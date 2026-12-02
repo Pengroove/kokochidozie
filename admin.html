@@ -40,7 +40,7 @@ header{background:#BFE1FF;border-bottom:2px solid #17183B;position:sticky;top:0;
 .brand b{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;font-size:30px;line-height:1}
 .brand span{font-size:14px;font-weight:700;color:#3A3C66}
 .tabs{display:flex;gap:8px;flex-wrap:wrap}
-.tab{min-height:42px;padding:0 16px;border-radius:999px;border:2px solid #17183B;background:#FFFFFF;color:#17183B;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.tab{min-height:40px;padding:0 13px;font-size:15px;border-radius:999px;border:2px solid #17183B;background:#FFFFFF;color:#17183B;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
 .tab[aria-selected=true]{background:#2E45F5;color:#FFFFFF;box-shadow:3px 3px 0 #17183B}
 .livedot{width:9px;height:9px;border-radius:50%;background:#1FA463;animation:pulse 1.6s ease infinite;flex:none}
 .tab .count{background:#DDF56B;color:#17183B;border:1.5px solid #17183B;border-radius:999px;padding:0 7px;font-size:13px;line-height:1.5}
@@ -156,6 +156,37 @@ h2.title{font-size:clamp(30px,3.4vw,40px);line-height:1.05;margin:0 0 4px}
 .sw{display:inline-flex;border:2px solid #17183B;border-radius:999px;overflow:hidden;background:#FFFFFF;margin:0 0 14px}
 .sw button{border:0;background:none;padding:7px 14px;font-weight:700;cursor:pointer;color:#17183B}
 .sw button[aria-pressed="true"]{background:#17183B;color:#FFFFFF}
+.swn:empty{display:none}.swn{background:#DDF56B;color:#17183B;border:1.5px solid #17183B;border-radius:999px;padding:0 6px;font-size:12px;margin-left:4px}
+#bsw{flex-wrap:wrap}
+.cgroup{margin:0 0 22px}.ch{font-size:18px;margin:0 0 4px;display:flex;align-items:center;gap:8px}.cn{background:#FFFFFF;border:1.5px solid #17183B;border-radius:999px;padding:0 8px;font-size:13px}
+.chint{margin:0 0 10px;color:#3A3C66;font-size:14px}
+.cgroup.urgent .ccard{border-color:#E0457B;box-shadow:4px 4px 0 #E0457B}
+.ccard{background:#FFFFFF;border:2px solid #17183B;border-radius:16px;padding:14px 16px;margin:0 0 12px;box-shadow:4px 4px 0 #17183B;max-width:640px}
+.cname{font-weight:800;font-size:18px}.cmeta{color:#3A3C66;font-size:14px}
+.cwhen{margin:10px 0;font-weight:700;background:#DDF56B;border:1.5px solid #17183B;border-radius:10px;padding:6px 10px;display:inline-block}
+.cwhen.none{background:#FFE8F4}
+.cact{display:flex;gap:8px;flex-wrap:wrap;margin:2px 0 8px}
+.cbtn{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border:2px solid #17183B;border-radius:999px;background:#FFFFFF;color:#17183B;font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
+.cbtn.main{background:#2E45F5;color:#FFFFFF}
+.cfold{border-top:1.5px solid #E3E5F2;padding-top:6px;margin-top:6px}.cfold summary{cursor:pointer;font-weight:700;font-size:14px;min-height:34px;display:flex;align-items:center}
+.cfold textarea{width:100%;font-size:16px;border:2px solid #17183B;border-radius:10px;padding:8px 10px;min-height:64px;margin:8px 0}
+.cmove{display:flex;align-items:center;gap:8px;font-size:14px;margin-top:10px}.cmove select{font-size:15px;border:2px solid #17183B;border-radius:10px;padding:6px 8px;background:#FFFFFF}
+.pastc{margin-top:8px}.pastc>summary{cursor:pointer;font-weight:800;font-size:16px;margin-bottom:10px}
+.steps{list-style:none;margin:6px 0 4px;padding:0}.steps li{display:flex;gap:10px;align-items:flex-start;padding:5px 0}
+.steps .dot{flex:none;width:22px;height:22px;border-radius:999px;border:2px solid #9A9CB8;display:grid;place-items:center;font-size:13px;font-weight:800;margin-top:1px}
+.steps li.ok .dot{background:#DDF56B;border-color:#17183B}
+.steps b{display:block;font-size:14px}.steps small{color:#3A3C66;font-size:13px}.steps li:not(.ok) b{color:#5A5C80}
+.hrow{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1.5px solid #E3E5F2}.hrow:last-child{border-bottom:0}
+.hdot{flex:none;width:28px;height:28px;border-radius:999px;border:2px solid #17183B;display:grid;place-items:center;font-weight:800}
+.hrow.ok .hdot{background:#DDF56B}.hrow.bad .hdot{background:#FF8AD0}.hrow.warn .hdot{background:#FFD66B}.hrow.wait .hdot{background:#EEF5FF}
+.hrow b{display:block}.hrow small{color:#3A3C66;font-size:14px}
+.jcard{border:2px solid #17183B;border-radius:12px;padding:8px 12px;margin:0 0 8px}.jcard summary{cursor:pointer;display:flex;gap:10px;align-items:center;flex-wrap:wrap;min-height:34px}
+.jmeta{color:#3A3C66;font-size:14px}.jcount{margin-left:auto;font-size:13px;font-weight:700;background:#EEF5FF;border:1.5px solid #17183B;border-radius:999px;padding:0 8px}
+.flow{margin-bottom:10px}.frow{display:grid;grid-template-columns:1fr auto 110px;gap:10px;align-items:center;padding:8px 0;border-bottom:1.5px solid #E3E5F2}
+.frow b{display:block;font-size:15px}.frow small{color:#3A3C66;font-size:13px}.fnum{text-align:right}.fnum b{font-size:18px}.flast{font-size:13px;color:#3A3C66;text-align:right}
+.mrow{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1.5px solid #E3E5F2}.mrow b{display:block;font-size:15px}.mrow small{color:#3A3C66;font-size:13px;overflow-wrap:anywhere}
+.mtags{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}.tag{font-size:12px;border:1.5px solid #17183B;border-radius:999px;padding:0 7px;background:#DDF56B}.tag.bad{background:#FF8AD0}.mtime{font-size:13px;color:#3A3C66;white-space:nowrap}
+@media (max-width:760px){.frow{grid-template-columns:1fr auto}.flast{grid-column:1/-1;text-align:left}}
 .bnav{display:none}
 .bi{display:none}
 @media (max-width:760px){
@@ -167,7 +198,7 @@ header .tabs{display:none}
 .seg button{padding-left:9px;padding-right:9px}
 .bar{padding-top:8px;padding-bottom:8px}
 .brand b{font-size:26px}
-.bnav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:20;background:#FFFFFF;border-top:2px solid #17183B;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+.bnav{display:grid;grid-template-columns:repeat(6,1fr);position:fixed;left:0;right:0;bottom:0;z-index:20;background:#FFFFFF;border-top:2px solid #17183B;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
 .bnav button{border:0;background:none;font:inherit;font-size:11px;font-weight:700;color:#3A3C66;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 0;cursor:pointer;position:relative}
 .bnav .i{display:block}
 .bnav button[aria-selected="true"] .i{stroke-width:2.4}
@@ -196,10 +227,10 @@ main.wrap{padding-bottom:90px}
 <div class="tabs" role="tablist">
 <button class="tab" role="tab" data-tab="home" aria-selected="true">Home</button>
 <button class="tab" role="tab" data-tab="overview" aria-selected="false">Overview</button>
-<button class="tab" role="tab" data-tab="behaviour" aria-selected="false">Behaviour</button>
 <button class="tab" role="tab" data-tab="subscribers" aria-selected="false">Subscribers</button>
 <button class="tab" role="tab" data-tab="live" aria-selected="false"><span class="livedot" aria-hidden="true"></span>Live <span class="count" id="livecount">0</span></button>
-<button class="tab" role="tab" data-tab="bookings" aria-selected="false">Bookings <span class="count" id="bookcount">0</span></button>
+<button class="tab" role="tab" data-tab="bookings" aria-selected="false">Clients <span class="count" id="bookcount">0</span></button>
+<button class="tab" role="tab" data-tab="auto" aria-selected="false">Automations</button>
 </div>
 <div class="right">
 <div class="seg" id="range" role="group" aria-label="Date range">
@@ -305,16 +336,12 @@ main.wrap{padding-bottom:90px}
 </div>
 
 <div id="tab-bookings" class="hidden">
-<h2 class="serif title">Bookings <span class="it">board</span></h2>
-<p class="lead">Move each booking along with the dropdown. Moving it to "Call done" sends the thank-you email and sets the 30-day check-in.</p>
+<h2 class="serif title"><span class="it">Clients</span></h2>
 <p class="warn hidden" id="emailoff">Automatic emails are off until Resend is connected.</p>
-<div class="panel" style="margin:0 0 18px"><h3 class="serif">Test <span class="it">payments</span></h3><p class="sub">Checks that Bachs can open a checkout. If it can't, this shows the exact reason.</p><button type="button" id="payTest" class="wa" style="cursor:pointer;background:#DDF56B">Test payments</button><p id="payMsg" class="sub" style="margin-top:8px;white-space:pre-line"></p></div>
-<div class="panel" style="margin:0 0 18px"><h3 class="serif">Test the <span class="it">emails</span></h3><p class="sub">Sends one sample of every email (15 in total, numbered in order) to the address below. Takes about 15 seconds.</p>
-<form id="testform" style="display:flex;gap:10px;flex-wrap:wrap"><input id="testto" type="email" required placeholder="you@email.com" style="flex:1;min-width:200px;padding:10px 12px;border:2px solid #17183B;border-radius:10px;font:inherit"><button type="submit" style="padding:10px 18px;border:2px solid #17183B;border-radius:999px;background:#FF8AD0;font:inherit;font-weight:700;cursor:pointer">Send all test emails</button></form>
-<p id="testmsg" class="sub" style="margin-top:8px"></p></div>
-<div class="board" id="board"></div>
-<div class="panel" style="margin-top:18px"><h3 class="serif"><span class="it">Reviews</span></h3><p class="sub">Clients leave these through the "Leave a review" link in your review-request email (or share <b>kokochidozie.com/review</b> yourself). Nothing shows on your site until you approve it.</p><div id="revs"></div></div>
-<div class="panel" style="margin-top:18px"><h3 class="serif">Didn't <span class="it">finish</span></h3><p class="sub" id="abSum">People who started booking but didn't pay. Follow-ups go out by themselves: the first after 5 or 15 minutes (a timing test, results below), the second after 12 hours, and a personal note from you after 2 days. They stop as soon as someone pays.</p>
+<div class="sw" role="group" id="bsw"><button type="button" data-bv="clients" aria-pressed="true">Paid <span class="swn" id="bswC"></span></button><button type="button" data-bv="unfinished" aria-pressed="false">Didn't finish <span class="swn" id="bswU"></span></button><button type="button" data-bv="reviews" aria-pressed="false">Reviews <span class="swn" id="bswR"></span></button></div>
+<div id="bv-clients"><div id="board"></div></div>
+<div id="bv-unfinished" class="hidden">
+<div class="panel" ><h3 class="serif">Didn't <span class="it">finish</span></h3><p class="sub" id="abSum">People who started booking but didn't pay. Follow-ups go out by themselves: the first after 5 or 15 minutes (a timing test, results below), the second after 12 hours, and a personal note from you after 2 days. They stop as soon as someone pays.</p>
 <div class="abtot"><div class="abt big"><b>Didn't finish</b><span id="abN">0</span><small>people</small></div><div class="abt big lime"><b>You'd have made</b><span id="abV">₦0</span><small>if they had paid</small></div></div>
 <div class="abtest" id="abtest"></div>
 <p style="margin:14px 0 0"><button type="button" id="fuAll" class="wa" style="cursor:pointer;background:#FF8AD0">Send follow-up to everyone who hasn't had one</button> <span id="fuMsg" class="more"></span></p>
@@ -322,10 +349,29 @@ main.wrap{padding-bottom:90px}
 <h4 class="abh">Got to payment, didn't pay</h4><div id="unpaid"></div>
 <h4 class="abh">Started the form, didn't submit</h4><div id="abforms"></div></div>
 </div>
+<div id="bv-reviews" class="hidden">
+<div class="panel" ><h3 class="serif"><span class="it">Reviews</span></h3><p class="sub">Clients leave these through the "Leave a review" link in your review-request email (or share <b>kokochidozie.com/review</b> yourself). Nothing shows on your site until you approve it.</p><div id="revs"></div></div>
+</div>
+</div>
+
+<div id="tab-auto" class="hidden">
+<h2 class="serif title"><span class="it">Automations</span></h2>
+<p class="lead">Everything that runs by itself, and proof that it ran.</p>
+<div class="panel"><h3 class="serif">Is it all <span class="it">running?</span></h3><div id="health"></div></div>
+<div class="panel" style="margin-top:18px"><h3 class="serif">Each client's <span class="it">emails</span></h3><p class="sub">Everyone who paid, and where they are in the flow. ✓ means it went out.</p><div id="journeys"></div></div>
+<div class="panel" style="margin-top:18px"><h3 class="serif">The <span class="it">flows</span></h3><p class="sub" id="flowsub">How many of each email went out in this period.</p><div id="flows"></div></div>
+<div class="panel" style="margin-top:18px"><h3 class="serif">Latest emails <span class="it">sent</span></h3><p class="sub">Newest first. "Opened" needs open tracking switched on in Resend.</p><div id="recentmail"></div></div>
+<h3 class="serif" style="margin:26px 0 10px;font-size:24px">Tests</h3>
+<div class="panel" style="margin:0 0 18px"><h3 class="serif">Test <span class="it">payments</span></h3><p class="sub">Checks that Bachs can open a checkout. If it can't, this shows the exact reason.</p><button type="button" id="payTest" class="wa" style="cursor:pointer;background:#DDF56B">Test payments</button><p id="payMsg" class="sub" style="margin-top:8px;white-space:pre-line"></p></div>
+<div class="panel" style="margin:0 0 18px"><h3 class="serif">Test the <span class="it">emails</span></h3><p class="sub">Sends one sample of every email (15 in total, numbered in order) to the address below. Takes about 15 seconds.</p>
+<form id="testform" style="display:flex;gap:10px;flex-wrap:wrap"><input id="testto" type="email" required placeholder="you@email.com" style="flex:1;min-width:200px;padding:10px 12px;border:2px solid #17183B;border-radius:10px;font:inherit"><button type="submit" style="padding:10px 18px;border:2px solid #17183B;border-radius:999px;background:#FF8AD0;font:inherit;font-weight:700;cursor:pointer">Send all test emails</button></form>
+<p id="testmsg" class="sub" style="margin-top:8px"></p></div>
+</div>
 </main>
 <nav class="bnav" aria-label="Sections">
 <button data-tab="home" aria-selected="true"><svg class="i" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-6h4v6"/></svg>Home</button>
-<button data-tab="bookings" aria-selected="false"><svg class="i" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/><path d="m9 14.5 2 2 4-4"/></svg>Bookings<span class="badge hidden" id="nb_book"></span></button>
+<button data-tab="bookings" aria-selected="false"><svg class="i" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/><path d="m9 14.5 2 2 4-4"/></svg>Clients<span class="badge hidden" id="nb_book"></span></button>
+<button data-tab="auto" aria-selected="false"><svg class="i" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Flows<span class="badge hidden" id="nb_auto"></span></button>
 <button data-tab="subscribers" aria-selected="false"><svg class="i" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.3-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.8a3.5 3.5 0 0 1 0 6.4M18.5 14.8c1.7.8 2.8 2.5 3 5.2"/></svg>People</button>
 <button data-tab="overview" aria-selected="false"><svg class="i" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Stats</button>
 <button data-tab="live" aria-selected="false"><svg class="i" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2.5" fill="currentColor"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4M4.9 4.9a10 10 0 0 0 0 14.2M19.1 4.9a10 10 0 0 1 0 14.2"/></svg>Live<span class="badge hidden" id="nb_live"></span></button>
@@ -538,6 +584,7 @@ main.wrap{padding-bottom:90px}
   function renderReviews(d) {
     const box = $('revs'); box.replaceChildren();
     const rs = d.reviews || [];
+    $('bswR').textContent = rs.filter((v) => v.status !== 'approved' && v.status !== 'hidden').length || '';
     if (!rs.length) { box.append(el('p', 'empty', 'No reviews yet.')); return; }
     rs.forEach((v) => {
       const r = el('div', 'urow');
@@ -558,40 +605,94 @@ main.wrap{padding-bottom:90px}
   async function update(id, body) { await api('/api/admin-booking', { method: 'POST', body: JSON.stringify({ id, ...body }) }); }
   const STAGES = [['paid', 'Paid · waiting for a time'], ['scheduled', 'Call booked'], ['audit_done', 'Audit done'], ['support', 'Call done · check-in at 30 days'], ['closed', 'Closed']];
   const ELABEL = { paid: 'Payment email', scheduled: 'Booking + questions', remind_day: 'Day-before reminder', remind_morning: 'Morning reminder', after_call: 'Thank-you', review: 'Review ask', support_ending: '30-day check-in', abandon_1: 'Follow-up 1', abandon_2: 'Follow-up 2', abandon_3: 'Personal note', form_1: 'Follow-up 1', form_2: 'Follow-up 2', form_3: 'Personal note' };
+  const H = 36e5, D = 864e5;
+  const dayOf = (d) => new Date(d).toLocaleDateString('en-GB', { timeZone: 'Africa/Lagos', weekday: 'short', day: 'numeric', month: 'short' });
+  const since = (d) => { const m = Math.round((Date.now() - new Date(d)) / 60000); return m < 1 ? 'just now' : m < 60 ? m + ' min ago' : m < 1440 ? Math.round(m / 60) + ' h ago' : Math.round(m / 1440) === 1 ? '1 day ago' : Math.round(m / 1440) + ' days ago'; };
+  // Every email a paying client gets, in order: sent (with time) or what it's waiting for.
+  function journey(b) {
+    const e = b.emails || {}, now = Date.now(), call = b.call_at ? new Date(b.call_at).getTime() : null, done = b.call_done_at ? new Date(b.call_done_at).getTime() : null;
+    const s = [];
+    const add = (k, label, wait) => s.push(e[k] ? { k, label, ok: true, at: e[k] } : { k, label, ok: false, wait });
+    add('paid', 'Payment received', 'Sending now');
+    add('scheduled', 'Booking confirmed', call ? 'Sending now' : 'Waiting for them to pick a time in Cal');
+    if (!done || e.remind_day) add('remind_day', 'Day-before reminder', !call ? 'After they pick a time' : call < now + 3 * H ? 'Skipped, booked too close to the call' : (call - 26 * H <= now ? 'Goes out within the hour' : 'Goes out ' + fmt(call - 26 * H)));
+    if (!done || e.remind_morning) add('remind_morning', 'Morning-of reminder', !call ? 'After they pick a time' : call < now ? 'Skipped' : 'Goes out ' + dayOf(call) + ', from 7am');
+    add('after_call', 'Thank-you after the call', done ? 'Sending now' : 'When you tap "Mark call done"');
+    add('review', 'Review request', done ? 'Goes out ' + dayOf(done + 3 * D) : '3 days after the call');
+    if (b.product !== 'chat') add('support_ending', '30-day check-in', done ? 'Goes out ' + dayOf(done + 30 * D) : '30 days after the call');
+    return s;
+  }
+  function stepList(b) {
+    const ul = el('ul', 'steps');
+    journey(b).forEach((x) => {
+      const li = el('li', x.ok ? 'ok' : ''); li.append(el('span', 'dot', x.ok ? '✓' : ''));
+      const t = el('div'); t.append(el('b', null, x.label)); t.append(el('small', null, x.ok ? 'Sent ' + fmt(x.at) : x.wait)); li.append(t); ul.append(li);
+    });
+    return ul;
+  }
   function renderBoard(d) {
     $('emailoff').classList.toggle('hidden', !!d.emailsOn);
-    const list = d.bookings.filter((b) => b.status === 'paid');
+    const list = d.bookings.filter((b) => b.status === 'paid'), now = Date.now();
+    const st = (b) => b.stage || 'paid';
+    const past = list.filter((b) => ['support', 'closed'].includes(st(b)));
+    const active = list.filter((b) => !past.includes(b));
+    const toMark = active.filter((b) => b.call_at && new Date(b.call_at).getTime() + 30 * 60000 < now);
+    const upcoming = active.filter((b) => b.call_at && !toMark.includes(b)).sort((x, y) => new Date(x.call_at) - new Date(y.call_at));
+    const noTime = active.filter((b) => !b.call_at);
+    $('bswC').textContent = active.length || '';
     const board = $('board'); board.replaceChildren();
-    STAGES.forEach(([key, label]) => {
-      const items = list.filter((b) => (b.stage || 'paid') === key);
-      const col = el('div', 'col'); const h = el('h4', null, label); h.append(el('span', null, String(items.length))); col.append(h);
-      if (!items.length) col.append(el('p', 'empty', 'None'));
-      items.forEach((b) => {
-        const c = el('div', 'card');
-        c.append(el('div', 'nm', b.name || ''));
-        c.append(el('div', 'br', [b.product === 'chat' ? '15-min chat' : '1-hour consultation', b.brand, b.source ? 'via ' + b.source : ''].filter(Boolean).join(' · ')));
-        if (b.call_at) c.append(el('div', 'when', 'Call: ' + fmt(b.call_at)));
-        const ct = el('div', 'contact'); ct.append(el('div', null, b.email || ''));
-        if (b.phone) { const a = el('a', null, b.phone + ' (WhatsApp)'); a.href = waLink(b.phone); a.target = '_blank'; a.rel = 'noopener'; ct.append(a); }
-        c.append(ct);
-        if (b.website || b.notes) { const dt = el('details'); dt.append(el('summary', null, 'What they told you')); dt.append(el('div', 'more', [b.website, b.notes].filter(Boolean).join('\n'))); c.append(dt); }
-        const sel = el('select'); sel.setAttribute('aria-label', 'Move ' + (b.name || 'booking'));
-        STAGES.forEach(([k, l]) => { const o = el('option', null, l); o.value = k; if ((b.stage || 'paid') === k) o.selected = true; sel.append(o); });
-        sel.addEventListener('change', async () => {
-          if (sel.value === 'support' && !confirm('Mark the call as done? This sends the thank-you email and sets the 30-day check-in.')) { sel.value = b.stage || 'paid'; return; }
-          try { await update(b.id, { stage: sel.value }); loadMain(); } catch (e) { alert(e.message); }
-        });
-        c.append(sel);
-        const ta = el('textarea'); ta.placeholder = 'Your notes'; ta.value = b.admin_notes || ''; ta.setAttribute('aria-label', 'Notes for ' + (b.name || 'booking')); c.append(ta);
-        const sv = el('button', 'btn plain small', 'Save notes'); sv.type = 'button';
-        sv.addEventListener('click', async () => { try { await update(b.id, { admin_notes: ta.value }); sv.textContent = 'Saved'; setTimeout(() => { sv.textContent = 'Save notes'; }, 1500); } catch (e) { alert(e.message); } });
-        c.append(sv);
-        const sent = Object.keys(b.emails || {});
-        if (sent.length) { const ch = el('div', 'chips'); sent.forEach((k) => ch.append(el('span', 'chip', '✓ ' + (ELABEL[k] || k)))); c.append(ch); }
-        col.append(c);
-      });
-      board.append(col);
+    const group = (title, hint, items, cls) => {
+      if (!items.length) return;
+      const g = el('section', 'cgroup ' + (cls || '')); const h = el('h3', 'ch', title); h.append(el('span', 'cn', String(items.length))); g.append(h);
+      if (hint) g.append(el('p', 'chint', hint));
+      items.forEach((b) => g.append(clientCard(b))); board.append(g);
+    };
+    group('Mark these calls done', 'The call time has passed. Tap "Mark call done" so the thank-you email goes out.', toMark, 'urgent');
+    group('Upcoming calls', null, upcoming);
+    group('Paid, no time picked yet', 'They paid but haven\'t chosen a time in Cal. A quick WhatsApp usually sorts it.', noTime, 'warnish');
+    if (!active.length) board.append(el('p', 'done', 'Nothing to do. No upcoming calls right now.'));
+    if (past.length) {
+      const dt = el('details', 'pastc'); dt.append(el('summary', null, 'Past clients (' + past.length + ')'));
+      past.forEach((b) => dt.append(clientCard(b))); board.append(dt);
+    }
+  }
+  function clientCard(b) {
+    const c = el('article', 'ccard'); const st = b.stage || 'paid', now = Date.now();
+    const top = el('div', 'ctop'); const who = el('div'); who.append(el('div', 'cname', b.name || b.email || 'No name'));
+    who.append(el('div', 'cmeta', [b.product === 'chat' ? '15-min chat' : '1-hour consultation', naira(b.amount), b.brand].filter(Boolean).join(' · ')));
+    top.append(who); c.append(top);
+    const when = el('div', 'cwhen ' + (b.call_at ? '' : 'none'));
+    when.textContent = b.call_at ? (new Date(b.call_at) < now ? 'Call was ' : 'Call: ') + fmt(b.call_at) : 'No time picked yet · paid ' + since(b.paid_at || b.created_at);
+    c.append(when);
+    const act = el('div', 'cact');
+    if (!['support', 'closed'].includes(st)) {
+      if (b.call_at && new Date(b.call_at).getTime() < now) {
+        const m = el('button', 'cbtn main', 'Mark call done'); m.type = 'button';
+        m.onclick = async () => { if (!confirm('Mark the call with ' + (b.name || 'this client') + ' as done? This sends the thank-you email.')) return; m.disabled = true; m.textContent = 'Saving…'; try { await update(b.id, { stage: 'support' }); loadMain(); } catch (e) { m.disabled = false; m.textContent = 'Mark call done'; alert(e.message); } };
+        act.append(m);
+      }
+    }
+    if (b.phone) { const w = el('a', 'cbtn', 'WhatsApp'); w.href = waLink(b.phone); w.target = '_blank'; w.rel = 'noopener'; act.append(w); }
+    if (b.email) { const m = el('a', 'cbtn', 'Email'); m.href = 'mailto:' + b.email; act.append(m); }
+    c.append(act);
+    const sent = journey(b).filter((x) => x.ok).length, all = journey(b).length, next = journey(b).find((x) => !x.ok);
+    const em = el('details', 'cfold'); em.append(el('summary', null, 'Emails: ' + sent + ' of ' + all + ' sent' + (next ? ' · next: ' + next.label.toLowerCase() : ''))); em.append(stepList(b)); c.append(em);
+    const more = el('details', 'cfold'); more.append(el('summary', null, 'Details & notes'));
+    const info = el('div', 'more', [b.email, b.phone, b.website, b.notes].filter(Boolean).join('\n')); more.append(info);
+    const ta = el('textarea'); ta.placeholder = 'Your notes'; ta.value = b.admin_notes || ''; ta.setAttribute('aria-label', 'Notes for ' + (b.name || 'booking')); more.append(ta);
+    const sv = el('button', 'cbtn', 'Save notes'); sv.type = 'button';
+    sv.addEventListener('click', async () => { try { await update(b.id, { admin_notes: ta.value }); sv.textContent = 'Saved'; setTimeout(() => { sv.textContent = 'Save notes'; }, 1500); } catch (e) { alert(e.message); } });
+    more.append(sv);
+    const lab = el('label', 'cmove', 'Move to '); const sel = el('select'); sel.setAttribute('aria-label', 'Move ' + (b.name || 'booking'));
+    STAGES.forEach(([k, l]) => { const o = el('option', null, l); o.value = k; if (st === k) o.selected = true; sel.append(o); });
+    sel.addEventListener('change', async () => {
+      if (sel.value === 'support' && !confirm('Mark the call as done? This sends the thank-you email.')) { sel.value = st; return; }
+      try { await update(b.id, { stage: sel.value }); loadMain(); } catch (e) { alert(e.message); }
     });
+    lab.append(sel); more.append(lab); c.append(more);
+    return c;
+  }
+  function renderBoardRest(d) {
     const WHY = { price: 'The price', timing: 'Not the right time', payment: "The payment didn't work", unsure: "Not sure it's right for me", looking: 'Just looking for now', other: 'Something else' };
     const said = {}; (d.reasons || []).forEach((x) => { said[x.kind + ':' + x.ref] = x; });
     const saidChip = (key, a) => { const x = said[key]; if (!x) return; a.append(el('span', 'said', 'Said: ' + (WHY[x.reason] || x.reason))); if (x.note) a.append(el('div', 'more', '“' + x.note + '”')); };
@@ -646,7 +747,7 @@ main.wrap{padding-bottom:90px}
     bars($('whyStop'), Object.entries(st).filter(([, n]) => n).map(([name, n]) => ({ name, n })));
     if (!(forms.length + unpaid.length)) $('whyStop').replaceChildren(el('p', 'empty', 'Nobody so far.'));
     const value = unpaid.reduce((t, b) => t + Number(b.amount || 0), 0) + forms.reduce((t, l) => t + (l.product === 'chat' ? 30000 : 100000), 0);
-    $('abN').textContent = unpaid.length + forms.length; $('abV').textContent = naira(value);
+    $('abN').textContent = unpaid.length + forms.length; $('bswU').textContent = (unpaid.length + forms.length) || ''; $('abV').textContent = naira(value);
     $('abSum').textContent = 'People who started booking but did not pay. Follow-ups go out by themselves: the first after 5 or 15 minutes (a timing test, results below), the second after 12 hours, and a personal note from you after 2 days. They stop as soon as someone pays.';
   }
 
@@ -714,8 +815,66 @@ main.wrap{padding-bottom:90px}
     const nb = $('nb_book'); const nAct = waiting.length + pendRev.length; nb.textContent = nAct; nb.classList.toggle('hidden', !nAct);
   }
 
+  const FLOWS = [
+    ['After someone pays', [['paid', 'Payment received', 'Right after they pay'], ['scheduled', 'Booking confirmed', 'When they pick a time in Cal'], ['remind_day', 'Day-before reminder', 'About a day before the call'], ['remind_morning', 'Morning-of reminder', 'Morning of the call, from 7am'], ['after_call', 'Thank-you after the call', 'When you tap "Mark call done"'], ['review', 'Review request', '3 days after the call'], ['support_ending', '30-day check-in', '30 days after a consultation']]],
+    ['Got to payment, didn\'t pay', [['abandon_1', 'Follow-up 1', 'After 5 or 15 minutes'], ['abandon_2', 'Follow-up 2', 'After 12 hours'], ['abandon_3', 'Personal note', 'After 2 days']]],
+    ['Started the form, didn\'t finish', [['form_1', 'Follow-up 1', 'After 5 or 15 minutes'], ['form_2', 'Follow-up 2', 'After 12 hours'], ['form_3', 'Personal note', 'After 2 days']]],
+    ['Popup sign-ups (welcome)', [['welcome_brand', 'Runs a brand', 'Right after they sign up'], ['welcome_marketer', 'Marketer', 'Right after they sign up'], ['welcome_building', 'Building something', 'Right after they sign up'], ['welcome_nosy', 'Just nosy', 'Right after they sign up']]]
+  ];
+  const KLABEL = Object.fromEntries(FLOWS.flatMap(([, st]) => st.map(([k, l]) => [k, l])));
+  async function loadAuto() {
+    try { renderAuto(await api('/api/admin-auto?days=' + days)); }
+    catch (e) { if (e.message === 'Wrong password') logout('Wrong password.'); }
+  }
+  function renderAuto(a) {
+    const m = a.meta || {}, mins = (k) => m[k] ? (Date.now() - new Date(m[k].at)) / 60000 : null;
+    const rows = [];
+    rows.push(a.emailsOn ? ['ok', 'Emails can send', 'Resend is connected.'] : ['bad', 'Emails are off', 'Resend is not connected, so nothing sends.']);
+    const hr = mins('cron_hourly');
+    rows.push(hr == null ? ['wait', 'Hourly job', 'Reminders, review requests, check-ins and payment sync. First check-in shows within the hour.'] : hr < 90 ? ['ok', 'Hourly job is running', 'Reminders, review requests, check-ins and payment sync. Last ran ' + since(m.cron_hourly.at) + '.'] : ['bad', 'Hourly job stopped', 'Last ran ' + since(m.cron_hourly.at) + '. Reminders won\'t go out until it runs again.']);
+    const q = mins('cron_quick');
+    rows.push(q == null ? ['wait', '5-minute job', 'Follow-ups and welcome emails. First check-in shows within a few minutes.'] : q < 20 ? ['ok', '5-minute job is running', 'Follow-ups and welcome emails. Last ran ' + since(m.cron_quick.at) + '.'] : ['bad', '5-minute job stopped', 'Last ran ' + since(m.cron_quick.at) + '. Follow-ups won\'t go out until it runs again.']);
+    rows.push(m.cal_last ? ['ok', 'Cal.com is connected', 'Last heard from Cal ' + since(m.cal_last.at) + (m.cal_last.value && m.cal_last.value !== 'PING' ? ' (' + m.cal_last.value.replace('BOOKING_', '').toLowerCase() + ' booking).' : ' (ping test).')] : ['wait', 'Cal.com', 'Connected (your ping test passed). This updates after the next booking.']);
+    if (m.cal_unmatched && mins('cal_unmatched') < 7 * 1440) rows.push(['warn', 'A Cal booking didn\'t match a payment', m.cal_unmatched.value + ' (' + since(m.cal_unmatched.at) + '). They may have booked with a different email from the one they paid with. Check Clients.']);
+    rows.push(m.bachs_last ? ['ok', 'Bachs payments are coming in', 'Last payment message ' + since(m.bachs_last.at) + '. The hourly job also double-checks Bachs.'] : ['ok', 'Bachs payments', 'Checked every hour by the payment sync.']);
+    rows.push(m.email_fail && mins('email_fail') < 7 * 1440 ? ['bad', 'An email failed to send', m.email_fail.value + ' (' + since(m.email_fail.at) + '). It will try again on the next run.'] : ['ok', 'No failed emails', 'Nothing failed in the last 7 days.']);
+    const hb = $('health'); hb.replaceChildren();
+    let bad = 0;
+    rows.forEach(([lvl, t, sub]) => { if (lvl === 'bad') bad++; const r = el('div', 'hrow ' + lvl); r.append(el('span', 'hdot', lvl === 'ok' ? '✓' : lvl === 'bad' ? '!' : lvl === 'warn' ? '!' : '…')); const x = el('div'); x.append(el('b', null, t)); x.append(el('small', null, sub)); r.append(x); hb.append(r); });
+    const nb = $('nb_auto'); nb.textContent = bad ? '!' : ''; nb.classList.toggle('hidden', !bad);
+    // Journeys
+    const jb = $('journeys'); jb.replaceChildren();
+    if (!a.journeys.length) jb.append(el('p', 'empty', 'Nobody has paid in this period yet.'));
+    a.journeys.forEach((b) => {
+      const d = el('details', 'jcard'); const sm = el('summary');
+      const j = journey(b), sent = j.filter((x) => x.ok).length;
+      sm.append(el('b', null, b.name || b.email)); sm.append(el('span', 'jmeta', (b.product === 'chat' ? '15-min chat' : 'Consultation') + ' · paid ' + dayOf(b.paid_at)));
+      sm.append(el('span', 'jcount', sent + '/' + j.length + ' sent')); d.append(sm); d.append(stepList(b)); jb.append(d);
+    });
+    // Flows
+    const fb = $('flows'); fb.replaceChildren();
+    $('flowsub').textContent = 'How many of each email went out in the last ' + (days === 1 ? '24 hours' : days + ' days') + '.';
+    FLOWS.forEach(([name, steps]) => {
+      const g = el('div', 'flow'); g.append(el('h4', 'abh', name));
+      steps.forEach(([k, l, when]) => {
+        const s = (a.steps || {})[k] || { sent: 0, opened: 0 }; const last = (a.last || {})[k];
+        const r = el('div', 'frow'); const x = el('div'); x.append(el('b', null, l)); x.append(el('small', null, when)); r.append(x);
+        const n = el('div', 'fnum'); n.append(el('b', null, String(s.sent))); n.append(el('small', null, s.sent ? 'sent · ' + s.opened + ' opened' : 'sent')); r.append(n);
+        r.append(el('div', 'flast', last ? 'Last ' + since(last) : 'Not sent yet')); g.append(r);
+      });
+      fb.append(g);
+    });
+    // Recent
+    const rb = $('recentmail'); rb.replaceChildren();
+    if (!a.recent.length) rb.append(el('p', 'empty', 'No emails yet.'));
+    a.recent.forEach((e) => {
+      const r = el('div', 'mrow'); const x = el('div'); x.append(el('b', null, KLABEL[e.kind] || e.kind)); x.append(el('small', null, (e.name ? e.name + ' · ' : '') + e.to_email)); r.append(x);
+      const tg = el('div', 'mtags'); if (e.bounced_at) tg.append(el('span', 'tag bad', 'Bounced')); else { if (e.opened_at) tg.append(el('span', 'tag', 'Opened')); if (e.clicked_at) tg.append(el('span', 'tag', 'Clicked')); }
+      tg.append(el('span', 'mtime', since(e.sent_at))); r.append(tg); rb.append(r);
+    });
+  }
   async function loadMain() {
-    try { const d = await api('/api/admin?days=' + days); renderOverview(d); renderPopup(d); renderBehaviour(d); renderBoard(d); renderReviews(d); renderSubs(d); renderEmailStats(d); renderHome(d); }
+    try { const d = await api('/api/admin?days=' + days); renderOverview(d); renderPopup(d); renderBehaviour(d); renderBoard(d); renderBoardRest(d); renderReviews(d); renderSubs(d); renderEmailStats(d); renderHome(d); loadAuto(); }
     catch (e) { if (e.message === 'Wrong password') logout('Wrong password.'); }
   }
   async function loadLive() {
@@ -725,10 +884,11 @@ main.wrap{padding-bottom:90px}
   function startLive() { clearInterval(liveTimer); loadLive(); liveTimer = setInterval(() => { if (document.visibilityState === 'visible') loadLive(); }, 10000); }
   function show(t) {
     const navKey = t === 'behaviour' ? 'overview' : t;
-    document.querySelectorAll('.tab').forEach((b) => b.setAttribute('aria-selected', b.dataset.tab === t ? 'true' : 'false'));
+    document.querySelectorAll('.tab').forEach((b) => b.setAttribute('aria-selected', b.dataset.tab === navKey ? 'true' : 'false'));
     document.querySelectorAll('.bnav button').forEach((b) => b.setAttribute('aria-selected', b.dataset.tab === navKey ? 'true' : 'false'));
-    ['home', 'overview', 'behaviour', 'subscribers', 'live', 'bookings'].forEach((k) => $('tab-' + k).classList.toggle('hidden', k !== t));
-    $('range').classList.toggle('hidden', !['home', 'overview', 'behaviour', 'subscribers'].includes(t));
+    ['home', 'overview', 'behaviour', 'subscribers', 'live', 'bookings', 'auto'].forEach((k) => $('tab-' + k).classList.toggle('hidden', k !== t));
+    $('range').classList.toggle('hidden', !['home', 'overview', 'behaviour', 'subscribers', 'auto'].includes(t));
+    if (t === 'auto') loadAuto();
     window.scrollTo(0, 0);
     try { history.replaceState(null, '', '#' + t); } catch (e) {}
   }
@@ -738,7 +898,7 @@ main.wrap{padding-bottom:90px}
   }
   function enter() {
     $('login').classList.add('hidden'); $('dash').classList.remove('hidden');
-    const h = (location.hash || '').slice(1); show(['overview', 'behaviour', 'subscribers', 'live', 'bookings'].includes(h) ? h : 'home');
+    const h = (location.hash || '').slice(1); show(['overview', 'behaviour', 'subscribers', 'live', 'bookings', 'auto'].includes(h) ? h : 'home');
     loadMain(); startLive();
   }
 
@@ -748,6 +908,10 @@ main.wrap{padding-bottom:90px}
     catch (x) { $('lerr').textContent = x.message === 'Wrong password' ? 'Wrong password.' : x.message; }
   });
   document.querySelectorAll('.tab, .bnav button').forEach((b) => b.addEventListener('click', () => show(b.dataset.tab)));
+  document.querySelectorAll('[data-bv]').forEach((b) => b.addEventListener('click', () => {
+    document.querySelectorAll('[data-bv]').forEach((x) => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+    ['clients', 'unfinished', 'reviews'].forEach((k) => $('bv-' + k).classList.toggle('hidden', k !== b.dataset.bv));
+  }));
   document.querySelectorAll('[data-sw]').forEach((b) => b.addEventListener('click', () => show(b.dataset.sw)));
   document.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', () => show(b.dataset.go)));
   $('range').addEventListener('click', (e) => {
