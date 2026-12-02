@@ -121,6 +121,13 @@ footer{padding-bottom:90px}
 .rcard .rs{color:#FFB800;font-size:16px;letter-spacing:1px}
 .rcard p{margin:4px 0 8px;font-size:15px;color:#17183B}
 .rcard b{font-size:14px}.rcard small{display:block;color:#3A3C66;font-size:13px}
+.why{background:#FFFFFF;border:2px dashed #17183B;border-radius:18px;padding:14px 16px;margin:0 0 4px}
+.why.hidden,.whyok.hidden{display:none}
+.hero .why{margin:0 0 18px}
+.why b{font-size:17px}.why p{margin:4px 0 10px;font-size:15px;color:#3A3C66}
+.whyc{display:flex;flex-wrap:wrap;gap:8px}
+.whyc button{font:inherit;font-size:14px;font-weight:700;color:#17183B;background:#FFFFFF;border:2px solid #17183B;border-radius:999px;padding:6px 12px;cursor:pointer}
+.whyc button[aria-pressed="true"]{background:#DDF56B}
 .hero{position:relative}
 .tip{position:absolute;left:0;right:0;margin-top:10px;background:#17183B;color:#FFFFFF;border-radius:14px;padding:10px 14px;font-size:14px;line-height:1.45;opacity:0;transform:translateY(-6px);transition:opacity .25s,transform .25s;pointer-events:none;z-index:5}
 .tip.on{opacity:1;transform:none}
@@ -137,6 +144,12 @@ footer{padding-bottom:90px}
 </div></header>
 <main class="wrap grid">
 <section class="hero">
+<div class="why hidden" id="why" role="region" aria-label="What stopped you">
+<b>Changed your mind? No worries.</b>
+<p>What stopped you? One tap helps me make this better.</p>
+<div class="whyc" id="whyc"></div>
+<p class="whyok hidden" id="whyok">Thanks for telling me. You can try again any time below.</p>
+</div>
 <span class="hand note">pick what suits you</span>
 <h1 class="serif">Book a <span class="it">call</span></h1>
 <p class="lede">Pick one, fill in your details, and choose your time after paying.</p>
@@ -232,6 +245,22 @@ footer{padding-bottom:90px}
     tipTimer = setTimeout(() => t.classList.remove('on'), 3500);
   }
   document.querySelectorAll('.oc').forEach((b) => b.addEventListener('click', () => { pick(b.dataset.k, true); show(''); tip(b.dataset.k); }));
+  // Back from the payment page without paying: ask why, with one tap.
+  const backRef = new URLSearchParams(location.search).get('back') || '';
+  if (/^kc_[a-f0-9]{20}$/.test(backRef)) {
+    const R = { price: 'The price', timing: 'Not the right time', payment: "The payment didn't work", unsure: "Not sure it's right for me", looking: 'Just looking for now', other: 'Something else' };
+    $('why').classList.remove('hidden');
+    Object.entries(R).forEach(([k, label]) => {
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = label; b.setAttribute('aria-pressed', 'false');
+      b.onclick = () => {
+        document.querySelectorAll('#whyc button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+        fetch('/api/why', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ kind: 'booking', ref: backRef, reason: k, via: 'page' }) }).catch(() => {});
+        $('whyok').classList.remove('hidden');
+      };
+      $('whyc').append(b);
+    });
+    try { history.replaceState(null, '', location.pathname); } catch (e) {}
+  }
   const q = new URLSearchParams(location.search).get('call');
   pick(q === 'chat' || /\/chat\/?$/.test(location.pathname) ? 'chat' : 'consult', false);
 

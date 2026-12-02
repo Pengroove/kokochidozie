@@ -86,6 +86,11 @@ h2.title{font-size:clamp(30px,3.4vw,40px);line-height:1.05;margin:0 0 4px}
 .subhead{grid-template-columns:repeat(4,minmax(0,1fr))}
 .st{display:inline-block;border:1.5px solid #17183B;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:800;margin-left:6px}
 .st.ok{background:#DDF56B}.st.no{background:#FFFFFF}.st.off{background:#E4E5EE;color:#5A5C80}
+.whybox{border:2px solid #17183B;border-radius:16px;padding:12px 14px;margin-top:14px;background:#FFFFFF}
+.whygrid{gap:14px;margin:0}
+.wh{display:block;font-size:14px;margin:4px 0 6px}
+.said{display:inline-block;background:#FFD3EC;border:1.5px solid #17183B;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:800;margin:4px 6px 0 0}
+.stop{display:inline-block;background:#E9F3FF;border:1.5px solid #17183B;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:700;margin:4px 6px 0 0}
 .abtot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
 .abt.big span{font-size:clamp(20px,6vw,30px);overflow-wrap:anywhere}
 .abt.lime{background:#DDF56B}
@@ -313,6 +318,7 @@ main.wrap{padding-bottom:90px}
 <div class="abtot"><div class="abt big"><b>Didn't finish</b><span id="abN">0</span><small>people</small></div><div class="abt big lime"><b>You'd have made</b><span id="abV">₦0</span><small>if they had paid</small></div></div>
 <div class="abtest" id="abtest"></div>
 <p style="margin:14px 0 0"><button type="button" id="fuAll" class="wa" style="cursor:pointer;background:#FF8AD0">Send follow-up to everyone who hasn't had one</button> <span id="fuMsg" class="more"></span></p>
+<div class="whybox"><h4 class="abh" style="margin-top:6px">Why they didn't book</h4><p class="more" style="margin:0 0 8px">What people told you (one tap from the follow-up email, or when they back out of payment), and where everyone else stopped.</p><div class="grid2 whygrid"><div><b class="wh">What they said</b><div id="whySaid"></div></div><div><b class="wh">Where they stopped</b><div id="whyStop"></div></div></div></div>
 <h4 class="abh">Got to payment, didn't pay</h4><div id="unpaid"></div>
 <h4 class="abh">Started the form, didn't submit</h4><div id="abforms"></div></div>
 </div>
@@ -586,12 +592,17 @@ main.wrap{padding-bottom:90px}
       });
       board.append(col);
     });
+    const WHY = { price: 'The price', timing: 'Not the right time', payment: "The payment didn't work", unsure: "Not sure it's right for me", looking: 'Just looking for now', other: 'Something else' };
+    const said = {}; (d.reasons || []).forEach((x) => { said[x.kind + ':' + x.ref] = x; });
+    const saidChip = (key, a) => { const x = said[key]; if (!x) return; a.append(el('span', 'said', 'Said: ' + (WHY[x.reason] || x.reason))); if (x.note) a.append(el('div', 'more', '“' + x.note + '”')); };
+    const payStop = (b) => b.pay_issue ? 'Payment ' + (['cancelled', 'canceled'].includes(b.pay_issue) ? 'cancelled' : b.pay_issue === 'expired' ? 'timed out' : 'failed') + ' at Bachs' : 'Opened payment, never paid';
+    const formStop = (l) => { const got = [['name', 'name'], ['email', 'email'], ['phone', 'WhatsApp'], ['brand', 'brand'], ['topics', 'topics']].filter(([k]) => l[k]).map(([, n]) => n); return 'Left the form after: ' + (got.join(', ') || 'nothing'); };
     const box = $('unpaid'); box.replaceChildren();
     const unpaid = d.bookings.filter((b) => b.status !== 'paid');
     if (!unpaid.length) box.append(el('p', 'empty', 'Nobody so far.'));
     unpaid.forEach((b) => {
       const r = el('div', 'urow');
-      const a = el('div'); const nm = el('div', 'nm', (b.name || '') + (b.brand ? ' · ' + b.brand : '')); nm.append(el('span', 'price', (b.product === 'chat' ? '15-min chat · ' : '1-hour consultation · ') + naira(b.amount))); a.append(nm); const es = Object.keys(b.emails || {}).filter((k) => k.startsWith('abandon')); if (es.length) a.append(el('div', 'more', '✓ ' + es.map((k) => ELABEL[k]).join(' · ') + ' sent')); a.append(el('div', 'more', fmt(b.created_at) + (b.source ? ' · via ' + b.source : ''))); r.append(a);
+      const a = el('div'); const nm = el('div', 'nm', (b.name || '') + (b.brand ? ' · ' + b.brand : '')); nm.append(el('span', 'price', (b.product === 'chat' ? '15-min chat · ' : '1-hour consultation · ') + naira(b.amount))); a.append(nm); a.append(el('span', 'stop', payStop(b))); saidChip('booking:' + b.id, a); const es = Object.keys(b.emails || {}).filter((k) => k.startsWith('abandon')); if (es.length) a.append(el('div', 'more', '✓ ' + es.map((k) => ELABEL[k]).join(' · ') + ' sent')); a.append(el('div', 'more', fmt(b.created_at) + (b.source ? ' · via ' + b.source : ''))); r.append(a);
       r.append(el('div', 'uc more', [b.email, b.phone].filter(Boolean).join('\n')));
       const act = el('div'); act.style.display = 'flex'; act.style.gap = '8px'; act.style.flexWrap = 'wrap';
       if (b.phone) { const w = el('a', 'wa', 'WhatsApp'); w.href = waLink(b.phone); w.target = '_blank'; w.rel = 'noopener'; act.append(w); }
@@ -611,6 +622,7 @@ main.wrap{padding-bottom:90px}
       const r = el('div', 'urow');
       const a = el('div'); const nm = el('div', 'nm', (l.name || 'No name yet') + (l.brand ? ' · ' + l.brand : ''));
       nm.append(el('span', 'price', (l.product === 'chat' ? '15-min chat · ₦30,000' : '1-hour consultation · ₦100,000'))); a.append(nm);
+      a.append(el('span', 'stop', formStop(l))); saidChip('lead:' + l.vid, a);
       a.append(el('div', 'more', fmt(l.updated_at) + (l.source ? ' · via ' + l.source : '') + (l.topics ? ' · ' + l.topics : '')));
       const es = Object.keys(l.emails || {}); if (es.length) a.append(el('div', 'more', '✓ ' + es.map((k) => ELABEL[k]).join(' · ') + ' sent'));
       r.append(a);
@@ -627,6 +639,12 @@ main.wrap{padding-bottom:90px}
       const g = ab[k], t = el('div', 'abt'); t.append(el('b', '', label)); t.append(el('span', '', g.sent ? pct(g.booked, g.sent) : '–'));
       t.append(el('small', '', g.booked + ' booked out of ' + g.sent + ' emailed')); abBox.append(t);
     });
+    const sc = {}; Object.values(said).forEach((x) => { sc[x.reason] = (sc[x.reason] || 0) + 1; });
+    bars($('whySaid'), Object.entries(sc).sort((a, b) => b[1] - a[1]).map(([k, n]) => ({ name: WHY[k] || k, n })));
+    if (!Object.keys(sc).length) $('whySaid').replaceChildren(el('p', 'empty', 'No answers yet. They come from the 12-hour follow-up email and the booking page.'));
+    const st = { 'Left the form': forms.length, 'Opened payment, never paid': unpaid.filter((b) => !b.pay_issue).length, 'Payment failed or cancelled at Bachs': unpaid.filter((b) => b.pay_issue).length };
+    bars($('whyStop'), Object.entries(st).filter(([, n]) => n).map(([name, n]) => ({ name, n })));
+    if (!(forms.length + unpaid.length)) $('whyStop').replaceChildren(el('p', 'empty', 'Nobody so far.'));
     const value = unpaid.reduce((t, b) => t + Number(b.amount || 0), 0) + forms.reduce((t, l) => t + (l.product === 'chat' ? 30000 : 100000), 0);
     $('abN').textContent = unpaid.length + forms.length; $('abV').textContent = naira(value);
     $('abSum').textContent = 'People who started booking but did not pay. Follow-ups go out by themselves: the first after 5 or 15 minutes (a timing test, results below), the second after 12 hours, and a personal note from you after 2 days. They stop as soon as someone pays.';

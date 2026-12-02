@@ -44,7 +44,7 @@ export async function POST(request) {
       pricing: { currency: CURRENCY, amount: PRICE },
       customer: { email, name },
       success_url: `${SITE}/booked?ref=${id}`,
-      cancel_url: `${SITE}${P.page}`,
+      cancel_url: `${SITE}${P.page}?back=${id}`,
       reference: id,
       metadata: { booking_id: id, product: P.name, source }
     }, { idempotencyKey: id });

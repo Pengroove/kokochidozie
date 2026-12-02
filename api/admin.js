@@ -20,7 +20,7 @@ export async function GET(request) {
         FROM kc_bookings WHERE status = 'paid' AND paid_at > now() - make_interval(days => ${days}) GROUP BY source`,
     sql`SELECT to_char(date_trunc('day', ts), 'YYYY-MM-DD') AS day, count(*)::int AS visits
         FROM kc_visits WHERE ts > now() - make_interval(days => ${days}) GROUP BY 1 ORDER BY 1`,
-    sql`SELECT id, created_at, paid_at, name, email, phone, brand, website, notes, source, amount, currency, status, product,
+    sql`SELECT id, created_at, paid_at, name, email, phone, brand, website, notes, source, amount, currency, status, product, pay_issue,
                stage, call_at, call_done_at, admin_notes, emails
         FROM kc_bookings ORDER BY created_at DESC LIMIT 100`,
     sql`SELECT kind, count(DISTINCT vid)::int AS n FROM kc_events WHERE ts > now() - make_interval(days => ${days}) GROUP BY kind`,
@@ -38,6 +38,9 @@ export async function GET(request) {
     WHERE booking_id IS NULL AND updated_at > now() - make_interval(days => ${W})
       AND NOT EXISTS (SELECT 1 FROM kc_bookings b WHERE (lower(b.email) = lower(l.email) OR b.phone = l.phone) AND b.created_at > l.created_at - interval '1 day')
     ORDER BY updated_at DESC LIMIT 100`;
+  // Why people didn't finish: their own answers (email links, booking page) by reason, newest per person.
+  const reasons = await sql`SELECT DISTINCT ON (kind, ref) kind, ref, reason, note, via, at FROM kc_reasons
+    WHERE at > now() - make_interval(days => ${W}) ORDER BY kind, ref, at DESC`;
   // Timing test results: everyone who got a first follow-up, by group, and whether they went on to pay.
   const followed = await sql`
     SELECT b.id AS key, b.email, (b.emails->>'abandon_1')::timestamptz AS at FROM kc_bookings b WHERE b.emails ? 'abandon_1'
@@ -78,5 +81,5 @@ export async function GET(request) {
   return json({ days, totals: visits[0], bySource, booked, daily, bookings: recent, places,
     funnel: { consult: f.consult || 0, form: f.form || 0, checkout: f.checkout || 0 }, emailsOn: emailsOn(),
     popup: { ...popStats[0], answers: popAnswers, emails: popEmails }, sync,
-    abandonedForms, payHealth, abTest, reviews, emailStats, welcomeOpens, emailTracking: Boolean(process.env.RESEND_WEBHOOK_SECRET), engage: { ...eng[0], reach, clicks, devices, returning: returning[0], pages } });
+    abandonedForms, reasons, payHealth, abTest, reviews, emailStats, welcomeOpens, emailTracking: Boolean(process.env.RESEND_WEBHOOK_SECRET), engage: { ...eng[0], reach, clicks, devices, returning: returning[0], pages } });
 }

@@ -22,7 +22,7 @@ export async function GET(request) {
       pricing: { currency: 'NGN', amount: P.price },
       customer: { email: b.email, name: b.name },
       success_url: `${SITE}/booked?ref=${id}`,
-      cancel_url: `${SITE}${P.page}`,
+      cancel_url: `${SITE}${P.page}?back=${id}`,
       reference: id,
       metadata: { booking_id: id, product: P.name, source: b.source || 'Email', resumed: 'yes' }
     }, { idempotencyKey: id + '-resume-' + Math.floor(Date.now() / 36e5) });
