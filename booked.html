@@ -81,7 +81,16 @@ p{color:#3A3C66;margin:0 0 22px}
     else { view('pending'); timer = setTimeout(() => { tries = 0; check(); }, 30000); }
   }
   $('again').addEventListener('click', () => { clearTimeout(timer); tries = 0; view('checking'); check(); });
-  if (/^kc_[a-f0-9]{20}$/.test(ref)) check(); else view('pending');
+  // Paid through a Bachs payment link: Bachs sends them here with ?call=chat or ?call=consult (no booking ref).
+  const call = new URLSearchParams(location.search).get('call');
+  if (/^kc_[a-f0-9]{20}$/.test(ref)) check();
+  else if (call === 'chat' || call === 'consult') {
+    const chat = call === 'chat';
+    $('cal').href = chat ? 'https://cal.com/kokochidozie/30min' : 'https://cal.com/kokochidozie/1hourconsultation';
+    $('aftertxt').textContent = (chat ? 'After you pick a time, you will get a calendar invite with the call link.' : "After you pick a time, I'll look through your brand before the call.") + ' Please book with the same email you paid with.';
+    view('paid'); if (window.kcStage) window.kcStage('booked');
+  }
+  else view('pending');
 }
 </script>
 <script src="/t.js" defer></script>
