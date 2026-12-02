@@ -1,6 +1,6 @@
 import { Bachs } from '@bachs/sdk';
 import { randomUUID } from 'node:crypto';
-import { sql, ensureTables, json, clean } from '../lib/db.js';
+import { sql, ensureTables, json, clean, note } from '../lib/db.js';
 import { PRODUCTS } from '../lib/products.js';
 
 const CURRENCY = 'NGN';
@@ -36,7 +36,7 @@ export async function POST(request) {
     }
     // The fixed payment link is for the consultation price only, so the chat can't fall back to it.
     const fallback = () => kind === 'consult' ? json({ url: PAYMENT_LINK }) : json({ error: 'Payment is not available right now. Please try again in a few minutes.' }, 503);
-    if (!process.env.BACHS_SECRET_KEY) return fallback();
+    if (!process.env.BACHS_SECRET_KEY) { await note('checkout_error', 'BACHS_SECRET_KEY is missing in Vercel'); return fallback(); }
     const bachs = new Bachs({ apiKey: process.env.BACHS_SECRET_KEY });
     const session = await bachs.checkoutSessions.create({
       pricing: { currency: CURRENCY, amount: PRICE },
@@ -47,9 +47,11 @@ export async function POST(request) {
       metadata: { booking_id: id, product: P.name, source }
     }, { idempotencyKey: id });
     await sql`UPDATE kc_bookings SET checkout_id = ${session.checkout_id} WHERE id = ${id}`;
+    await note('checkout_ok', id);
     return json({ url: session.checkout_url });
   } catch (e) {
     console.error('checkout failed', e?.statusCode, e?.errorCode, e?.message);
+    await note('checkout_error', [e?.statusCode, e?.errorCode, e?.message].filter(Boolean).join(' · ') || String(e));
     if (kind !== 'consult') return json({ error: 'Payment is not available right now. Please try again in a few minutes.' }, 503);
     return json({ url: PAYMENT_LINK });
   }

@@ -300,6 +300,7 @@ main.wrap{padding-bottom:90px}
 <h2 class="serif title">Bookings <span class="it">board</span></h2>
 <p class="lead">Move each booking along with the dropdown. Moving it to "Call done" sends the thank-you email and sets the 30-day check-in.</p>
 <p class="warn hidden" id="emailoff">Automatic emails are off until Resend is connected.</p>
+<div class="panel" style="margin:0 0 18px"><h3 class="serif">Test <span class="it">payments</span></h3><p class="sub">Checks that Bachs can open a checkout. If it can't, this shows the exact reason.</p><button type="button" id="payTest" class="wa" style="cursor:pointer;background:#DDF56B">Test payments</button><p id="payMsg" class="sub" style="margin-top:8px;white-space:pre-line"></p></div>
 <div class="panel" style="margin:0 0 18px"><h3 class="serif">Test the <span class="it">emails</span></h3><p class="sub">Sends one sample of every email (15 in total, numbered in order) to the address below. Takes about 15 seconds.</p>
 <form id="testform" style="display:flex;gap:10px;flex-wrap:wrap"><input id="testto" type="email" required placeholder="you@email.com" style="flex:1;min-width:200px;padding:10px 12px;border:2px solid #17183B;border-radius:10px;font:inherit"><button type="submit" style="padding:10px 18px;border:2px solid #17183B;border-radius:999px;background:#FF8AD0;font:inherit;font-weight:700;cursor:pointer">Send all test emails</button></form>
 <p id="testmsg" class="sub" style="margin-top:8px"></p></div>
@@ -515,6 +516,16 @@ main.wrap{padding-bottom:90px}
     b.disabled = false; loadMain();
   });
 
+  $('payTest').addEventListener('click', async () => {
+    const m = $('payMsg'); m.textContent = 'Checking…';
+    try {
+      const r = await fetch('/api/admin-paycheck', { method: 'POST', headers: { authorization: 'Bearer ' + pw } });
+      const j = await r.json();
+      m.textContent = j.ok ? '✓ Payments are working. Bachs opened a test checkout (' + j.keyMode + ' key).'
+        : '✗ Payments are NOT working.\nReason: ' + (j.problem || 'unknown') + '\nKey: ' + (j.keySet ? j.keyMode + ' key is set' : 'missing');
+    } catch (e) { m.textContent = 'Could not run the check.'; }
+  });
+
   function renderReviews(d) {
     const box = $('revs'); box.replaceChildren();
     const rs = d.reviews || [];
@@ -656,6 +667,8 @@ main.wrap{padding-bottom:90px}
     $('h_sub').textContent = subs.length; $('h_sub_s').textContent = '+' + newSubs + ' in this period';
     // Things that need Koko, most urgent first.
     const T = [];
+    const ph = d.payHealth || {}, pe = ph.checkout_error, pok = ph.checkout_ok;
+    if (pe && (!pok || new Date(pe.at) > new Date(pok.at))) T.push(['!', '#FF6A2B', 'Payments may not be working', 'Last error ' + fmt(pe.at) + ': ' + String(pe.value).slice(0, 90), 'bookings']);
     const paid = d.bookings.filter((b) => b.status === 'paid');
     const waiting = paid.filter((b) => (b.stage || 'paid') === 'paid');
     const upcoming = paid.filter((b) => b.call_at && new Date(b.call_at) > new Date() && ['scheduled', 'audit_done'].includes(b.stage)).sort((a, b) => new Date(a.call_at) - new Date(b.call_at));
