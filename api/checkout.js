@@ -7,6 +7,8 @@ const CURRENCY = 'NGN';
 const SITE = 'https://www.kokochidozie.com';
 // Backup: Koko's fixed Bachs payment link, used if the API key is missing or Bachs's API fails.
 const PAYMENT_LINK = 'https://checkout.bachs.io/pay/pl_de48d327e899';
+// Backup link for the ₦30,000 15-minute chat.
+const CHAT_LINK = 'https://checkout.bachs.io/pay/pl_0838c6c636da';
 
 // Saves the booking as pending, then opens a Bachs checkout for it.
 export async function POST(request) {
@@ -34,8 +36,8 @@ export async function POST(request) {
       await sql`INSERT INTO kc_events (vid, kind) VALUES (${vid}, 'checkout') ON CONFLICT DO NOTHING`;
       await sql`UPDATE kc_live SET stage = 'payment', last_seen = now() WHERE vid = ${vid}`;
     }
-    // The fixed payment link is for the consultation price only, so the chat can't fall back to it.
-    const fallback = () => kind === 'consult' ? json({ url: PAYMENT_LINK }) : json({ error: 'Payment is not available right now. Please try again in a few minutes.' }, 503);
+    // Each call has its own fixed Bachs payment link to fall back on.
+    const fallback = () => json({ url: kind === 'chat' ? CHAT_LINK : PAYMENT_LINK });
     if (!process.env.BACHS_SECRET_KEY) { await note('checkout_error', 'BACHS_SECRET_KEY is missing in Vercel'); return fallback(); }
     const bachs = new Bachs({ apiKey: process.env.BACHS_SECRET_KEY });
     const session = await bachs.checkoutSessions.create({
@@ -52,7 +54,6 @@ export async function POST(request) {
   } catch (e) {
     console.error('checkout failed', e?.statusCode, e?.errorCode, e?.message);
     await note('checkout_error', [e?.statusCode, e?.errorCode, e?.message].filter(Boolean).join(' · ') || String(e));
-    if (kind !== 'consult') return json({ error: 'Payment is not available right now. Please try again in a few minutes.' }, 503);
-    return json({ url: PAYMENT_LINK });
+    return json({ url: kind === 'chat' ? CHAT_LINK : PAYMENT_LINK });
   }
 }
