@@ -187,6 +187,7 @@ h2.title{font-size:clamp(30px,3.4vw,40px);line-height:1.05;margin:0 0 4px}
 .mrow{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1.5px solid #E3E5F2}.mrow b{display:block;font-size:15px}.mrow small{color:#3A3C66;font-size:13px;overflow-wrap:anywhere}
 .mtags{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}.tag{font-size:12px;border:1.5px solid #17183B;border-radius:999px;padding:0 7px;background:#DDF56B}.tag.bad{background:#FF8AD0}.mtime{font-size:13px;color:#3A3C66;white-space:nowrap}
 @media (max-width:760px){.frow{grid-template-columns:1fr auto}.flast{grid-column:1/-1;text-align:left}}
+.enqrow{margin:6px 0}.enqrow small{display:block;color:#5A5C80;font-size:13px}.enqrow span{overflow-wrap:anywhere}
 .bnav{display:none}
 .bi{display:none}
 @media (max-width:760px){
@@ -338,7 +339,7 @@ main.wrap{padding-bottom:90px}
 <div id="tab-bookings" class="hidden">
 <h2 class="serif title"><span class="it">Clients</span></h2>
 <p class="warn hidden" id="emailoff">Automatic emails are off until Resend is connected.</p>
-<div class="sw" role="group" id="bsw"><button type="button" data-bv="clients" aria-pressed="true">Paid <span class="swn" id="bswC"></span></button><button type="button" data-bv="unfinished" aria-pressed="false">Didn't finish <span class="swn" id="bswU"></span></button><button type="button" data-bv="reviews" aria-pressed="false">Reviews <span class="swn" id="bswR"></span></button></div>
+<div class="sw" role="group" id="bsw"><button type="button" data-bv="clients" aria-pressed="true">Paid <span class="swn" id="bswC"></span></button><button type="button" data-bv="unfinished" aria-pressed="false">Didn't finish <span class="swn" id="bswU"></span></button><button type="button" data-bv="reviews" aria-pressed="false">Reviews <span class="swn" id="bswR"></span></button><button type="button" data-bv="enquiries" aria-pressed="false">Website enquiries <span class="swn" id="bswE"></span></button></div>
 <div id="bv-clients"><div id="board"></div></div>
 <div id="bv-unfinished" class="hidden">
 <div class="panel" ><h3 class="serif">Didn't <span class="it">finish</span></h3><p class="sub" id="abSum">People who started booking but didn't pay. Follow-ups go out by themselves: the first after 5 or 15 minutes (a timing test, results below), the second after 12 hours, and a personal note from you after 2 days. They stop as soon as someone pays.</p>
@@ -349,6 +350,7 @@ main.wrap{padding-bottom:90px}
 <h4 class="abh">Got to payment, didn't pay</h4><div id="unpaid"></div>
 <h4 class="abh">Started the form, didn't submit</h4><div id="abforms"></div></div>
 </div>
+<div id="bv-enquiries" class="hidden"><p class="sub">People who filled the form on <a href="/ecommerce" target="_blank">kokochidozie.com/ecommerce</a>. Newest first.</p><div id="enq"></div></div>
 <div id="bv-reviews" class="hidden">
 <div class="panel" ><h3 class="serif"><span class="it">Reviews</span></h3><p class="sub">Clients leave these through the "Leave a review" link in your review-request email (or share <b>kokochidozie.com/review</b> yourself). Nothing shows on your site until you approve it.</p><div id="revs"></div></div>
 </div>
@@ -822,6 +824,28 @@ main.wrap{padding-bottom:90px}
     ['Popup sign-ups (welcome)', [['welcome_brand', 'Runs a brand', 'Right after they sign up'], ['welcome_marketer', 'Marketer', 'Right after they sign up'], ['welcome_building', 'Building something', 'Right after they sign up'], ['welcome_nosy', 'Just nosy', 'Right after they sign up']]]
   ];
   const KLABEL = Object.fromEntries(FLOWS.flatMap(([, st]) => st.map(([k, l]) => [k, l])));
+  async function loadEnq() {
+    let d; try { d = await api('/api/apply'); } catch { return; }
+    const box = $('enq'); box.replaceChildren();
+    const recent = d.items.filter((x) => Date.now() - new Date(x.created_at) < 7 * 864e5).length;
+    $('bswE').textContent = recent || '';
+    if (!d.items.length) { box.append(el('p', 'empty', 'No enquiries yet.')); return; }
+    d.items.forEach((x) => {
+      const a = x.answers || {}; const c = el('article', 'ccard');
+      c.append(el('div', 'cname', (a.business || '') + (a.name ? ' · ' + a.name : '')));
+      c.append(el('div', 'cmeta', fmt(x.created_at) + (x.source ? ' · via ' + x.source : '')));
+      c.append(el('div', 'cwhen', (a.budget || '') + ' · ' + (a.start || '')));
+      const act = el('div', 'cact');
+      if (a.phone) { const w = el('a', 'cbtn main', 'WhatsApp'); w.href = waLink(a.phone); w.target = '_blank'; w.rel = 'noopener'; act.append(w); }
+      if (a.email) { const m = el('a', 'cbtn', 'Email'); m.href = 'mailto:' + a.email; act.append(m); }
+      c.append(act);
+      const dt = el('details', 'cfold'); dt.open = true; dt.append(el('summary', null, 'Their answers'));
+      [['Email', a.email], ['Phone', a.phone], ['Social / what they sell', a.social], ['How customers order', a.orders + (a.orders_other ? ': ' + a.orders_other : '')], ['Wants', (a.wants || []).join(', ')], ['Email platform', a.platform + (a.platform_other ? ': ' + a.platform_other : '')], ['Email list', a.list]].forEach(([k, v]) => {
+        if (!v) return; const r = el('p', 'enqrow'); r.append(el('small', null, k)); r.append(el('span', null, v)); dt.append(r);
+      });
+      c.append(dt); box.append(c);
+    });
+  }
   async function loadAuto() {
     try { renderAuto(await api('/api/admin-auto?days=' + days)); }
     catch (e) { if (e.message === 'Wrong password') logout('Wrong password.'); }
@@ -874,7 +898,7 @@ main.wrap{padding-bottom:90px}
     });
   }
   async function loadMain() {
-    try { const d = await api('/api/admin?days=' + days); renderOverview(d); renderPopup(d); renderBehaviour(d); renderBoard(d); renderBoardRest(d); renderReviews(d); renderSubs(d); renderEmailStats(d); renderHome(d); loadAuto(); }
+    try { const d = await api('/api/admin?days=' + days); renderOverview(d); renderPopup(d); renderBehaviour(d); renderBoard(d); renderBoardRest(d); renderReviews(d); renderSubs(d); renderEmailStats(d); renderHome(d); loadAuto(); loadEnq(); }
     catch (e) { if (e.message === 'Wrong password') logout('Wrong password.'); }
   }
   async function loadLive() {
@@ -910,7 +934,7 @@ main.wrap{padding-bottom:90px}
   document.querySelectorAll('.tab, .bnav button').forEach((b) => b.addEventListener('click', () => show(b.dataset.tab)));
   document.querySelectorAll('[data-bv]').forEach((b) => b.addEventListener('click', () => {
     document.querySelectorAll('[data-bv]').forEach((x) => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
-    ['clients', 'unfinished', 'reviews'].forEach((k) => $('bv-' + k).classList.toggle('hidden', k !== b.dataset.bv));
+    ['clients', 'unfinished', 'reviews', 'enquiries'].forEach((k) => $('bv-' + k).classList.toggle('hidden', k !== b.dataset.bv));
   }));
   document.querySelectorAll('[data-sw]').forEach((b) => b.addEventListener('click', () => show(b.dataset.sw)));
   document.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', () => show(b.dataset.go)));
