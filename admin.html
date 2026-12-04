@@ -350,7 +350,7 @@ main.wrap{padding-bottom:90px}
 <h4 class="abh">Got to payment, didn't pay</h4><div id="unpaid"></div>
 <h4 class="abh">Started the form, didn't submit</h4><div id="abforms"></div></div>
 </div>
-<div id="bv-enquiries" class="hidden"><p class="sub">People who filled the form on <a href="/ecommerce" target="_blank">kokochidozie.com/ecommerce</a>. Newest first.</p><div id="enq"></div></div>
+<div id="bv-enquiries" class="hidden"><p class="sub">People who filled the forms on <a href="/ecommerce" target="_blank">/ecommerce</a> and <a href="/brand-strategy" target="_blank">/brand-strategy</a>. Newest first.</p><div id="enq"></div></div>
 <div id="bv-reviews" class="hidden">
 <div class="panel" ><h3 class="serif"><span class="it">Reviews</span></h3><p class="sub">Clients leave these through the "Leave a review" link in your review-request email (or share <b>kokochidozie.com/review</b> yourself). Nothing shows on your site until you approve it.</p><div id="revs"></div></div>
 </div>
@@ -840,7 +840,9 @@ main.wrap{padding-bottom:90px}
       if (a.email) { const m = el('a', 'cbtn', 'Email'); m.href = 'mailto:' + a.email; act.append(m); }
       c.append(act);
       const dt = el('details', 'cfold'); dt.open = true; dt.append(el('summary', null, 'Their answers'));
-      [['Email', a.email], ['Phone', a.phone], ['Social / what they sell', a.social], ['How customers order', a.orders + (a.orders_other ? ': ' + a.orders_other : '')], ['Wants', (a.wants || []).join(', ')], ['Email platform', a.platform + (a.platform_other ? ': ' + a.platform_other : '')], ['Email list', a.list]].forEach(([k, v]) => {
+      (a.form === 'brand'
+        ? [['Form', 'Brand strategy'], ['Email', a.email], ['Phone', a.phone], ['Heard about you', a.heard + (a.heard_other ? ': ' + a.heard_other : '')], ['New or existing', a.stage], ['Links', a.social], ['What they sell', a.what], ['Industry', a.industry], ['Story, values, goals', a.story], ['Competitors and customers', a.audience], ['How they want to be seen', a.perception], ['Worked with someone before', a.before], ['Biggest challenge', a.challenge], ['Wants help with', a.help], ['Ongoing or one-off', a.kind]]
+        : [['Email', a.email], ['Phone', a.phone], ['Social / what they sell', a.social], ['How customers order', a.orders + (a.orders_other ? ': ' + a.orders_other : '')], ['Wants', (a.wants || []).join(', ')], ['Email platform', a.platform + (a.platform_other ? ': ' + a.platform_other : '')], ['Email list', a.list]]).forEach(([k, v]) => {
         if (!v) return; const r = el('p', 'enqrow'); r.append(el('small', null, k)); r.append(el('span', null, v)); dt.append(r);
       });
       c.append(dt); box.append(c);
