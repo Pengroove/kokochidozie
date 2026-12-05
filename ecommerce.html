@@ -91,48 +91,52 @@ a{color:#2E45F5}
 <div class="q" data-q="business"><label class="ql" for="business">2. What's your business name? <span class="req" aria-hidden="true">*</span></label>
 <input type="text" id="business" autocomplete="organization" maxlength="120" required><span class="msg">Please add your business name.</span></div>
 
-<div class="q" data-q="email"><label class="ql" for="email">3. What's your email address? <span class="req" aria-hidden="true">*</span></label>
+<div class="q" data-q="bench"><label class="ql" for="bench">3. Benchmark websites</label>
+<span class="hint" id="benchhint">Share links to websites you like or want yours to feel like. Optional, but it helps a lot. Add one link per line.</span>
+<textarea id="bench" maxlength="1000" aria-describedby="benchhint" placeholder="e.g. www.brandyoulike.com"></textarea></div>
+
+<div class="q" data-q="email"><label class="ql" for="email">4. What's your email address? <span class="req" aria-hidden="true">*</span></label>
 <input type="email" id="email" autocomplete="email" inputmode="email" maxlength="160" required><span class="msg">Please add a valid email address.</span></div>
 
-<div class="q" data-q="phone"><label class="ql" for="phone">4. What's your phone number or WhatsApp number? <span class="req" aria-hidden="true">*</span></label>
+<div class="q" data-q="phone"><label class="ql" for="phone">5. What's your phone number or WhatsApp number? <span class="req" aria-hidden="true">*</span></label>
 <input type="tel" id="phone" autocomplete="tel" inputmode="tel" maxlength="40" required><span class="msg">Please add a phone or WhatsApp number.</span></div>
 
-<div class="q" data-q="social"><label class="ql" for="social">5. Share a link to your business Instagram or other social media page. <span class="req" aria-hidden="true">*</span></label>
+<div class="q" data-q="social"><label class="ql" for="social">6. Share a link to your business Instagram or other social media page. <span class="req" aria-hidden="true">*</span></label>
 <span class="hint" id="socialhint">If you don't have a social media page, briefly tell me what you sell and how customers currently order from you.</span>
 <textarea id="social" maxlength="600" aria-describedby="socialhint" required></textarea><span class="msg">Please add a link, or tell me what you sell.</span></div>
 
 <p class="sect gap">Your current setup</p>
 
-<fieldset class="q" data-q="orders"><legend class="ql">6. How do customers currently place orders with your business? <span class="req" aria-hidden="true">*</span></legend>
+<fieldset class="q" data-q="orders"><legend class="ql">7. How do customers currently place orders with your business? <span class="req" aria-hidden="true">*</span></legend>
 <span class="hint">Choose one.</span>
 <div class="chs" id="orders"></div>
 <input type="text" id="orders_other" class="other hidden" maxlength="300" placeholder="Tell me how" aria-label="Other way customers order">
 <span class="msg">Please choose one.</span></fieldset>
 
-<fieldset class="q" data-q="wants"><legend class="ql">7. What would you like to have in place for your business? <span class="req" aria-hidden="true">*</span></legend>
+<fieldset class="q" data-q="wants"><legend class="ql">8. What would you like to have in place for your business? <span class="req" aria-hidden="true">*</span></legend>
 <span class="hint">Select all that apply.</span>
 <div class="chs" id="wants"></div>
 <span class="msg">Please select at least one.</span></fieldset>
 
-<fieldset class="q" data-q="platform"><legend class="ql">8. Which email marketing platform do you currently use? <span class="req" aria-hidden="true">*</span></legend>
+<fieldset class="q" data-q="platform"><legend class="ql">9. Which email marketing platform do you currently use? <span class="req" aria-hidden="true">*</span></legend>
 <span class="hint">Choose one.</span>
 <div class="chs" id="platform"></div>
 <input type="text" id="platform_other" class="other hidden" maxlength="120" placeholder="Which platform?" aria-label="Which other email platform">
 <span class="msg">Please choose one.</span></fieldset>
 
-<fieldset class="q" data-q="list"><legend class="ql">9. Do you currently have an email list? <span class="req" aria-hidden="true">*</span></legend>
+<fieldset class="q" data-q="list"><legend class="ql">10. Do you currently have an email list? <span class="req" aria-hidden="true">*</span></legend>
 <span class="hint">Choose one.</span>
 <div class="chs" id="list"></div>
 <span class="msg">Please choose one.</span></fieldset>
 
 <p class="sect gap">Budget and readiness</p>
 
-<fieldset class="q" data-q="budget"><legend class="ql">10. What budget have you set aside for building your website and supporting systems? <span class="req" aria-hidden="true">*</span></legend>
+<fieldset class="q" data-q="budget"><legend class="ql">11. What budget have you set aside for building your website and supporting systems? <span class="req" aria-hidden="true">*</span></legend>
 <span class="hint">Choose one.</span>
 <div class="chs" id="budget"></div>
 <span class="msg">Please choose one.</span></fieldset>
 
-<fieldset class="q" data-q="start"><legend class="ql">11. When would you like to get started? <span class="req" aria-hidden="true">*</span></legend>
+<fieldset class="q" data-q="start"><legend class="ql">12. When would you like to get started? <span class="req" aria-hidden="true">*</span></legend>
 <span class="hint">Choose one.</span>
 <div class="chs" id="start"></div>
 <span class="msg">Please choose one.</span></fieldset>
@@ -186,14 +190,14 @@ a{color:#2E45F5}
     $('err').style.display = 'none';
     const d = {
       name: $('name').value.trim(), business: $('business').value.trim(), email: $('email').value.trim(), phone: $('phone').value.trim(),
-      social: $('social').value.trim(), orders: val('orders'), orders_other: $('orders_other').value.trim(),
+      social: $('social').value.trim(), bench: $('bench').value.trim(), orders: val('orders'), orders_other: $('orders_other').value.trim(),
       wants: wants.filter((w) => w.checked).map((w) => w.value), platform: val('platform'), platform_other: $('platform_other').value.trim(),
       list: val('list'), budget: val('budget'), start: val('start'), source: src,
       website_url: document.querySelector('[name="website_url"]').value
     };
     const ok = {
       name: !!d.name, business: !!d.business, email: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email), phone: d.phone.replace(/\D/g, '').length >= 7,
-      social: !!d.social, orders: !!d.orders, wants: d.wants.length > 0, platform: !!d.platform, list: !!d.list, budget: !!d.budget, start: !!d.start
+      social: !!d.social, bench: true, orders: !!d.orders, wants: d.wants.length > 0, platform: !!d.platform, list: !!d.list, budget: !!d.budget, start: !!d.start
     };
     let first = null;
     document.querySelectorAll('.q').forEach((q) => { const bad = !ok[q.dataset.q]; q.classList.toggle('bad', bad); if (bad && !first) first = q; });

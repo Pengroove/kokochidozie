@@ -25,7 +25,7 @@ export async function POST(request) {
   if (b.website_url) return json({ ok: true }); // spam trap: a hidden field people never see
   const a = {
     name: clean(b.name, 100), business: clean(b.business, 120), email: clean(b.email, 160).toLowerCase(), phone: clean(b.phone, 40),
-    social: clean(b.social, 600),
+    social: clean(b.social, 600), bench: String(b.bench || '').replace(/\r/g, '').trim().slice(0, 1000),
     orders: pick(b.orders, ORDERS), orders_other: clean(b.orders_other, 300),
     wants: Array.isArray(b.wants) ? WANTS.filter((w) => b.wants.includes(w)) : [],
     platform: pick(b.platform, PLATFORMS), platform_other: clean(b.platform_other, 120),
@@ -53,11 +53,11 @@ export async function POST(request) {
     const rows = [
       ['Name', a.name], ['Business', a.business], ['Email', a.email], ['Phone / WhatsApp', a.phone], ['Social / what they sell', a.social],
       ['How customers order', a.orders + (a.orders === 'Other' && a.orders_other ? ': ' + a.orders_other : '')],
-      ['Wants in place', a.wants.join(', ')],
+      ['Wants in place', a.wants.join(', ')], ['Benchmark websites', a.bench || 'None given'],
       ['Email platform', a.platform + (a.platform === 'Another platform' && a.platform_other ? ': ' + a.platform_other : '')],
       ['Email list', a.list], ['Budget', a.budget], ['Start', a.start], ['Came from', source || 'Direct']
     ];
-    const html = `<div style="font-family:Helvetica,Arial,sans-serif;font-size:15px;color:#17183B"><p><b>New e-commerce website enquiry</b></p><table cellpadding="6" style="border-collapse:collapse">${rows.map(([k, v]) => `<tr><td style="vertical-align:top;color:#5A5C80;white-space:nowrap">${esc(k)}</td><td><b>${esc(v)}</b></td></tr>`).join('')}</table></div>`;
+    const html = `<div style="font-family:Helvetica,Arial,sans-serif;font-size:15px;color:#17183B"><p><b>New e-commerce website enquiry</b></p><table cellpadding="6" style="border-collapse:collapse">${rows.map(([k, v]) => `<tr><td style="vertical-align:top;color:#5A5C80;white-space:nowrap">${esc(k)}</td><td><b>${esc(v).replace(/\n/g, "<br>")}</b></td></tr>`).join('')}</table></div>`;
     try {
       const r = await fetch('https://api.resend.com/emails', {
         method: 'POST',
