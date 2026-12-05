@@ -863,7 +863,11 @@ main.wrap{padding-bottom:90px}
     rows.push(m.cal_last ? ['ok', 'Cal.com is connected', 'Last heard from Cal ' + since(m.cal_last.at) + (m.cal_last.value && m.cal_last.value !== 'PING' ? ' (' + m.cal_last.value.replace('BOOKING_', '').toLowerCase() + ' booking).' : ' (ping test).')] : ['wait', 'Cal.com', 'Connected (your ping test passed). This updates after the next booking.']);
     if (m.cal_unmatched && mins('cal_unmatched') < 7 * 1440) rows.push(['warn', 'A Cal booking didn\'t match a payment', m.cal_unmatched.value + ' (' + since(m.cal_unmatched.at) + '). They may have booked with a different email from the one they paid with. Check Clients.']);
     rows.push(m.bachs_last ? ['ok', 'Bachs payments are coming in', 'Last payment message ' + since(m.bachs_last.at) + '. The hourly job also double-checks Bachs.'] : ['ok', 'Bachs payments', 'Checked every hour by the payment sync.']);
-    rows.push(m.email_fail && mins('email_fail') < 7 * 1440 ? ['bad', 'An email failed to send', m.email_fail.value + ' (' + since(m.email_fail.at) + '). It will try again on the next run.'] : ['ok', 'No failed emails', 'Nothing failed in the last 7 days.']);
+    const fail = m.email_fail && mins('email_fail') < 7 * 1440 ? m.email_fail : null;
+    const badAddr = fail && /resend (400|403|422)/.test(fail.value);
+    rows.push(!fail ? ['ok', 'No failed emails', 'Nothing failed in the last 7 days.']
+      : badAddr ? ['ok', 'A fake email address was skipped', 'Someone typed an address that can\'t receive email (' + fail.value.split(':')[0].replace(/^\S+ to /, '') + ', ' + since(fail.at) + '). Nothing is wrong on your side, and it won\'t be retried.']
+      : ['bad', 'An email failed to send', fail.value + ' (' + since(fail.at) + '). It will try again on the next run.']);
     const hb = $('health'); hb.replaceChildren();
     let bad = 0;
     rows.forEach(([lvl, t, sub]) => { if (lvl === 'bad') bad++; const r = el('div', 'hrow ' + lvl); r.append(el('span', 'hdot', lvl === 'ok' ? '✓' : lvl === 'bad' ? '!' : lvl === 'warn' ? '!' : '…')); const x = el('div'); x.append(el('b', null, t)); x.append(el('small', null, sub)); r.append(x); hb.append(r); });
