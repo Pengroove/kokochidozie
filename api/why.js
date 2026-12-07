@@ -24,7 +24,7 @@ export async function GET(request) {
   const u = new URL(request.url);
   const kind = u.searchParams.get('k') === 'lead' ? 'lead' : 'booking', ref = u.searchParams.get('id') || '', reason = u.searchParams.get('r') || '';
   const valid = REASONS[reason] && okRef(kind, ref);
-  const back = kind === 'booking' && valid ? `${SITE}/api/resume?ref=${encodeURIComponent(ref)}` : `${SITE}/consultation`;
+  const back = kind === 'booking' && valid ? `${SITE}/api/resume?ref=${encodeURIComponent(ref)}` : `${SITE}/letstalk`;
   const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Thanks · Koko Chidozie</title></head>
 <body style="margin:0;min-height:100vh;background:#BFE1FF;color:#17183B;font:17px/1.55 system-ui,sans-serif;display:grid;place-items:center;padding:20px">

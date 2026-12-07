@@ -2,7 +2,7 @@
   "cleanUrls": true,
   "rewrites": [
     {
-      "source": "/consultation",
+      "source": "/letstalk",
       "destination": "/book"
     },
     {
@@ -38,6 +38,13 @@
           "value": "no-store"
         }
       ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/consultation",
+      "destination": "/letstalk",
+      "permanent": true
     }
   ]
 }

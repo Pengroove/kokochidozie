@@ -397,7 +397,7 @@ main.wrap{padding-bottom:90px}
   const ago = (d) => { const m = Math.max(0, Math.round((Date.now() - new Date(d)) / 60000)); return m < 1 ? 'Just arrived' : m + ' min on site'; };
   const waLink = (p) => { let n = String(p || '').replace(/\D/g, ''); if (n.startsWith('0')) n = '234' + n.slice(1); return 'https://wa.me/' + n; };
   const STAGE_LABEL = { browsing: 'Browsing', consultation: 'Reading consultation page', filling: 'Filling the form', payment: 'At payment', booked: 'Just booked' };
-  const PAGE = (p) => (p === '/' || p === '/index.html' ? 'Home' : p === '/consultation' ? 'Consultation' : p === '/booked' ? 'Booked page' : p);
+  const PAGE = (p) => (p === '/' || p === '/index.html' ? 'Home' : p === '/consultation' || p === '/letstalk' ? 'Consultation' : p === '/booked' ? 'Booked page' : p);
 
   async function api(path, opts = {}) {
     const r = await fetch(path, { ...opts, headers: { authorization: 'Bearer ' + pw, 'content-type': 'application/json' }, cache: 'no-store' });
