@@ -74,11 +74,10 @@ a{color:#2E45F5}
 <div class="top"><a class="logo" href="/">koko.</a></div>
 
 <section class="card intro" id="intro">
-<h1 class="serif">A few questions for <span class="it">Huncho Gadgets</span></h1>
-<div class="time">⏱ Takes about 10 to 15 minutes</div>
-<p>Thanks again for the call. Below is the quote I promised, and the questions I need answered to confirm your final plan.</p>
-<p>Fill this in with your boss. Rough numbers are fine, and your answers stay between us.</p>
-<a class="quote" href="/huncho-quote.pdf" target="_blank" rel="noopener"><span class="ic">PDF</span><span><b>Read your quote</b><small>Your goal, the two phases and what each one costs</small></span></a>
+<h1 class="serif">Your quote and <span class="it">10 questions</span></h1>
+<div class="time">⏱ Takes about 5 minutes</div>
+<p>Here's your quote, and 10 questions so I can confirm your final plan. Rough numbers are fine.</p>
+<a class="quote" href="/huncho-quote.pdf" target="_blank" rel="noopener"><span class="ic">PDF</span><span><b>Read your quote</b><small>One page</small></span></a>
 <a class="jump" href="#form">Start the questions</a>
 </section>
 
@@ -93,7 +92,7 @@ a{color:#2E45F5}
 </div>
 <div id="thanks" class="hidden" tabindex="-1">
 <h2 class="serif">Thank <span class="it">you!</span></h2>
-<p>I've got your answers. I'll go through them and send you the final plan and numbers within 2 working days.</p>
+<p>I've got your answers. I'll send you the final plan and numbers.</p>
 <p><a href="/huncho-quote.pdf" target="_blank" rel="noopener">Read your quote again</a></p>
 </div>
 </section>
@@ -103,38 +102,16 @@ a{color:#2E45F5}
   const $ = (id) => document.getElementById(id);
   // [key, type, label, required, hint, options]
   const Q = [
-    ['§', 'About you'],
     ['name', 'text', "What's your name?", 1, '', null, 'name'],
-    ['email', 'email', "What's your email address?", 1, '', null, 'email'],
     ['phone', 'tel', "What's your WhatsApp number?", 1, '', null, 'tel'],
-    ['team', 'text', "Who's filling this in with you?", 0, "Your boss's name and role, so I know who to include."],
-    ['§', 'Your goal'],
-    ['goal', 'area', 'What do you want the app to achieve in its first 3 months?', 1, 'On our call you said 2,000 to 3,000 active users, 2,000+ of them placing orders, and 100 orders a day. Tell me if that is still right or if it has changed.'],
-    ['first', 'radio', 'If you could only hit one target first, which matters most?', 1, '', ['More people downloading the app', 'More people placing orders', 'More money in sales']],
-    ['when100', 'text', 'By when do you want to reach 100 orders a day?', 1, 'A month is fine, e.g. "End of March".'],
-    ['launch', 'text', 'When does the app go live?', 1, 'A date, or your best guess.'],
-    ['stores', 'radio', 'Where will the app be available?', 1, '', ['Android (Google Play) only', 'iPhone (App Store) only', 'Both']],
-    ['§', 'Your numbers'],
-    ['aov', 'text', 'On average, how much does a customer spend in one order?', 1, 'e.g. ₦350,000'],
-    ['profit', 'area', 'Roughly how much profit do you make on one sale, from lowest to highest?', 1, 'e.g. ₦15,000 on accessories, up to ₦200,000 on a laptop.'],
-    ['cac', 'text', "What's the most you'd be happy to pay to get one new customer who buys?", 1, 'If you are not sure, write "Not sure".'],
-    ['top', 'area', 'What sells the most, and what would you most like to sell more of?', 1],
-    ['§', 'Budget'],
-    ['adbudget', 'text', 'How much can you put into ads for each 30-day phase?', 1, 'I recommend at least $2,000 to $3,000 a phase. You pay this straight to the ad platforms, separate from my fee.'],
-    ['adbefore', 'text', 'What were you spending on ads each month before? Was that in naira or dollars?', 1],
-    ['accounts', 'radio', 'Do you still have access to your old ad accounts (Facebook, TikTok, Google)?', 1, '', ['Yes, all of them', 'Some of them', 'No', 'Not sure']],
-    ['§', 'Content'],
-    ['creator', 'radio', 'Who will make your videos and photos?', 1, '', ['Pella', 'A content creator we will hire or pay per job', 'Someone in-house', 'Not sure yet, I need help with this']],
-    ['perweek', 'text', 'About how many videos could they make each week?', 1],
-    ['assets', 'area', 'Share links to your logo, product photos, past videos and your Instagram or TikTok pages.', 0, 'Google Drive links are fine.'],
-    ['§', 'The app'],
-    ['kyc', 'area', 'After someone downloads the app, what do they need to do before they can buy?', 1, 'e.g. sign up, verify their ID (KYC), add a card.'],
-    ['notify', 'radio', 'Can the app send emails or notifications to users?', 1, '', ['Yes, both', 'Emails only', 'Notifications only', 'No', 'Not sure']],
-    ['dev', 'text', 'Who is your app developer, and how can I reach them?', 0, "Name and WhatsApp or email. I'll only need a few minutes with them to set up tracking."],
-    ['§', 'Next step'],
-    ['decider', 'text', 'Who makes the final decision?', 1],
-    ['start', 'radio', 'When would you like to start?', 1, '', ['As soon as the app launches', 'In January', 'Later than January', 'Still deciding']],
-    ['extra', 'area', 'Anything else you would like me to know?', 0]
+    ['email', 'email', "What's your email address?", 1, '', null, 'email'],
+    ['goal', 'area', "What's your goal for the app in the first 3 months?", 1, 'On our call you said 2,000 to 3,000 active users and 100 orders a day.'],
+    ['launch', 'text', 'When does the app go live?', 1],
+    ['aov', 'text', 'How much does a customer spend in one order, on average?', 1, 'e.g. ₦350,000'],
+    ['profit', 'text', 'How much profit do you make on one sale, lowest to highest?', 1, 'e.g. ₦15,000 to ₦200,000'],
+    ['cac', 'text', "What's the most you'd pay to get one new customer?", 1, 'If you are not sure, write "Not sure".'],
+    ['adbudget', 'text', 'How much can you spend on ads each month?', 1],
+    ['creator', 'radio', 'Who will make your videos and photos?', 1, '', ['Pella', 'A content creator', 'Someone in-house', 'Not sure yet']]
   ];
   const box = $('qs'); let n = 0, firstSect = true;
   const mk = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };

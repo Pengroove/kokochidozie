@@ -3,14 +3,10 @@ import { sql, json, clean, note } from '../lib/db.js';
 // The Huncho Gadgets questions (/huncho). Saves into kc_apply (form: 'huncho') so it shows under
 // Website enquiries in the admin, then emails Koko a copy.
 const Q = [
-  ['name', 'Name', 1], ['email', 'Email', 1], ['phone', 'WhatsApp', 1], ['team', 'Filling it in with', 0],
-  ['goal', 'Goal for the first 3 months', 1], ['first', 'Most important target first', 1], ['when100', '100 orders a day by', 1],
-  ['launch', 'App goes live', 1], ['stores', 'App stores', 1],
-  ['aov', 'Average order', 1], ['profit', 'Profit per sale', 1], ['cac', 'Most they would pay per new customer', 1], ['top', 'Best sellers / want to sell more of', 1],
-  ['adbudget', 'Ad budget per phase', 1], ['adbefore', 'Ad spend before', 1], ['accounts', 'Old ad accounts', 1],
-  ['creator', 'Who makes content', 1], ['perweek', 'Videos a week', 1], ['assets', 'Links to assets', 0],
-  ['kyc', 'Steps before buying', 1], ['notify', 'App can send emails/notifications', 1], ['dev', 'App developer', 0],
-  ['decider', 'Final decision', 1], ['start', 'Start', 1], ['extra', 'Anything else', 0]
+  ['name', 'Name', 1], ['phone', 'WhatsApp', 1], ['email', 'Email', 1],
+  ['goal', 'Goal for the first 3 months', 1], ['launch', 'App goes live', 1],
+  ['aov', 'Average order', 1], ['profit', 'Profit per sale', 1], ['cac', 'Most they would pay per new customer', 1],
+  ['adbudget', 'Ad budget per month', 1], ['creator', 'Who makes content', 1]
 ];
 const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
