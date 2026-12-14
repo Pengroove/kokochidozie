@@ -3,6 +3,8 @@ Allow: /
 Disallow: /admin
 Disallow: /booked
 Disallow: /review
+Disallow: /huncho
+Disallow: /huncho-quote.pdf
 Disallow: /api/
 
 Sitemap: https://www.kokochidozie.com/sitemap.xml

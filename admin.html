@@ -840,7 +840,7 @@ main.wrap{padding-bottom:90px}
       if (a.email) { const m = el('a', 'cbtn', 'Email'); m.href = 'mailto:' + a.email; act.append(m); }
       c.append(act);
       const dt = el('details', 'cfold'); dt.open = true; dt.append(el('summary', null, 'Their answers'));
-      (a.form === 'brand'
+      (a.form === 'huncho' ? [['Form', 'Huncho Gadgets questions']].concat(a.qa || []) : a.form === 'brand'
         ? [['Form', 'Brand strategy'], ['Email', a.email], ['Phone', a.phone], ['Heard about you', a.heard + (a.heard_other ? ': ' + a.heard_other : '')], ['New or existing', a.stage], ['Links', a.social], ['What they sell', a.what], ['Industry', a.industry], ['Story, values, goals', a.story], ['Competitors and customers', a.audience], ['How they want to be seen', a.perception], ['Worked with someone before', a.before], ['Biggest challenge', a.challenge], ['Wants help with', a.help], ['Ongoing or one-off', a.kind]]
         : [['Email', a.email], ['Phone', a.phone], ['Social / what they sell', a.social], ['How customers order', a.orders + (a.orders_other ? ': ' + a.orders_other : '')], ['Wants', (a.wants || []).join(', ')], ['Benchmark websites', a.bench], ['Email platform', a.platform + (a.platform_other ? ': ' + a.platform_other : '')], ['Email list', a.list]]).forEach(([k, v]) => {
         if (!v) return; const r = el('p', 'enqrow'); r.append(el('small', null, k)); r.append(el('span', null, v)); dt.append(r);

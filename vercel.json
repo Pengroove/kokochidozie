@@ -38,6 +38,15 @@
           "value": "no-store"
         }
       ]
+    },
+    {
+      "source": "/huncho-quote.pdf",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
     }
   ],
   "redirects": [
