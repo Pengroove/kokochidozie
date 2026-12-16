@@ -77,9 +77,19 @@ export async function GET(request) {
                 WHERE e.path = v.path AND e.ts > now() - make_interval(days => ${W})) AS med_secs
         FROM kc_visits v WHERE v.ts > now() - make_interval(days => ${W}) GROUP BY v.path ORDER BY visitors DESC LIMIT 8`
   ]);
+  // People or bots: who actually touched the page, who didn't, and which bots came.
+  const since = (await sql`SELECT at FROM kc_meta WHERE key = 'bots_since'`)[0]?.at || new Date();
+  const [ppl, botKinds, botNames] = await Promise.all([
+    sql`SELECT count(DISTINCT v.vid)::int AS visitors,
+               count(DISTINCT v.vid) FILTER (WHERE EXISTS (SELECT 1 FROM kc_human h WHERE h.vid = v.vid))::int AS people
+        FROM kc_visits v WHERE v.ts > GREATEST(now() - make_interval(days => ${days}), ${since}::timestamptz)`,
+    sql`SELECT kind, count(*)::int AS n FROM kc_bots WHERE ts > now() - make_interval(days => ${days}) GROUP BY kind ORDER BY n DESC`,
+    sql`SELECT name, kind, count(*)::int AS n FROM kc_bots WHERE ts > now() - make_interval(days => ${days}) GROUP BY name, kind ORDER BY n DESC LIMIT 10`
+  ]);
   const f = Object.fromEntries(funnel.map((x) => [x.kind, x.n]));
   return json({ days, totals: visits[0], bySource, booked, daily, bookings: recent, places,
     funnel: { consult: f.consult || 0, form: f.form || 0, checkout: f.checkout || 0 }, emailsOn: emailsOn(),
     popup: { ...popStats[0], answers: popAnswers, emails: popEmails }, sync,
-    abandonedForms, reasons, payHealth, abTest, reviews, emailStats, welcomeOpens, emailTracking: Boolean(process.env.RESEND_WEBHOOK_SECRET), engage: { ...eng[0], reach, clicks, devices, returning: returning[0], pages } });
+    abandonedForms, reasons, payHealth, abTest, reviews, emailStats, welcomeOpens, emailTracking: Boolean(process.env.RESEND_WEBHOOK_SECRET), engage: { ...eng[0], reach, clicks, devices, returning: returning[0], pages },
+    bots: { since, ...ppl[0], kinds: botKinds, names: botNames } });
 }

@@ -188,6 +188,12 @@ h2.title{font-size:clamp(30px,3.4vw,40px);line-height:1.05;margin:0 0 4px}
 .mtags{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}.tag{font-size:12px;border:1.5px solid #17183B;border-radius:999px;padding:0 7px;background:#DDF56B}.tag.bad{background:#FF8AD0}.mtime{font-size:13px;color:#3A3C66;white-space:nowrap}
 @media (max-width:760px){.frow{grid-template-columns:1fr auto}.flast{grid-column:1/-1;text-align:left}}
 .enqrow{margin:6px 0}.enqrow small{display:block;color:#5A5C80;font-size:13px}.enqrow span{overflow-wrap:anywhere;white-space:pre-line}
+.pbar{display:flex;height:22px;border:2px solid #17183B;border-radius:999px;overflow:hidden;background:#FFFFFF;margin:10px 0 12px}
+.pseg{display:block;height:100%}.pseg.people,.pl.people .pdot{background:#DDF56B}.pseg.unclear,.pl.unclear .pdot{background:#E3E5F2}.pseg.bots,.pl.bots .pdot{background:#FF8AD0}
+.pseg+.pseg{border-left:2px solid #17183B}.pempty{font-size:13px;color:#5A5C80;padding:0 10px;line-height:18px}
+.pleg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.pl{display:flex;gap:8px;align-items:flex-start}
+.pdot{flex:none;width:14px;height:14px;border-radius:999px;border:2px solid #17183B;margin-top:5px}.pl b{display:block;font-size:22px;line-height:1.1}.pl small{color:#3A3C66;font-size:13px}
+@media (max-width:520px){.pleg{grid-template-columns:1fr}}
 .bnav{display:none}
 .bi{display:none}
 @media (max-width:760px){
@@ -272,6 +278,12 @@ main.wrap{padding-bottom:90px}
 <div class="step money"><div class="k">Paid</div><div class="v" id="f4">–</div><div class="p" id="p4">&nbsp;</div></div>
 </div>
 <div class="rev"><span class="pill pk" id="rev">₦0 revenue</span><span class="pill" id="conv">– of visitors booked</span><span class="pill" id="views">– page views</span></div>
+<div class="panel" style="margin-bottom:18px"><h3 class="serif">People or <span class="it">bots?</span></h3><p class="sub" id="botsub"></p>
+<div class="pbar" id="pbar" role="img" aria-label="Real people, unclear visitors and bots"></div>
+<div class="pleg" id="pleg"></div>
+<details class="cfold" id="botfold"><summary>Which bots came</summary><div id="botlist"></div></details>
+<p class="tip" style="margin:10px 0 0">Bots are never counted in your visitor numbers. "Didn't touch the page" are visitors who opened a page but never scrolled, tapped or clicked: some are people who left fast, some are bots that hide what they are.</p>
+</div>
 <div class="grid2">
 <div class="panel"><h3 class="serif">Where they <span class="it">come from</span></h3><p class="sub">Visitors per source. Green tag = paid bookings.</p><div id="sources"></div></div>
 <div class="panel"><h3 class="serif">Where they <span class="it">are</span></h3><p class="sub">Visitors by city and country.</p><div id="places"></div></div>
@@ -442,6 +454,27 @@ main.wrap{padding-bottom:90px}
     list.forEach(([k, n]) => { const b = el('div'); b.style.height = (n / dm * 100) + '%'; b.title = k + ': ' + n + ' visits'; dd.append(b); });
     $('d0').textContent = list[0][0];
     $('daysub').textContent = 'Busiest day: ' + dm + ' visits. Hover a bar for the day.';
+    renderBots(d.bots);
+  }
+  const BOTKIND = { search: 'Search engine', ai: 'AI tool', preview: 'Link preview', tools: 'Scraper', other: 'Other bot' };
+  function renderBots(b) {
+    if (!b) return;
+    const people = b.people || 0, unclear = Math.max(0, (b.visitors || 0) - people);
+    const bots = (b.kinds || []).reduce((a, k) => a + k.n, 0), all = people + unclear + bots;
+    const started = new Date(b.since);
+    const fresh = Date.now() - started < days * 864e5;
+    $('botsub').textContent = (fresh ? 'Counting since ' + dayOf(started) + '. ' : '') + 'A real person = scrolled, tapped, clicked or typed.';
+    const segs = [['people', 'Real people', people], ['unclear', "Didn't touch the page", unclear], ['bots', 'Bots', bots]];
+    const bar = $('pbar'); bar.replaceChildren(); const leg = $('pleg'); leg.replaceChildren();
+    segs.forEach(([k, label, n]) => {
+      if (all && n) { const s = el('span', 'pseg ' + k); s.style.width = (n / all * 100) + '%'; bar.append(s); }
+      const it = el('div', 'pl ' + k); it.append(el('span', 'pdot')); const t = el('div');
+      t.append(el('b', null, n.toLocaleString())); t.append(el('small', null, label + (all ? ' · ' + Math.round(n / all * 100) + '%' : ''))); it.append(t); leg.append(it);
+    });
+    if (!all) bar.append(el('span', 'pempty', 'No visits counted yet.'));
+    const list = $('botlist'); list.replaceChildren();
+    if (!(b.names || []).length) list.append(el('p', 'empty', 'No bots in this period.'));
+    else bars(list, b.names.map((x) => ({ name: x.name + ' · ' + (BOTKIND[x.kind] || 'Bot'), n: x.n })));
   }
 
   $('testform').addEventListener('submit', async (e) => {

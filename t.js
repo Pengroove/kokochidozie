@@ -10,7 +10,7 @@
   function src() { try { return JSON.parse(ls.getItem('kc_src') || '{}').s || ''; } catch (e) { return ''; } }
 
   // One visit record per page load, with where it came from.
-  post('/api/track', { vid: v, path: location.pathname, ref: document.referrer, utm_source: p.get('utm_source'), utm_campaign: p.get('utm_campaign') })
+  post('/api/track', { vid: v, wd: navigator.webdriver ? 1 : 0, path: location.pathname, ref: document.referrer, utm_source: p.get('utm_source'), utm_campaign: p.get('utm_campaign') })
     .then(function (r) { return r.json(); })
     .then(function (d) {
       if (!d || !d.source) return;
@@ -39,6 +39,14 @@
     try { if (navigator.sendBeacon && navigator.sendBeacon('/api/engage', s)) return; } catch (e) {}
     fetch('/api/engage', { method: 'POST', body: s, keepalive: true }).catch(function () {});
   }
+  // First scroll, tap, click or keypress = a real person (bots almost never do these).
+  var humanEv = ['pointermove', 'touchstart', 'scroll', 'keydown', 'click', 'wheel'], humanSent = false;
+  function human(e) {
+    if (humanSent || (e && e.isTrusted === false)) return;
+    humanSent = true; beacon({ human: 1 });
+    humanEv.forEach(function (n) { removeEventListener(n, human, true); });
+  }
+  humanEv.forEach(function (n) { addEventListener(n, human, { capture: true, passive: true }); });
   function measure() {
     var h = document.documentElement.scrollHeight - innerHeight;
     var pct = h > 0 ? Math.round(Math.min(1, Math.max(0, scrollY / h)) * 100) : 100;

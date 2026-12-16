@@ -1,11 +1,21 @@
 import { sql, ensureTables, json, classify, clean, geo } from '../lib/db.js';
+import { botKind } from '../lib/bots.js';
 
 // Records one page visit with where it came from.
 export async function POST(request) {
   let b = {};
   try { b = await request.json(); } catch { return json({ ok: false }, 400); }
   const ua = request.headers.get('user-agent') || '';
-  if (/bot|crawl|spider|preview|facebookexternalhit|whatsapp|slurp|vercel/i.test(ua)) return json({ ok: true, skipped: true });
+  const bot = botKind(ua, { wd: b.wd });
+  if (bot) {
+    // Bots never count as visitors. We just log them so the admin can show how many came.
+    try {
+      await ensureTables();
+      await sql`INSERT INTO kc_bots (kind, name, path, country) VALUES (${bot.kind}, ${clean(bot.name, 40)}, ${clean(b.path, 120)}, ${geo(request).country})`;
+      if (Math.random() < 0.02) await sql`DELETE FROM kc_bots WHERE ts < now() - interval '90 days'`;
+    } catch (e) { console.error('bot log failed', e?.message); }
+    return json({ ok: true, skipped: true });
+  }
   const source = classify(b.utm_source, b.ref);
   try {
     await ensureTables();
@@ -17,6 +27,7 @@ export async function POST(request) {
       await sql`DELETE FROM kc_visits WHERE ts < now() - interval '90 days'`;
       await sql`DELETE FROM kc_events WHERE ts < now() - interval '90 days'`;
       await sql`DELETE FROM kc_engage WHERE ts < now() - interval '90 days'`;
+      await sql`DELETE FROM kc_human WHERE ts < now() - interval '90 days'`;
       await sql`DELETE FROM kc_live WHERE last_seen < now() - interval '1 day'`;
     }
   } catch (e) {

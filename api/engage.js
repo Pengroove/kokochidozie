@@ -9,6 +9,11 @@ export async function POST(request) {
   const vid = clean(b.vid, 64), path = clean(b.path, 120) || '/';
   if (!vid) return json({ ok: false }, 400);
   await ensureTables();
+  if (b.human) {
+    // The visitor scrolled, tapped, clicked or typed: a real person.
+    await sql`INSERT INTO kc_human (vid) VALUES (${vid}) ON CONFLICT DO NOTHING`;
+    return json({ ok: true });
+  }
   if (b.click) {
     await sql`INSERT INTO kc_clicks (vid, path, label, section) VALUES (${vid}, ${path}, ${clean(b.click, 80)}, ${clean(b.section, 30)})`;
     if (Math.random() < 0.02) await sql`DELETE FROM kc_clicks WHERE ts < now() - interval '90 days'`;
