@@ -351,7 +351,7 @@ main.wrap{padding-bottom:90px}
 <div id="tab-bookings" class="hidden">
 <h2 class="serif title"><span class="it">Clients</span></h2>
 <p class="warn hidden" id="emailoff">Automatic emails are off until Resend is connected.</p>
-<div class="sw" role="group" id="bsw"><button type="button" data-bv="clients" aria-pressed="true">Paid <span class="swn" id="bswC"></span></button><button type="button" data-bv="unfinished" aria-pressed="false">Didn't finish <span class="swn" id="bswU"></span></button><button type="button" data-bv="reviews" aria-pressed="false">Reviews <span class="swn" id="bswR"></span></button><button type="button" data-bv="enquiries" aria-pressed="false">Website enquiries <span class="swn" id="bswE"></span></button></div>
+<div class="sw" role="group" id="bsw"><button type="button" data-bv="clients" aria-pressed="true">Paid <span class="swn" id="bswC"></span></button><button type="button" data-bv="unfinished" aria-pressed="false">Didn't finish <span class="swn" id="bswU"></span></button><button type="button" data-bv="reviews" aria-pressed="false">Reviews <span class="swn" id="bswR"></span></button><button type="button" data-bv="enquiries" aria-pressed="false">Enquiries <span class="swn" id="bswE"></span></button></div>
 <div id="bv-clients"><div id="board"></div></div>
 <div id="bv-unfinished" class="hidden">
 <div class="panel" ><h3 class="serif">Didn't <span class="it">finish</span></h3><p class="sub" id="abSum">People who started booking but didn't pay. Follow-ups go out by themselves: the first after 5 or 15 minutes (a timing test, results below), the second after 12 hours, and a personal note from you after 2 days. They stop as soon as someone pays.</p>
@@ -362,7 +362,7 @@ main.wrap{padding-bottom:90px}
 <h4 class="abh">Got to payment, didn't pay</h4><div id="unpaid"></div>
 <h4 class="abh">Started the form, didn't submit</h4><div id="abforms"></div></div>
 </div>
-<div id="bv-enquiries" class="hidden"><p class="sub">People who filled the forms on <a href="/ecommerce" target="_blank">/ecommerce</a> and <a href="/brand-strategy" target="_blank">/brand-strategy</a>. Newest first.</p><div id="enq"></div></div>
+<div id="bv-enquiries" class="hidden"><p class="sub">People who filled the forms on <a href="/ecommerce" target="_blank">/ecommerce</a> , <a href="/brand-strategy" target="_blank">/brand-strategy</a> and <a href="/work-with-me" target="_blank">/work-with-me</a>. Newest first.</p><div id="enq"></div></div>
 <div id="bv-reviews" class="hidden">
 <div class="panel" ><h3 class="serif"><span class="it">Reviews</span></h3><p class="sub">Clients leave these through the "Leave a review" link in your review-request email (or share <b>kokochidozie.com/review</b> yourself). Nothing shows on your site until you approve it.</p><div id="revs"></div></div>
 </div>
@@ -865,7 +865,7 @@ main.wrap{padding-bottom:90px}
     if (!d.items.length) { box.append(el('p', 'empty', 'No enquiries yet.')); return; }
     d.items.forEach((x) => {
       const a = x.answers || {}; const c = el('article', 'ccard');
-      c.append(el('div', 'cname', (a.business || '') + (a.name ? ' · ' + a.name : '')));
+      c.append(el('div', 'cname', (a.business || '').split('\n')[0].slice(0, 80) + (a.name ? ' · ' + a.name : '')));
       c.append(el('div', 'cmeta', fmt(x.created_at) + (x.source ? ' · via ' + x.source : '')));
       c.append(el('div', 'cwhen', (a.budget || '') + ' · ' + (a.start || '')));
       const act = el('div', 'cact');
@@ -873,6 +873,13 @@ main.wrap{padding-bottom:90px}
       if (a.email) { const m = el('a', 'cbtn', 'Email'); m.href = 'mailto:' + a.email; act.append(m); }
       c.append(act);
       const dt = el('details', 'cfold'); dt.open = true; dt.append(el('summary', null, 'Their answers'));
+      if (a.form === 'inquiry') {
+        c.querySelector('.cwhen').textContent = 'Work with me form · budget: ' + (a.budget || '-');
+        [['Email', a.email], ['Phone', a.phone], ['Website', a.website], ['Industry and customer', a.industry], ['Benchmark brands', a.benchmarks], ['In business for', a.years], ['Monthly revenue', a.revenue], ['Channels', (a.channels || []).join(', ')], ['Content system', a.content], ['Worked with an agency', a.agency + (a.agency_how ? ': ' + a.agency_how : '')], ['Biggest problem', a.problem], ['Already tried', a.tried], ['Service', (a.service || []).join(', ')], ['Success in 90 days', a.success], ['Timeline', a.timeline], ['Heard about you', a.heard], ['Decision-maker', a.decider], ['Open to changes', a.open], ['Anything else', a.else]].forEach(([k, v]) => {
+          if (!v) return; const r = el('p', 'enqrow'); r.append(el('small', null, k)); r.append(el('span', null, v)); dt.append(r);
+        });
+        c.append(dt); box.append(c); return;
+      }
       (a.form === 'brand'
         ? [['Form', 'Brand strategy'], ['Email', a.email], ['Phone', a.phone], ['Heard about you', a.heard + (a.heard_other ? ': ' + a.heard_other : '')], ['New or existing', a.stage], ['Links', a.social], ['What they sell', a.what], ['Industry', a.industry], ['Story, values, goals', a.story], ['Competitors and customers', a.audience], ['How they want to be seen', a.perception], ['Worked with someone before', a.before], ['Biggest challenge', a.challenge], ['Wants help with', a.help], ['Ongoing or one-off', a.kind]]
         : [['Email', a.email], ['Phone', a.phone], ['Social / what they sell', a.social], ['How customers order', a.orders + (a.orders_other ? ': ' + a.orders_other : '')], ['Wants', (a.wants || []).join(', ')], ['Benchmark websites', a.bench], ['Email platform', a.platform + (a.platform_other ? ': ' + a.platform_other : '')], ['Email list', a.list]]).forEach(([k, v]) => {
