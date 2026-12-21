@@ -2,6 +2,12 @@ import { SECTIONS, QUESTIONS, shown, problems } from '/inquiry-questions.js';
 const $ = (id) => document.getElementById(id);
 const box = $('qs'); let n = 0;
 SECTIONS.forEach(([title, qs], si) => {
+  if (si) {
+    // Between sections: a way out for anyone who finds the form too long.
+    const k = document.createElement('div'); k.className = 'skipbox';
+    k.innerHTML = '<b>Form feeling long?</b> <span>You can skip the rest and book a call with me instead.</span> <a href="/letstalk">Book a call</a>';
+    box.append(k);
+  }
   const h = document.createElement('p'); h.className = 'sect' + (si ? ' gap' : ''); h.textContent = title; box.append(h);
   qs.forEach((q) => {
     n++;
