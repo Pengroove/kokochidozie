@@ -133,6 +133,10 @@ footer{padding-bottom:90px}
 .tip.on{opacity:1;transform:none}
 .tip::before{content:"";position:absolute;top:-6px;width:12px;height:12px;background:#17183B;transform:rotate(45deg);left:var(--ax,25%)}
 [data-show]{display:none}
+.coderow{display:flex;gap:8px;margin:0 0 6px}.coderow input{margin:0;flex:1;text-transform:uppercase}.coderow input::placeholder{text-transform:none}
+.coderow button{font:inherit;font-weight:700;font-size:15px;color:#17183B;background:#FFFFFF;border:2px solid #17183B;border-radius:12px;padding:0 18px;cursor:pointer}
+.codemsg{font-size:14px;font-weight:600;margin:0 0 12px;min-height:1px}.codemsg.ok{color:#1B6B2F}.codemsg.no{color:#B3261E}
+.oc .op s{display:block;font:600 14px/1.3 Figtree,system-ui,sans-serif;color:#5A5C80}
 .k-chat [data-show~="chat"],.k-consult [data-show~="consult"]{display:revert}
 @media (max-width:860px){.oc{padding:12px 13px}.oc .op{font-size:26px}.oc .od{font-size:13px}.choose{gap:10px}}
 </style>
@@ -170,6 +174,7 @@ footer{padding-bottom:90px}
 <label for="website">Website or Instagram <span class="opt" data-show="chat">(optional)</span></label><input id="website" name="website" inputmode="url" required>
 <label id="topicslabel">What should we focus on?</label><p class="hint">Tap all that apply.</p><div class="topics" id="topics" role="group" aria-labelledby="topicslabel"></div>
 <label for="notes">Anything else? <span class="opt">(optional)</span></label><input id="notes" name="notes" maxlength="300" placeholder="e.g. Cost per sale doubled last month">
+<label for="code">Discount code <span class="opt">(optional)</span></label><div class="coderow"><input id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="30"><button type="button" id="codeBtn">Apply</button></div><p class="codemsg" id="codeMsg" role="status" aria-live="polite"></p>
 <button class="pay" type="submit" id="go">Pay ₦100,000 and book</button>
 <p class="small">Secure payment by Bachs: card or bank transfer. You pick your time right after.</p>
 <p class="small" style="margin-top:6px">Had a call with me already? <a href="/review">Leave a review</a></p>
@@ -204,15 +209,40 @@ footer{padding-bottom:90px}
   };
   const $ = (id) => document.getElementById(id);
   const f = $('f'), err = $('err'), go = $('go'), bar = $('sticky');
-  let kind = 'consult';
+  let kind = 'consult', deal = null;
+  const naira = (n) => '₦' + Number(n).toLocaleString('en-NG');
+  const priceNow = (k) => deal ? naira(deal.prices[k]) : OPTS[k].price;
+  const shortNow = (k) => deal ? OPTS[k].short.replace(OPTS[k].price, priceNow(k)) : OPTS[k].short;
+  function showPrices() {
+    document.querySelectorAll('.oc').forEach((b) => {
+      const op = b.querySelector('.op'), k = b.dataset.k; op.textContent = '';
+      if (deal) { const s = document.createElement('s'); s.textContent = OPTS[k].price; op.append(s); }
+      op.append(priceNow(k));
+    });
+    go.textContent = 'Pay ' + priceNow(kind) + ' and book';
+    $('stickytxt').textContent = shortNow(kind);
+  }
+  let codeRun = 0;
+  async function applyCode() {
+    const c = $('code').value.trim(), m = $('codeMsg'), run = ++codeRun;
+    deal = null; m.className = 'codemsg'; m.textContent = '';
+    if (c) {
+      let j = null;
+      try { j = await (await fetch('/api/code?code=' + encodeURIComponent(c))).json(); } catch (e) {}
+      if (run !== codeRun) return Boolean(deal);
+      if (j && j.ok) { deal = j; m.className = 'codemsg ok'; m.textContent = j.code + ' is on: ' + j.off + '% off until ' + j.until + '.'; }
+      else { m.className = 'codemsg no'; m.textContent = j ? "That code isn't working. Check the spelling, or remove it to carry on." : "Couldn't check the code. Please try again."; }
+    }
+    showPrices();
+    return !c || Boolean(deal);
+  }
   function show(msg) { err.textContent = msg; err.style.display = msg ? 'block' : 'none'; }
   function pick(k, push) {
     kind = OPTS[k] ? k : 'consult';
     const o = OPTS[kind];
     document.body.className = 'k-' + kind;
     document.querySelectorAll('.oc').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.k === kind)));
-    go.textContent = 'Pay ' + o.price + ' and book';
-    $('stickytxt').textContent = o.short;
+    showPrices();
     $('website').required = kind === 'consult';
     $('notes').placeholder = o.ph;
     const keep = new Set([...document.querySelectorAll('.topic[aria-pressed="true"]')].map((b) => b.textContent));
@@ -245,6 +275,7 @@ footer{padding-bottom:90px}
     tipTimer = setTimeout(() => t.classList.remove('on'), 3500);
   }
   document.querySelectorAll('.oc').forEach((b) => b.addEventListener('click', () => { pick(b.dataset.k, true); show(''); tip(b.dataset.k); }));
+  const urlCode = new URLSearchParams(location.search).get('code') || '';
   // Back from the payment page without paying: ask why, with one tap.
   const backRef = new URLSearchParams(location.search).get('back') || '';
   if (/^kc_[a-f0-9]{20}$/.test(backRef)) {
@@ -259,10 +290,14 @@ footer{padding-bottom:90px}
       };
       $('whyc').append(b);
     });
-    try { history.replaceState(null, '', location.pathname); } catch (e) {}
+    try { history.replaceState(null, '', location.pathname + (urlCode ? '?code=' + encodeURIComponent(urlCode) : '')); } catch (e) {}
   }
   const q = new URLSearchParams(location.search).get('call');
   pick(q === 'chat' || /\/chat\/?$/.test(location.pathname) ? 'chat' : 'consult', false);
+
+  $('codeBtn').addEventListener('click', applyCode);
+  $('code').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); applyCode(); } });
+  if (urlCode) { $('code').value = urlCode.toUpperCase(); applyCode(); }
 
   // "Book now" takes them to the next thing they need to fill in, or pays if everything is done.
   bar.querySelector('a').addEventListener('click', (e) => {
@@ -303,9 +338,12 @@ footer{padding-bottom:90px}
     if (missing.length) { show('Please add ' + missing.map((m) => m[1]).join(', ') + '.'); (missing[0][0] === 'notes' ? $('topics') : $(missing[0][0])).scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email.trim())) { show('Please check your email address.'); $('email').focus(); return; }
     if (String(d.phone).replace(/\D/g, '').length < 10) { show('Please check your phone number.'); $('phone').focus(); return; }
+    // A code that was typed but not applied: apply it now and let them see the new price before they pay.
+    const typed = $('code').value.trim().toUpperCase();
+    if (typed !== (deal ? deal.code : '')) { await applyCode(); $('codeMsg').scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
     let src = {};
     try { src = JSON.parse(localStorage.getItem('kc_src') || '{}'); } catch (x) {}
-    d.product = kind; d.source = src.s || 'Direct'; d.campaign = src.c || ''; d.vid = window.kcVid || '';
+    d.product = kind; d.code = deal ? deal.code : ''; d.source = src.s || 'Direct'; d.campaign = src.c || ''; d.vid = window.kcVid || '';
     go.disabled = true; go.textContent = 'Opening secure payment…';
     try {
       try { localStorage.setItem('kc_pop', 'email|' + Date.now()); } catch (e) {}
@@ -315,7 +353,7 @@ footer{padding-bottom:90px}
       location.href = j.url;
     } catch (x) {
       show(x.message || 'Something went wrong. Please try again.');
-      go.disabled = false; go.textContent = 'Pay ' + OPTS[kind].price + ' and book';
+      go.disabled = false; go.textContent = 'Pay ' + priceNow(kind) + ' and book';
     }
   });
 }

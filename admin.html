@@ -327,6 +327,11 @@ main.wrap{padding-bottom:90px}
 <div class="lt"><div class="k">Not sent yet</div><div class="v" id="s2">–</div></div>
 <div class="lt"><div class="k">Unsubscribed</div><div class="v" id="s3">–</div></div>
 </div>
+<div class="panel" style="margin-bottom:18px"><h3 class="serif">Christmas <span class="it">email</span></h3>
+<p class="sub" id="xInfo">Loading…</p>
+<iframe id="xPrev" title="Preview of the Christmas email" sandbox="" style="width:100%;height:420px;border:2px solid #17183B;border-radius:14px;background:#fff"></iframe>
+<p style="display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0"><input id="xTo" type="email" placeholder="your email" aria-label="Your email for the test" style="flex:1 1 180px;font:inherit;font-size:16px;padding:9px 12px;border:2px solid #17183B;border-radius:12px"><button type="button" id="xTest" class="wa" style="cursor:pointer">Send me a test</button></p>
+<p style="margin:10px 0 0"><button type="button" id="xSend" class="wa" style="cursor:pointer;background:#FF8AD0" disabled>Send to everyone</button> <span id="xMsg" class="more" role="status"></span></p></div>
 <div class="panel" style="margin-bottom:18px"><h3 class="serif">How your emails <span class="it">do</span></h3><p class="sub" id="emNote">Sent, opened and clicked, for the period picked at the top.</p><div id="emstats"></div></div>
 <div class="panel">
 <p style="margin:0 0 6px"><button type="button" id="wAll" class="wa" style="cursor:pointer;background:#FF8AD0">Send welcome to everyone not sent yet</button> <span id="wMsg" class="more"></span></p>
@@ -502,7 +507,41 @@ main.wrap{padding-bottom:90px}
       box.append(r);
     });
   }
-  const EMAIL_NAME = { welcome_brand: 'Welcome · runs a brand', welcome_marketer: 'Welcome · does marketing', welcome_building: 'Welcome · building something', welcome_nosy: 'Welcome · just being nosy',
+  // The Christmas email: preview, test, then send to everyone who hasn't had it.
+  let xWaiting = 0;
+  async function letter(body) {
+    try {
+      const r = await fetch('/api/admin-letter', { method: 'POST', headers: { authorization: 'Bearer ' + pw, 'content-type': 'application/json' }, body: JSON.stringify(body) });
+      return await r.json();
+    } catch (e) { return { error: 'Could not reach the site. Check your internet and try again.' }; }
+  }
+  function xShow(j) {
+    xWaiting = j.waiting || 0;
+    $('xInfo').textContent = 'Subject: ' + j.subject + ' · Sent to ' + j.sent + ' · ' + xWaiting + ' still to get it';
+    $('xSend').textContent = xWaiting ? 'Send to ' + xWaiting + (xWaiting === 1 ? ' person' : ' people') : 'Everyone has it';
+    $('xSend').disabled = !xWaiting;
+  }
+  async function loadLetter() {
+    const j = await letter({ do: 'status' });
+    if (!j.ok) { $('xInfo').textContent = j.error || 'Could not load the email.'; return; }
+    if (!$('xPrev').srcdoc) $('xPrev').srcdoc = j.html;
+    xShow(j);
+  }
+  $('xTest').addEventListener('click', async () => {
+    $('xTest').disabled = true; $('xMsg').textContent = 'Sending the test…';
+    const j = await letter({ do: 'test', to: $('xTo').value });
+    $('xMsg').textContent = j.ok ? 'Test sent. Check your inbox.' : (j.error || 'Could not send.'); $('xTest').disabled = false;
+  });
+  $('xSend').addEventListener('click', async () => {
+    if (!confirm('Send the Christmas email to ' + xWaiting + (xWaiting === 1 ? ' person' : ' people') + ' now? This cannot be undone.')) return;
+    $('xSend').disabled = true; $('xMsg').textContent = 'Sending. Keep this page open…';
+    let j;
+    do { j = await letter({ do: 'send' }); if (j.subject) { xShow(j); $('xSend').disabled = true; $('xMsg').textContent = 'Sent ' + j.sent + ', ' + j.waiting + ' to go…'; } } while (j.ok && j.batch && j.waiting);
+    $('xMsg').textContent = j.error || 'Done. Sent to ' + j.sent + '.';
+    $('xSend').disabled = !xWaiting;
+  });
+
+  const EMAIL_NAME = { christmas: 'Christmas email', welcome_brand: 'Welcome · runs a brand', welcome_marketer: 'Welcome · does marketing', welcome_building: 'Welcome · building something', welcome_nosy: 'Welcome · just being nosy',
     form_1: 'Left the form · 1st', form_2: 'Left the form · 12 hours', form_3: 'Left the form · 2 days', abandon_1: 'Left at payment · 1st', abandon_2: 'Left at payment · 12 hours', abandon_3: 'Left at payment · 2 days',
     paid: 'Payment received', scheduled: 'Time picked', remind_day: 'Day-before reminder', remind_morning: 'Morning reminder', after_call: 'After the call', review: 'Review request', support_ending: '30-day check-in' };
   function renderEmailStats(d) {
@@ -521,6 +560,7 @@ main.wrap{padding-bottom:90px}
     });
   }
   function renderSubs(d) {
+    loadLetter();
     const opened = Object.fromEntries((d.welcomeOpens || []).map((w) => [w.ref, w]));
     const list = (d.popup && d.popup.emails) || [];
     const sent = list.filter((e) => e.welcome_at && !e.unsubscribed_at).length, off = list.filter((e) => e.unsubscribed_at).length;

@@ -15,14 +15,17 @@ export async function GET(request) {
   if (!b) return go(SITE + '/letstalk');
   const P = product(b.product);
   if (b.status === 'paid') return go(`${SITE}/booked?ref=${id}`);
+  // A booking made with a discount code keeps that price for 3 days.
+  const deal = b.code && Date.now() - new Date(b.created_at).getTime() < 3 * 864e5;
+  const amount = deal ? Number(b.amount).toFixed(2) : P.price;
   if (!process.env.BACHS_SECRET_KEY) return go(SITE + P.page);
   try {
     const bachs = new Bachs({ apiKey: process.env.BACHS_SECRET_KEY });
     const session = await bachs.checkoutSessions.create({
-      pricing: { currency: 'NGN', amount: P.price },
+      pricing: { currency: 'NGN', amount },
       customer: { email: b.email, name: b.name },
       success_url: `${SITE}/booked?ref=${id}`,
-      cancel_url: `${SITE}${P.page}?back=${id}`,
+      cancel_url: `${SITE}${P.page}?back=${id}${deal ? '&code=' + b.code : ''}`,
       reference: id,
       metadata: { booking_id: id, product: P.name, source: b.source || 'Email', resumed: 'yes' }
     }, { idempotencyKey: id + '-resume-' + Math.floor(Date.now() / 36e5) });
