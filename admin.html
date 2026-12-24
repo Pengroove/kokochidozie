@@ -329,7 +329,7 @@ main.wrap{padding-bottom:90px}
 </div>
 <div class="panel" style="margin-bottom:18px"><h3 class="serif">Christmas <span class="it">email</span></h3>
 <p class="sub" id="xInfo">Loading…</p>
-<iframe id="xPrev" title="Preview of the Christmas email" sandbox="" style="width:100%;height:420px;border:2px solid #17183B;border-radius:14px;background:#fff"></iframe>
+<div id="xPrev" tabindex="0" role="region" aria-label="Preview of the Christmas email" style="max-height:420px;overflow:auto;border:2px solid #17183B;border-radius:14px;background:#fff;font:16px/1.6 Helvetica,Arial,sans-serif"></div>
 <p style="display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0"><input id="xTo" type="email" placeholder="your email" aria-label="Your email for the test" style="flex:1 1 180px;font:inherit;font-size:16px;padding:9px 12px;border:2px solid #17183B;border-radius:12px"><button type="button" id="xTest" class="wa" style="cursor:pointer">Send me a test</button></p>
 <p style="margin:10px 0 0"><button type="button" id="xSend" class="wa" style="cursor:pointer;background:#FF8AD0" disabled>Send to everyone</button> <span id="xMsg" class="more" role="status"></span></p></div>
 <div class="panel" style="margin-bottom:18px"><h3 class="serif">How your emails <span class="it">do</span></h3><p class="sub" id="emNote">Sent, opened and clicked, for the period picked at the top.</p><div id="emstats"></div></div>
@@ -524,7 +524,7 @@ main.wrap{padding-bottom:90px}
   async function loadLetter() {
     const j = await letter({ do: 'status' });
     if (!j.ok) { $('xInfo').textContent = j.error || 'Could not load the email.'; return; }
-    if (!$('xPrev').srcdoc) $('xPrev').srcdoc = j.html;
+    if (!$('xPrev').childElementCount) $('xPrev').append(...new DOMParser().parseFromString(j.html, 'text/html').body.children);
     xShow(j);
   }
   $('xTest').addEventListener('click', async () => {
