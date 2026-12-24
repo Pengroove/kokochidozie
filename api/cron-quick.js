@@ -1,6 +1,9 @@
 import { sql, ensureTables, json, note } from '../lib/db.js';
 import { sendOnce, sendLeadOnce, sendWelcome, emailsOn, abGroup, AB_MINUTES } from '../lib/email.js';
 import { syncPayments, confirmBooking } from '../lib/pay.js';
+import { sendIfDue } from '../lib/letters.js';
+
+export const config = { maxDuration: 60 };
 
 // Runs every 5 minutes: follows up people who left the booking form or the payment page.
 // Email 1 after 5 or 15 minutes (a timing test, see abGroup), email 2 after 12 hours, a personal note after 2 days.
@@ -47,6 +50,8 @@ export async function GET(request) {
   const fresh = await sql`SELECT vid FROM kc_popup WHERE email IS NOT NULL AND welcome_at IS NULL AND unsubscribed_at IS NULL
     AND email_at > now() - interval '1 hour' LIMIT 20`;
   for (const p of fresh) if (await sendWelcome(p.vid)) add('welcome');
+  // Last, because it can take most of a minute.
+  try { const l = await sendIfDue(); if (l?.sent) sent.letter = l.sent; } catch (e) { console.error('letter failed', e?.message); }
   await note('cron_quick', JSON.stringify(sent));
   return json({ ok: true, sent });
 }

@@ -327,11 +327,11 @@ main.wrap{padding-bottom:90px}
 <div class="lt"><div class="k">Not sent yet</div><div class="v" id="s2">–</div></div>
 <div class="lt"><div class="k">Unsubscribed</div><div class="v" id="s3">–</div></div>
 </div>
-<div class="panel" style="margin-bottom:18px"><h3 class="serif">Christmas <span class="it">email</span></h3>
+<div class="panel" style="margin-bottom:18px"><h3 class="serif">Boxing Day <span class="it">email</span></h3>
 <p class="sub" id="xInfo">Loading…</p>
-<div id="xPrev" tabindex="0" role="region" aria-label="Preview of the Christmas email" style="max-height:420px;overflow:auto;border:2px solid #17183B;border-radius:14px;background:#fff;font:16px/1.6 Helvetica,Arial,sans-serif"></div>
+<div id="xPrev" tabindex="0" role="region" aria-label="Preview of the email" style="max-height:420px;overflow:auto;border:2px solid #17183B;border-radius:14px;background:#fff;font:16px/1.6 Helvetica,Arial,sans-serif"></div>
 <p style="display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0"><input id="xTo" type="email" placeholder="your email" aria-label="Your email for the test" style="flex:1 1 180px;font:inherit;font-size:16px;padding:9px 12px;border:2px solid #17183B;border-radius:12px"><button type="button" id="xTest" class="wa" style="cursor:pointer">Send me a test</button></p>
-<p style="margin:10px 0 0"><button type="button" id="xSend" class="wa" style="cursor:pointer;background:#FF8AD0" disabled>Send to everyone</button> <span id="xMsg" class="more" role="status"></span></p></div>
+<p style="margin:10px 0 0"><button type="button" id="xSend" class="wa" style="cursor:pointer;background:#FF8AD0" disabled>Send to everyone</button> <button type="button" id="xHold" class="wa" style="cursor:pointer" hidden>Stop the schedule</button> <span id="xMsg" class="more" role="status"></span></p></div>
 <div class="panel" style="margin-bottom:18px"><h3 class="serif">How your emails <span class="it">do</span></h3><p class="sub" id="emNote">Sent, opened and clicked, for the period picked at the top.</p><div id="emstats"></div></div>
 <div class="panel">
 <p style="margin:0 0 6px"><button type="button" id="wAll" class="wa" style="cursor:pointer;background:#FF8AD0">Send welcome to everyone not sent yet</button> <span id="wMsg" class="more"></span></p>
@@ -507,7 +507,7 @@ main.wrap{padding-bottom:90px}
       box.append(r);
     });
   }
-  // The Christmas email: preview, test, then send to everyone who hasn't had it.
+  // The current email: preview, test, then send to everyone who hasn't had it.
   let xWaiting = 0;
   async function letter(body) {
     try {
@@ -517,8 +517,11 @@ main.wrap{padding-bottom:90px}
   }
   function xShow(j) {
     xWaiting = j.waiting || 0;
-    $('xInfo').textContent = 'Subject: ' + j.subject + ' · Sent to ' + j.sent + ' · ' + xWaiting + ' still to get it';
-    $('xSend').textContent = xWaiting ? 'Send to ' + xWaiting + (xWaiting === 1 ? ' person' : ' people') : 'Everyone has it';
+    const due = j.at && Date.now() < Date.parse(j.at) && xWaiting;
+    $('xHold').hidden = !due; $('xHold').textContent = j.off ? 'Turn the schedule back on' : 'Stop the schedule'; $('xHold').dataset.off = j.off ? '1' : '';
+    const when = !due ? '' : j.off ? 'Schedule stopped. It will not go out by itself. · ' : 'Goes out by itself ' + new Date(j.at).toLocaleString('en-GB', { timeZone: 'Africa/Lagos', weekday: 'long', day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit', hour12: true }) + ' (Lagos) · ';
+    $('xInfo').textContent = when + 'Subject: ' + j.subject + ' · Sent to ' + j.sent + ' · ' + xWaiting + ' still to get it';
+    $('xSend').textContent = xWaiting ? 'Send now to ' + xWaiting + (xWaiting === 1 ? ' person' : ' people') : 'Everyone has it';
     $('xSend').disabled = !xWaiting;
   }
   async function loadLetter() {
@@ -532,8 +535,12 @@ main.wrap{padding-bottom:90px}
     const j = await letter({ do: 'test', to: $('xTo').value });
     $('xMsg').textContent = j.ok ? 'Test sent. Check your inbox.' : (j.error || 'Could not send.'); $('xTest').disabled = false;
   });
+  $('xHold').addEventListener('click', async () => {
+    const j = await letter({ do: $('xHold').dataset.off ? 'start' : 'stop' });
+    if (j.ok) xShow(j); $('xMsg').textContent = j.ok ? (j.off ? 'Stopped.' : 'Back on.') : (j.error || 'Could not change it.');
+  });
   $('xSend').addEventListener('click', async () => {
-    if (!confirm('Send the Christmas email to ' + xWaiting + (xWaiting === 1 ? ' person' : ' people') + ' now? This cannot be undone.')) return;
+    if (!confirm('Send this email to ' + xWaiting + (xWaiting === 1 ? ' person' : ' people') + ' now? This cannot be undone.')) return;
     $('xSend').disabled = true; $('xMsg').textContent = 'Sending. Keep this page open…';
     let j;
     do { j = await letter({ do: 'send' }); if (j.subject) { xShow(j); $('xSend').disabled = true; $('xMsg').textContent = 'Sent ' + j.sent + ', ' + j.waiting + ' to go…'; } } while (j.ok && j.batch && j.waiting);
@@ -541,7 +548,7 @@ main.wrap{padding-bottom:90px}
     $('xSend').disabled = !xWaiting;
   });
 
-  const EMAIL_NAME = { christmas: 'Christmas email', welcome_brand: 'Welcome · runs a brand', welcome_marketer: 'Welcome · does marketing', welcome_building: 'Welcome · building something', welcome_nosy: 'Welcome · just being nosy',
+  const EMAIL_NAME = { christmas: 'Christmas email', boxing_day: 'Boxing Day email', welcome_brand: 'Welcome · runs a brand', welcome_marketer: 'Welcome · does marketing', welcome_building: 'Welcome · building something', welcome_nosy: 'Welcome · just being nosy',
     form_1: 'Left the form · 1st', form_2: 'Left the form · 12 hours', form_3: 'Left the form · 2 days', abandon_1: 'Left at payment · 1st', abandon_2: 'Left at payment · 12 hours', abandon_3: 'Left at payment · 2 days',
     paid: 'Payment received', scheduled: 'Time picked', remind_day: 'Day-before reminder', remind_morning: 'Morning reminder', after_call: 'After the call', review: 'Review request', support_ending: '30-day check-in' };
   function renderEmailStats(d) {
@@ -896,7 +903,7 @@ main.wrap{padding-bottom:90px}
     ['Started the form, didn\'t finish', [['form_1', 'Follow-up 1', 'After 5 or 15 minutes'], ['form_2', 'Follow-up 2', 'After 12 hours'], ['form_3', 'Personal note', 'After 2 days']]],
     ['Popup sign-ups (welcome)', [['welcome_brand', 'Runs a brand', 'Right after they sign up'], ['welcome_marketer', 'Marketer', 'Right after they sign up'], ['welcome_building', 'Building something', 'Right after they sign up'], ['welcome_nosy', 'Just nosy', 'Right after they sign up']]]
   ];
-  const KLABEL = Object.fromEntries(FLOWS.flatMap(([, st]) => st.map(([k, l]) => [k, l])));
+  const KLABEL = { christmas: 'Christmas email', boxing_day: 'Boxing Day email', ...Object.fromEntries(FLOWS.flatMap(([, st]) => st.map(([k, l]) => [k, l]))) };
   async function loadEnq() {
     let d; try { d = await api('/api/apply'); } catch { return; }
     const box = $('enq'); box.replaceChildren();
