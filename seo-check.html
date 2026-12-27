@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>What's stopping your website from ranking? | Koko Chidozie</title>
-<meta name="description" content="Put in your website link and see what is stopping it from ranking on Google, if AI recommends you, and the sales you could be missing.">
+<title>See what your customers search for and what your website is missing | Koko Chidozie</title>
+<meta name="description" content="The words people type into Google when they want what you sell, which ones your website has no page for, and the first 3 things to fix.">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://www.kokochidozie.com/seo-check">
-<meta property="og:title" content="What's stopping your website from ranking? | Koko Chidozie">
-<meta property="og:description" content="Put in your website link and see what is stopping it from ranking on Google, if AI recommends you, and the sales you could be missing.">
+<meta property="og:title" content="See what your customers search for and what your website is missing">
+<meta property="og:description" content="The words people type into Google when they want what you sell, which ones your website has no page for, and the first 3 things to fix.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://www.kokochidozie.com/og-home.png?v=2">
 <meta name="twitter:card" content="summary_large_image">
@@ -19,64 +19,68 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Figtree:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/seo.css?v=3">
+<link rel="stylesheet" href="/seo.css?v=6">
 <link rel="stylesheet" href="/type.css">
 </head>
 <body>
 <div class="wrap wide">
 <div class="top"><a class="logo" href="/">koko.</a></div>
 <main>
-<div id="ask" class="hero">
-<h1 class="serif">What's stopping your website from ranking?</h1>
-<p class="lead">Put in your link. You'll see what Google and AI see, and what to fix first.</p>
+<div id="ask" class="land">
+<div>
+<h1 class="serif">See what your customers search for and what your website is missing</h1>
+<p class="lead">You'll get the words people type into Google when they want what you sell, which ones you have no page for, and the first 3 things to fix.</p>
 <p class="err hidden" id="err" role="alert"></p>
-<form id="f" class="bar1" novalidate>
+<form id="f" novalidate>
 <div class="trap" aria-hidden="true"><label>Leave this empty <input type="text" name="website_url" tabindex="-1" autocomplete="off"></label></div>
-<label class="sr" for="url">Your website</label><input id="url" type="text" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" maxlength="300" placeholder="www.yourbrand.com">
-<button class="go" type="submit">Check my website</button>
+<div class="q"><label class="ql" for="url">Your website</label><input id="url" type="text" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" maxlength="300" placeholder="www.yourbrand.com"></div>
+<div class="g2"><div class="q"><label class="ql" for="sell">Main thing you sell</label><input id="sell" type="text" maxlength="100" placeholder="e.g. leather bags for women"></div>
+<div class="q"><label class="ql" for="place">Where are your customers?</label><input id="place" type="text" maxlength="80" placeholder="e.g. Lagos, Nigeria"></div></div>
+<button class="go" type="submit">Show me what I'm missing</button>
 </form>
-<p class="small">Free. Takes about 20 seconds.</p>
+<p class="small">Free. Takes about 20 seconds. You don't need to know anything about SEO.</p>
+</div>
+<div class="samp" role="img" aria-label="Example of the results: a list of things people search for around leather bags, showing which ones the website has a page for">
+<p class="ex">Example: a shop that sells leather bags</p>
+<p class="sh serif">5 things customers search for. This shop has a page for 1.</p>
+<ul class="srch"><li><span>leather bags for women</span><b class="yes">Has a page</b></li><li><span>leather bags for women office</span><b class="no">No page</b></li><li><span>leather bags for women laptop</span><b class="no">No page</b></li><li><span>leather bags for women crossbody</span><b class="no">No page</b></li><li><span>leather bags for women college</span><b class="no">No page</b></li></ul>
+<p class="small">Anyone searching for the other 4 will most likely buy from a shop that has a page for them.</p>
+</div>
 </div>
 <div id="busy" class="hero hidden" tabindex="-1" aria-live="polite">
 <h1 class="serif">Checking <span id="who"></span></h1>
 <p class="lead">This usually takes under a minute. Keep this page open.</p>
-<ol class="steps" id="steps"><li><i></i>Opening your website</li><li><i></i>Reading your pages</li><li><i></i>Checking what Google can see</li><li><i></i>Checking what AI can read</li></ol>
+<ol class="steps" id="steps"><li><i></i>Finding what your customers search for</li><li><i></i>Reading your website</li><li><i></i>Looking for a page that matches each search</li><li><i></i>Working out what to fix first</li></ol>
 </div>
 <div id="show">
-<section class="blk sky split"><div><h2 class="serif">See how Google shows you</h2><p>Your title and description are what people read before they decide to tap. A lot of sites give Google nothing to work with.</p></div>
-<div class="gres" role="img" aria-label="Example of a weak Google result: the title is just Home and there is no description"><p class="ex">Example</p><p class="gs"><span class="gi"></span><span><b>yourbrand.com</b><small>https://www.yourbrand.com</small></span></p><p class="gt">Home</p><p class="gd none">No description, so Google picks random words from your page.</p></div></section>
-<section class="blk lime split"><div><h2 class="serif">See if AI can read you</h2><p>People ask ChatGPT what to buy now. Some websites block it without knowing.</p></div>
-<ul class="eng" aria-label="Example"><li><b>ChatGPT</b><span class="no">Blocked</span></li><li><b>Claude</b><span class="no">Blocked</span></li><li><b>Perplexity</b><span class="yes">Allowed in</span></li><li><b>Google</b><span class="yes">Allowed in</span></li></ul></section>
-<section class="blk navy split"><div><h2 class="serif">See what you could be missing</h2><p>Put in the price of your main product.</p><div class="two"><select id="cur" aria-label="Currency"><option value="NGN">₦</option><option value="USD">$</option><option value="GBP">£</option></select><input id="pr" type="text" inputmode="decimal" aria-label="Price" value="100,000"></div></div>
-<div><p class="big serif" id="mon" aria-live="polite"></p><p class="per">a month</p><p class="small">If 100 more people found you on Google each month and 2 of them bought. It's an estimate: most online stores average 1 to 3 buyers in every 100 visitors.</p></div></section>
-<section class="blk butter split"><div><h2 class="serif">Compare with a competitor</h2><p>Add their link on your results page and see what their site does that yours doesn't.</p></div><div><a class="go" href="#url" id="up">Check my website</a></div></section>
+<section class="gets3"><h2 class="serif">What you'll know after this</h2>
+<ol><li><h3>What to put on your website</h3><p>Every search you have no page for is a page you can make. You'll see the exact words to use.</p></li><li><h3>What it could be worth</h3><p>Put in your price and see what a few more customers from Google would bring in each month.</p></li><li><h3>What to do first</h3><p>3 fixes in order, with the steps written out, so you can do them yourself or send them to whoever runs your site.</p></li></ol></section>
+<section class="who1"><p>I'm Koko. I help ecommerce brands grow with ads, email and SEO, and I made this so you can see what I'd look at first on your website. If you want help with it after, you can <a href="/letstalk">book a call</a>.</p></section>
 </div>
 </main>
 </div>
 <script>
 {
   const $ = (id) => document.getElementById(id);
-  const fail = (msg) => { $('err').textContent = msg; $('err').classList.remove('hidden'); $('url').focus(); };
+  const fail = (msg, k) => { $('err').textContent = msg; $('err').classList.remove('hidden'); $(k && $(k) ? k : 'url').focus(); };
   const src = (() => { const p = new URLSearchParams(location.search); try { return p.get('utm_source') || JSON.parse(localStorage.getItem('kc_src') || '{}').s || ''; } catch (e) { return p.get('utm_source') || ''; } })();
   const link = () => $('url').value.trim().replace(/\s/g, '');
-  const calc = () => { const v = $('pr').value.replace(/[^\d.]/g, ''); const [a, ...b] = v.split('.'); $('pr').value = a.replace(/\B(?=(\d{3})+$)/g, ',') + (b.length ? '.' + b.join('').slice(0, 2) : ''); $('mon').textContent = new Intl.NumberFormat('en', { style: 'currency', currency: $('cur').value, currencyDisplay: 'narrowSymbol', maximumFractionDigits: 0 }).format(Math.min(1e10, +v || 0) * 2); };
-  $('pr').addEventListener('input', calc); $('cur').addEventListener('change', calc); calc();
-  $('up').addEventListener('click', (e) => { e.preventDefault(); window.scrollTo(0, 0); $('url').focus(); });
   let timer;
   $('f').addEventListener('submit', async (e) => {
     e.preventDefault(); $('err').classList.add('hidden');
-    if (!/^(https?:\/\/)?[^\s\/]+\.[a-z]{2,}/i.test(link())) return fail('Please check your website link.');
+    if (!/^(https?:\/\/)?[^\s\/]+\.[a-z]{2,}/i.test(link())) return fail('Please check your website link.', 'url');
+    for (const [k, m] of [['sell', 'Please add what you sell.'], ['place', 'Please add where your customers are.']]) if (!$(k).value.trim()) return fail(m, k);
     $('who').textContent = link().replace(/^https?:\/\//i, '').replace(/^www\./i, '').replace(/\/.*$/, '');
     const flip = (on) => { $('ask').classList.toggle('hidden', on); $('show').classList.toggle('hidden', on); $('busy').classList.toggle('hidden', !on); };
     flip(true); window.scrollTo(0, 0); $('busy').focus({ preventScroll: true });
     const li = [...$('steps').children]; let i = 0; const paint = () => li.forEach((x, k) => { x.className = k < i ? 'ok' : k === i ? 'on' : ''; }); paint();
     clearInterval(timer); timer = setInterval(() => { if (i < li.length - 1) { i++; paint(); } }, 3500);
     try {
-      const r = await fetch('/api/seo-check', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ url: link(), source: src, website_url: document.querySelector('[name="website_url"]').value }) });
+      const r = await fetch('/api/seo-check', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ url: link(), sell: $('sell').value.trim(), place: $('place').value.trim(), source: src, website_url: document.querySelector('[name="website_url"]').value }) });
       const j = await r.json().catch(() => ({}));
-      if (!r.ok || !j.id) throw new Error(j.error || "We couldn't finish the check. Please try again in a minute.");
+      if (!r.ok || !j.id) throw Object.assign(new Error(j.error || "We couldn't finish the check. Please try again in a minute."), { field: j.field });
       i = li.length; paint(); location.href = '/seo-report?id=' + j.id;
-    } catch (x) { clearInterval(timer); flip(false); fail(x instanceof TypeError ? 'Your connection dropped. Please try again.' : x.message); }
+    } catch (x) { clearInterval(timer); flip(false); fail(x instanceof TypeError ? 'Your connection dropped. Please try again.' : x.message, x.field); }
   });
   // Coming back with the browser's back button shows the form again, not a finished progress list.
   addEventListener('pageshow', (e) => { if (e.persisted) location.reload(); });

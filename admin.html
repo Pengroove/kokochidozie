@@ -226,6 +226,7 @@ main.wrap{padding-bottom:90px}
 #th_frame{width:100%;max-width:720px;height:640px;border:2px solid #17183B;border-radius:14px;background:#fff;margin-top:16px}
 .wkbox{margin-top:44px}.wkrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 16px;max-width:720px}.wkrow>b{flex:1 1 100%}.wkrow figure{margin:0;position:relative}.wkrow img{display:block;width:84px;height:105px;object-fit:cover;border-radius:10px;background:#fff}
 .wkrow figure button{position:absolute;top:-8px;right:-8px;width:32px;height:32px;border-radius:50%;border:2px solid #17183B;background:#fff;color:#17183B;font:700 16px/1 Figtree,sans-serif;cursor:pointer}
+.prosp .cbtn{justify-self:start}.prosp{display:grid;gap:10px;max-width:520px}.prosp input{font:inherit;font-size:16px;min-height:48px;padding:10px 14px;border:2px solid #17183B;border-radius:12px;background:#fff;color:#17183B;width:100%;min-width:0}.note1{background:#F1F6FF;border-radius:14px;padding:14px 16px;margin:12px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;line-height:1.5}
 </style>
 </head>
 <body>
@@ -381,7 +382,7 @@ main.wrap{padding-bottom:90px}
 <h4 class="abh">Started the form, didn't submit</h4><div id="abforms"></div></div>
 </div>
 <div id="bv-enquiries" class="hidden"><p class="sub">People who filled the forms on <a href="/ecommerce" target="_blank">/ecommerce</a> , <a href="/brand-strategy" target="_blank">/brand-strategy</a> and <a href="/work-with-me" target="_blank">/work-with-me</a>. Newest first.</p><div id="enq"></div></div>
-<div id="bv-sites" class="hidden"><div class="panel" style="margin:0 0 16px"><h3 class="serif">Full report <span class="it" id="siteSell"></span></h3><p class="sub" id="siteSub"></p><button type="button" class="cbtn main" id="siteBtn"></button></div><p class="sub">Everyone who checked a website on <a href="/seo-check" target="_blank">/seo-check</a>. Newest first.</p><p class="warn hidden" id="siteErr"></p><div id="sites"></div></div>
+<div id="bv-sites" class="hidden"><div class="panel" style="margin:0 0 16px"><h3 class="serif">Full report <span class="it" id="siteSell"></span></h3><p class="sub" id="siteSub"></p><button type="button" class="cbtn main" id="siteBtn"></button></div><div class="panel" style="margin:0 0 16px"><h3 class="serif">Check a prospect</h3><p class="sub">Put in a business you want to reach out to. You get an email and a DM written from what's missing on their website, ready to copy.</p><form id="prosp" class="prosp" novalidate><input id="pr_url" inputmode="url" autocapitalize="none" placeholder="Their website" aria-label="Their website" maxlength="300"><input id="pr_sell" placeholder="Main thing they sell" aria-label="Main thing they sell" maxlength="100"><input id="pr_place" placeholder="Where their customers are" aria-label="Where their customers are" maxlength="80"><button class="cbtn main" id="pr_go">Check them</button></form><p id="pr_msg" class="sub" role="status"></p></div><p class="sub">Everyone who checked a website on <a href="/seo-check" target="_blank">/seo-check</a>. Newest first.</p><p class="warn hidden" id="siteErr"></p><div id="sites"></div></div>
 <div id="bv-reviews" class="hidden">
 <div class="panel" ><h3 class="serif"><span class="it">Reviews</span></h3><p class="sub">Clients leave these through the "Leave a review" link in your review-request email (or share <b>kokochidozie.com/review</b> yourself). Nothing shows on your site until you approve it.</p><div id="revs"></div></div>
 </div>
@@ -1073,12 +1074,19 @@ main.wrap{padding-bottom:90px}
   $('th_del').addEventListener('click', async () => { if (!confirm('Delete this for good? This can\'t be undone.')) return; try { await thPost({ action: 'delete', id: th.id }); thForget(); $('th_back').click(); } catch (e) { thSay(e.message, true); } });
   addEventListener('beforeunload', (e) => { if (thDirty) e.preventDefault(); });
 
+  $('prosp').addEventListener('submit', async (e) => {
+    e.preventDefault(); const v = (k) => $('pr_' + k).value.trim(); $('pr_go').disabled = true; $('pr_msg').textContent = 'Checking their website. This takes about 20 seconds.';
+    try {
+      const r = await fetch('/api/seo-check', { method: 'POST', headers: { authorization: 'Bearer ' + pw, 'content-type': 'application/json' }, body: JSON.stringify({ url: v('url'), sell: v('sell'), place: v('place'), source: 'you' }) }); const j = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(j.error || "That didn't work. Please try again."); await loadSites(); $('prosp').reset(); $('pr_msg').textContent = 'Done. Their results and your message are at the top of the list below.';
+    } catch (x) { $('pr_msg').textContent = x instanceof TypeError ? "You're offline. Try again in a minute." : x.message; } $('pr_go').disabled = false;
+  });
   async function loadSites() {
     let d; try { d = await api('/api/admin-seo'); } catch { return; }
     const send = (body) => api('/api/admin-seo', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
     $('bswS').textContent = d.items.filter((x) => Date.now() - new Date(x.created_at) < 7 * 864e5).length || '';
     $('siteSell').textContent = d.selling ? 'is on sale' : 'is not on sale';
-    $('siteSub').textContent = d.selling ? 'People can pay ₦35,000 on their results page to open every fix.' : 'People see the free check and a button to book a call. Turn this on when you are happy with the full reports.';
+    $('siteSub').textContent = d.selling ? 'People can pay ₦35,000 on their results page to open every fix.' : 'People see the free results and a button to book a call. Turn this on when you are happy with the full reports.';
     $('siteBtn').textContent = d.selling ? 'Stop selling' : 'Start selling at ₦35,000';
     $('siteBtn').onclick = async () => { $('siteBtn').disabled = true; try { await send({ selling: !d.selling }); await loadSites(); } catch (e) { alert(e.message); } $('siteBtn').disabled = false; };
     const bad = d.aiError && Date.now() - new Date(d.aiError.at) < 2 * 864e5; $('siteErr').classList.toggle('hidden', !bad);
@@ -1093,7 +1101,11 @@ main.wrap{padding-bottom:90px}
       const act = el('div', 'cact'); const o = el('a', 'cbtn main', x.unlocked_at ? 'Open full report' : 'Open results'); o.href = '/seo-report?id=' + x.id; o.target = '_blank'; act.append(o);
       if (!x.unlocked_at) { const u = el('button', 'cbtn', 'Make full report'); u.type = 'button'; u.onclick = async () => { u.disabled = true; try { await send({ unlock: x.id }); await loadSites(); } catch (e) { alert(e.message); u.disabled = false; } }; act.append(u); }
       if (x.email) { const m = el('a', 'cbtn', 'Email'); m.href = 'mailto:' + x.email; act.append(m); }
-      c.append(act); [['Email', x.email], ['Sells', x.sell], ['Customers in', x.place], ['Main product price', x.price ? (sym[x.currency] || '') + Number(x.price).toLocaleString('en') : '']].filter((r) => r[1]).forEach(([k, v]) => { const r = el('p', 'enqrow'); r.append(el('small', null, k)); r.append(el('span', null, v)); c.append(r); });
+      if (x.note) {
+        const box = el('div', 'note1 hidden'), copy = (label, text) => { const k = el('button', 'cbtn', label); k.type = 'button'; k.onclick = async () => { box.textContent = text; box.classList.remove('hidden'); try { await navigator.clipboard.writeText(text); k.textContent = 'Copied'; setTimeout(() => { k.textContent = label; }, 1500); } catch (e) { getSelection().selectAllChildren(box); } }; return k; };
+        act.append(copy('Copy outreach email', 'Subject: ' + x.note.subject + '\n\n' + x.note.email), copy('Copy DM', x.note.dm)); x.box = box;
+      }
+      c.append(act); if (x.box) c.append(x.box); [['Email', x.email], ['Sells', x.sell], ['Customers in', x.place], ['Main product price', x.price ? (sym[x.currency] || '') + Number(x.price).toLocaleString('en') : '']].filter((r) => r[1]).forEach(([k, v]) => { const r = el('p', 'enqrow'); r.append(el('small', null, k)); r.append(el('span', null, v)); c.append(r); });
       box.append(c);
     });
   }

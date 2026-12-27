@@ -14,7 +14,7 @@ let D, visitors = 100, rate = 2;
 const money = (n) => new Intl.NumberFormat('en', { style: 'currency', currency: D.currency, currencyDisplay: 'narrowSymbol', maximumFractionDigits: n % 1 ? 2 : 0 }).format(n);
 function cta() {
   if (D.open) return null;
-  if (!D.selling) return link('Talk to me about fixing it', '/letstalk', 'go');
+  if (!D.selling) return null;
   if (!D.ready) return link(`Get every fix written for you, ₦${D.full.toLocaleString('en')}`, '#you', 'go');
   const err = h('p', 'err hidden'); err.setAttribute('role', 'alert'); err.style.marginTop = '14px';
   return h('div', null, btn(`Get every fix written for you, ₦${D.full.toLocaleString('en')}`, async (b) => {
@@ -23,20 +23,55 @@ function cta() {
     catch (e) { say(err, e.message); b.disabled = false; }
   }, 'go'), err);
 }
-function ring() {
-  const c = 2 * Math.PI * 44, part = D.passed / D.total, t = document.createElement('template');
-  t.innerHTML = `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="none" stroke="#E3E5F2" stroke-width="11"/><circle cx="50" cy="50" r="44" fill="none" stroke="#2E45F5" stroke-width="11" stroke-linecap="round" stroke-dasharray="${c * part} ${c}"/></svg>`;
-  return h('div', 'ring', t.content.firstChild, h('div', null, h('strong', 'serif', String(D.passed)), h('span', null, `of ${D.total} checks`), h('span', null, 'passed')));
+// Each problem, said as the thing to do about it.
+const city = () => (D.place || '').split(',')[0].trim();
+const DO = { blocked: 'Let Google back into your website', noindex: 'Take your pages out of hiding', empty: 'Make your words readable to Google', https: 'Make your website secure', canonical: 'Stop pointing Google to another website', mobile: 'Make your website fit phones', 'title-missing': 'Give every page a title', 'title-vague': 'Say what you sell in your homepage title', thin: 'Say more about what you sell', slow: 'Make your website open faster', content: 'Answer the questions customers ask before buying', 'title-same': 'Give each page its own title', h1: 'Add a main heading to your homepage', 'h1-vague': 'Say what you sell in your main heading', details: 'Show Google who is behind the business', 'product-data': 'Get your prices showing on Google', 'ai-blocked': 'Let AI tools read your website', desc: 'Write the text people read under your link', sitemap: 'Give Google a list of your pages', dead: 'Fix the broken links', two: 'Use one web address', http: 'Send everyone to the secure version', alt: 'Describe your photos', contact: 'Show people how to reach you' };
+const doing = (f) => (f.id === 'place' && city() ? `Say that you serve ${city()}` : DO[f.id] || f.title);
+const cap = (t) => { for (const p of (D.place || '').split(',').map((x) => x.trim()).filter((x) => x.length > 2)) t = t.replace(new RegExp('\\b' + p.replace(/[^\w\s-]/g, '') + '\\b', 'gi'), p); return t.replace(/^./, (c) => c.toUpperCase()); };
+// Broad searches like "best brands" are hard for one shop to make a page for, so they come last.
+const broad = (q) => /\b(best|brands?|price|prices|cost|sale|how|where|what|cheap|list)\b/.test(q);
+const gaps = () => D.searches.filter((x) => x.has !== 'page');
+// The first three jobs: anything keeping Google out, then a page for a search they're missing, then the rest in order.
+function plan() {
+  const g = [...gaps()].sort((a, b) => (a.q === D.searches[0].q) - (b.q === D.searches[0].q) || (a.has === 'mention') - (b.has === 'mention') || broad(a.q) - broad(b.q))[0], stop = D.found.filter((f) => f.level === 1), rest = D.found.filter((f) => f.level > 1 && !(g && f.id === 'content'));
+  const all = [...stop.slice(0, 2), ...(g ? [{ page: g.q }] : []), ...stop.slice(2), ...rest]; return { first: all.slice(0, 3), then: all.slice(3) };
 }
 function intro() {
-  const n = D.found.length, top = D.found.filter((f) => f.level === 1).length, x = h('div');
-  x.append(h('h1', 'serif', n && !top ? `${n} ${n === 1 ? 'thing' : 'things'} to fix on ${D.host}` : n ? `${n} ${n === 1 ? 'thing is' : 'things are'} holding ${D.host} back` : `We found nothing big holding ${D.host} back`));
-  x.append(h('p', 'lead', n ? (top ? `${top === 1 ? '1 needs' : top + ' need'} fixing first. ` : '') + `We read ${D.read === 1 ? 'one page' : D.read + ' pages'} of your site.` : `We read ${D.read === 1 ? 'one page' : D.read + ' pages'} and the basics are in place. To rank higher from here, you need more useful pages and other websites linking to you.`));
-  const row = h('div', 'row noprint'); row.append(link(D.open && D.ready ? 'Go to my written fixes' : 'See what to fix', D.open && D.ready ? '#written' : n ? '#problems' : '#google', 'go')); if (D.open) row.append(btn('Save as PDF', () => print())); x.append(row);
-  if (D.fixed) x.append(h('p', 'fix', D.fixed.length ? `Fixed since your first check: ${D.fixed.join('. ')}.` : "Nothing from your first check has changed yet. If you've just made a change, give it a few minutes and check again."));
-  const s = h('section', 'hero' + (D.total ? ' sum1' : ''), x, D.total ? ring() : null); s.id = 'top'; return s;
+  const n = D.searches.length, has = n - gaps().length, shut = D.found.some((f) => ['blocked', 'empty'].includes(f.id) || (f.id === 'noindex' && f.level === 1)), s = h('section', 'said'); s.id = 'top';
+  const [t, sub] = shut ? [`Google can't read ${D.host} properly`, 'Until that changes, customers searching for what you sell will have a hard time finding you. Start with the first fix below.']
+    : n >= 4 ? [has === n ? `You have a page for all ${n} of the searches I checked` : `I found ${n} things your customers search for. You have a page for ${has || 'none'}${has ? '' : ' of them'}.`, has === n ? "That's a strong start. The next step is making those pages better than the ones ranking above you." : `When someone types in one of ${has ? `the other ${n - has}` : 'these'}, Google has no page of yours made for it, so they're more likely to buy from someone else.`]
+    : [D.found.length ? `Here's what to fix first on ${D.host}` : `${D.host} has the basics right`, `I read ${D.read === 1 ? 'one page' : D.read + ' pages'} of your website.`];
+  s.append(h('h1', 'serif', t), h('p', 'lead', sub));
+  if (D.fixed) s.append(h('p', 'fix', D.fixed.length ? `Fixed since your first check: ${D.fixed.join('. ')}.` : "Nothing from your first check has changed yet. If you've just made a change, give it a few minutes and check again."));
+  const row = h('div', 'row noprint', D.open && D.ready ? link('Go to my written fixes', '#written', 'go') : link('Show me what to do first', '#first', 'go')); if (D.open) row.append(btn('Save as PDF', () => print())); s.append(row); return s;
 }
-
+function searchList() {
+  if (D.searches.length < 4) return null;
+  const s = h('section', 'part'); s.id = 'searches';
+  s.append(h('h2', 'serif', 'What people type into Google'), h('p', null, `These are Google's own suggestions around "${D.sell}". The ones marked "No page" are pages you could make.`));
+  const say = { page: ['yes', 'You have a page'], mention: ['half', 'Only mentioned'], no: ['no', 'No page'] };
+  s.append(h('div', 'panel1', h('ul', 'srch', ...[...D.searches].sort((a, b) => (a.has === 'page') - (b.has === 'page')).map((x) => h('li', null, h('span', null, x.q), h('b', say[x.has][0], say[x.has][1])))))); return s;
+}
+function step(f, i) {
+  const x = h('div');
+  if (f.page) {
+    const q = cap(f.page), t = q.length + D.business.length + 3 <= 60 ? `${q} | ${D.business}` : q, others = gaps().filter((g) => g.q !== f.page).length;
+    x.append(h('h3', null, `Make a page for "${f.page}"`), h('p', null, "People already search for this and you have nothing for Google to show them."),
+      h('ol', null, h('li', null, 'Make a new page and use this as its title and main heading:')), copyBox('Title', t),
+      Object.assign(h('ol', null, h('li', null, 'Show the products or services that match, with photos and prices.'), h('li', null, `Answer what a buyer would ask you: sizes or options, how long it takes, delivery${city() ? ' in ' + city() : ''} and how to pay.`), h('li', null, 'Link to it from your homepage or menu so Google and customers can get to it.')), { start: 2 }));
+    if (others) x.append(h('p', 'small', `Then do the same for the other ${others === 1 ? 'one' : others}, one a week.`));
+  } else {
+    x.append(h('h3', null, doing(f)), h('p', null, f.why)); if (f.seen) x.append(h('p', 'seen', f.seen));
+    if (f.fix) x.append(h('ol', null, ...f.fix.map((t) => h('li', null, t))));
+    if (f.pages && f.pages.length > 1) x.append(h('details', 'pg', h('summary', null, `See the ${f.pages.length} pages`), ...f.pages.map(visit)));
+  }
+  return h('div', 'do', h('strong', null, String(i + 1)), x);
+}
+function firstThree() {
+  const p = plan(), s = h('section', 'part'); s.id = 'first'; if (!p.first.length) return null;
+  s.append(h('h2', 'serif', p.first.length === 1 ? 'Do this first' : `Do these ${p.first.length} things first`), h('p', null, 'In this order. You can do them yourself or send this page to whoever runs your website.'), ...p.first.map(step));
+  if (!D.open) { const c = cta(); if (c) s.append(c); } return s;
+}
 const cutAt = (t, n) => (t.length > n ? t.slice(0, n).replace(/\s+\S*$/, '') + ' ...' : t);
 function listing(p, label) {
   const url = new URL(p.url), path = url.pathname.split('/').filter(Boolean);
@@ -44,32 +79,30 @@ function listing(p, label) {
     h('p', 'gt' + (p.title ? '' : ' none'), p.title ? cutAt(p.title, 60) : 'No title on this page'), h('p', 'gd' + (p.desc || p.hide ? '' : ' none'), p.hide ? '' : p.desc ? cutAt(p.desc, 155) : 'No description, so Google picks random words from your page.'));
 }
 function google() {
-  const s = h('section', 'blk sky'); s.id = 'google';
+  const s = h('section', 'part panel1'); s.id = 'google';
   const box = h('div'), pick = h('div', 'row gpick noprint'), note = h('p');
   const show = (i) => {
     const p = D.listings[i], bad = []; box.replaceChildren(listing(p, 'Now'));
     if (!p.title) bad.push('has no title'); else if (p.title.length > 65) bad.push('has a title that gets cut off'); else if (p.title.length < 15) bad.push('has a title too short to say what you sell');
     if (!p.desc) bad.push('has no description'); else if (p.desc.length > 165) bad.push('has a description that gets cut off');
-    note.textContent = bad.length ? `This page ${bad.join(' and ')}.` : 'The title and description on this page are a good length.';
+    note.textContent = bad.length ? `This is how you look on Google. This page ${bad.join(' and ')}, so there is less reason to pick you over the next result.` : 'This is how you look on Google. The title and description on this page are a good length.';
     // With what they sell, the homepage gets a clearer title to compare against.
     if (i === 0 && D.ready && D.found.some((f) => f.id === 'title-vague' || f.id === 'title-missing')) { const base = D.sell.trim().replace(/^./, (c) => c.toUpperCase()) + ' in ' + D.place.split(',')[0].trim(), full = base + ' | ' + D.business; const g = listing({ ...p, title: full.length <= 60 ? full : base, hide: !p.desc }, 'A clearer title'); g.classList.add('gnew'); box.append(g); }
     [...pick.children].forEach((b, k) => b.setAttribute('aria-pressed', k === i));
   };
   if (D.listings.length > 1) D.listings.forEach((p, i) => pick.append(btn(i ? decodeURIComponent(new URL(p.url).pathname.split('/').filter(Boolean).pop() || 'page').replace(/[-_]/g, ' ').slice(0, 24) : 'Homepage', () => show(i))));
-  s.append(h('div', 'split', h('div', null, h('h2', 'serif', 'How Google shows you'), note, h('p', 'small', "This is what your pages give Google. Sometimes Google changes the wording itself.")), h('div', null, pick, box))); show(0); return s;
+  s.append(h('div', 'split', h('div', null, h('h2', 'serif', 'What people see before they tap'), note, h('p', 'small', 'Sometimes Google changes the wording itself.')), h('div', null, pick, box))); show(0); return s;
 }
 function reach() {
-  const no = D.access.filter((x) => !x.ok).map((x) => x.name), s = h('section', 'blk lime'); s.id = 'reach';
-  const few = D.words < 100;
-  s.append(h('div', 'split', h('div', null, h('h2', 'serif', 'Who can read your website'), h('p', null, no.length ? `Your site tells ${no.length > 1 ? no.slice(0, -1).join(', ') + ' and ' + no.at(-1) : no[0]} to stay out, so ${no.length > 1 ? 'they are' : 'it is'} less likely to send you customers.` : 'Google and the main AI tools are all allowed in.')),
-    h('ul', 'eng', ...D.access.map((x) => h('li', null, h('b', null, x.name), h('span', x.ok ? 'yes' : 'no', x.ok ? 'Allowed in' : 'Blocked'))))));
-  s.append(h('div', 'quote', h('b', null, few ? `They only find ${D.words} ${D.words === 1 ? 'word' : 'words'} on your homepage` : `What they read first on your homepage (${D.words.toLocaleString('en')} words in all)`), D.reads ? D.reads + (D.reads.length > 350 ? ' ...' : '') : 'Nothing. Your text only appears after extra code runs, and most AI tools never see it.'));
+  const no = D.access.filter((x) => !x.ok).map((x) => x.name), few = D.words < 100, s = h('section', 'part panel1'); s.id = 'reach';
+  s.append(h('div', 'split', h('div', null, h('h2', 'serif', no.length || few ? "AI can't read all of your website" : 'AI can read your website'), h('p', null, no.length ? `More people now ask AI what to buy. Your website tells ${no.length > 1 ? no.slice(0, -1).join(', ') + ' and ' + no.at(-1) : no[0]} to stay out, so ${no.length > 1 ? 'they are' : 'it is'} less likely to mention you.` : few ? 'It is allowed in, but finds almost no words on your homepage.' : "More people now ask AI what to buy, and yours is open to all of the main ones. What they say about you depends on the words on your pages.")),
+    h('div', null, h('p', 'ql', `The first words it finds on your homepage`), h('p', 'quote', D.reads ? D.reads + (D.reads.length > 350 ? ' ...' : '') : 'Nothing. Your text only appears after extra code runs, and most AI tools never see it.'))));
   return s;
 }
 
 const digits = (v) => { const [a, ...b] = v.replace(/[^\d.]/g, '').split('.'); return a.replace(/\B(?=(\d{3})+$)/g, ',') + (b.length ? '.' + b.join('').slice(0, 2) : ''); };
 function loss() {
-  const s = h('section', 'blk navy loss'); s.id = 'loss';
+  const s = h('section', 'part blk navy loss'); s.id = 'loss';
   const big = h('p', 'big serif'), sum = h('p', 'sum'), year = h('p', 'per'), dots = h('div', 'dots'); dots.setAttribute('aria-hidden', 'true');
   big.setAttribute('aria-live', 'polite');
   for (let i = 0; i < 100; i++) dots.append(h('b'));
@@ -86,18 +119,18 @@ function loss() {
   const read = () => { pr.value = digits(pr.value); D.price = Math.min(1e10, +pr.value.replace(/,/g, '') || 0); D.currency = cur.value; paint(); };
   pr.addEventListener('input', read); cur.addEventListener('change', read);
   const group = (label, vals, key, fn) => { const r = h('div', 'row'); vals.forEach((v) => { const b = btn(v.toLocaleString('en'), () => { fn(v); paint(); }); b.dataset[key] = v; r.append(b); }); r.setAttribute('role', 'group'); r.setAttribute('aria-label', label); return h('div', 'ctl noprint', h('span', null, label), r); };
-  s.append(h('h2', 'serif', 'What you could be missing'), h('p', 'lead', "Estimated sales from people who'd find you on Google if you ranked."),
+  s.append(h('h2', 'serif', 'What a few more customers would be worth'), h('p', 'lead', 'Put in the price of your main product or service. This is what you could make if more people found you on Google.'),
     h('div', 'split', h('div', null, h('div', 'q', lab, h('div', 'two', cur, pr)), group('Visitors from Google in a month', [100, 300, 1000], 'v', (v) => { visitors = v; }), group('Buyers in every 100 visitors', [1, 2, 3], 'r', (v) => { rate = v; })), h('div', null, big, year, dots, sum)),
     h('p', 'small', 'This is an estimate. Most online stores average between 1 and 3 buyers in every 100 visitors, so it starts at 2. How many visitors you could get depends on how many people search for what you sell.'));
   paint(); return s;
 }
 
 function compare() {
-  const s = h('section', 'blk butter'); s.id = 'compare'; const R = D.rival, me = D.stats;
-  s.append(h('h2', 'serif', R ? `You and ${R.host}` : 'Compare with a competitor'), h('p', null, R ? 'A tick shows who is ahead on each one.' : "Add the website of someone you compete with and see what their site does that yours doesn't."));
+  const s = h('section', 'part panel1'); s.id = 'compare'; const R = D.rival, me = D.stats;
+  s.append(h('h2', 'serif', R ? `You and ${R.host}` : 'See what your competitor has'), h('p', null, R ? (R.searches?.length >= 4 ? `They have a page for ${R.searches.filter((x) => x.has === 'page').length} of the ${R.searches.length} searches. You have a page for ${D.searches.filter((x) => x.has === 'page').length}.` : 'A tick shows who is ahead on each one.') : 'Who do your customers buy from when they don\'t buy from you? Add their website and see what they have that you don\'t.'));
   if (R) {
     const o = R.stats, yn = (v) => (v ? 'Yes' : 'No'), pct = (d) => d[0] / d[1];
-    const rows = [['Pages listed for Google', me.pages, o.pages, (v) => (v == null ? 'No list found' : v >= 3000 ? '3,000+' : v.toLocaleString('en'))], ['Words on a typical page', me.words, o.words, (v) => v.toLocaleString('en')],
+    const pg = (l) => l.filter((x) => x.has === 'page').length, rows = [...(R.searches?.length >= 4 && R.searches.length === D.searches.length ? [['Searches with a page', pg(D.searches), pg(R.searches), (v) => `${v} of ${R.searches.length}`]] : []), ['Pages listed for Google', me.pages, o.pages, (v) => (v == null ? 'No list found' : v >= 3000 ? '3,000+' : v.toLocaleString('en'))], ['Words on a typical page', me.words, o.words, (v) => v.toLocaleString('en')],
       ['Pages with a description', pct(me.desc), pct(o.desc), (v) => Math.round(v * 100) + '%'], ['Blog or guides', me.blog, o.blog, yn], ['Business details Google and AI can read', me.details, o.details, yn],
       ['Search and AI tools allowed in', me.ai, o.ai, (v) => v + ' of 5'], ['Time before the page starts loading', -me.reply, -o.reply, (v) => (-v / 1000).toFixed(1) + 's']];
     const cell = (v, w, f) => h('td', f(v) !== f(w) && +(v || 0) > +(w || 0) ? 'win' : '', f(v));
@@ -111,54 +144,55 @@ function compare() {
   s.append(f, err); return s;
 }
 
-// What they sell sharpens the checks and, when AI is available, starts the customer questions.
+// Keeps the results for them, and lets me follow up. Asking AI costs money, so it waits for this too.
 function you() {
-  const s = h('section', 'blk sky noprint'); s.id = 'you';
-  s.append(h('h2', 'serif', D.aiOn ? 'Does AI recommend you?' : 'Check it against what customers search'), h('p', null, D.aiOn ? "Tell me what you sell and I'll ask AI the questions your customers would ask, then show you who it names." : "Tell me what you sell and I'll check if your pages use the words customers type into Google."));
-  const F = [['sell', 'What do you sell?', 'e.g. leather bags for women', 100, ''], ['place', 'Where are your customers?', 'City, country', 80, ''], ['business', 'Business name', '', 80, D.business], ['email', 'Your email', "I'll send you the link to this page", 160, '']], el = {};
-  const g = h('div', 'g2', ...F.map(([k, l, ph, m, v]) => { const i = h('input'); i.id = 'd_' + k; i.type = k === 'email' ? 'email' : 'text'; i.placeholder = ph; i.maxLength = m; i.value = v; if (k === 'email') i.autocomplete = 'email'; el[k] = i; const lb = h('label', 'ql', l); lb.htmlFor = i.id; return h('div', 'q', lb, i); }));
-  const err = h('p', 'err hidden'); err.setAttribute('role', 'alert'); const go = h('button', 'go', D.aiOn ? 'Ask AI about my business' : 'Check my pages'); const f = h('form', null, g, err, go); f.noValidate = true;
+  const s = h('section', 'part panel1 noprint'); s.id = 'you';
+  s.append(h('h2', 'serif', D.aiOn ? 'Find out who AI recommends' : 'Keep these results'), h('p', null, D.aiOn ? "I'll ask AI the questions your customers would ask, show you who it names, and send you the link to this page." : "I'll send you the link, so you can work through the list and come back to it."));
+  const F = [...(D.ready ? [] : [['sell', 'What do you sell?', 'e.g. leather bags for women', 100], ['place', 'Where are your customers?', 'e.g. Lagos, Nigeria', 80]]), ['email', 'Your email', 'Your email', 160]], el = {};
+  const box = h('div', D.ready ? 'ask1' : 'g2'), err = h('p', 'err hidden'); err.setAttribute('role', 'alert'); err.style.marginTop = '14px';
+  F.forEach(([k, l, ph, m]) => { const i = h('input'); i.id = 'd_' + k; i.type = k === 'email' ? 'email' : 'text'; i.placeholder = ph; i.maxLength = m; if (k === 'email') i.autocomplete = 'email'; el[k] = i; if (D.ready) { i.setAttribute('aria-label', l); box.append(i); } else { const lb = h('label', 'ql', l); lb.htmlFor = i.id; box.append(h('div', 'q', lb, i)); } });
+  const go = h('button', 'go', D.aiOn ? 'Ask AI' : 'Send me the link'), f = h('form', null, box, err); f.noValidate = true; (D.ready ? box : f).append(go);
   f.addEventListener('submit', async (e) => {
     e.preventDefault(); err.classList.add('hidden'); const label = go.textContent;
-    for (const [k, m] of [['sell', 'Please add what you sell.'], ['place', 'Please add where your customers are.']]) if (!el[k].value.trim()) { say(err, m); return el[k].focus(); }
+    for (const [k, m] of [['sell', 'Please add what you sell.'], ['place', 'Please add where your customers are.']]) if (el[k] && !el[k].value.trim()) { say(err, m); return el[k].focus(); }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.email.value.trim())) { say(err, 'Please check your email address.'); return el.email.focus(); }
-    go.disabled = true; go.textContent = 'Checking';
-    try { await api('/api/seo-check', { id, price: D.price, currency: D.currency, ...Object.fromEntries(Object.entries(el).map(([k, i]) => [k, i.value.trim()])) }); await refresh(); draw(); document.getElementById(D.aiOn ? 'ai' : 'google').scrollIntoView(); slow(); }
-    catch (x) { say(err, x.message); go.disabled = false; go.textContent = label; }
+    go.disabled = true; go.textContent = 'Sending'; const was = D.ready;
+    try {
+      await api('/api/seo-check', { id, price: D.price, currency: D.currency, ...Object.fromEntries(Object.entries(el).map(([k, i]) => [k, i.value.trim()])) }); await refresh();
+      if (!was) { draw(); window.scrollTo(0, 0); } else { const done = h('section', 'part panel1', h('h2', 'serif', "It's on its way"), h('p', null, 'Check your email for the link. If you can\'t see it, look in spam.')); done.id = 'you'; s.replaceWith(...(showAi() ? [aiCard()] : []), done); }
+      slow();
+    } catch (x) { say(err, x.message); go.disabled = false; go.textContent = label; }
   });
   s.append(f); return s;
 }
 
-const LEVEL = { 1: 'Fix first', 2: 'Fix next', 3: 'Smaller things' };
 function problems() {
-  const s = h('section', 'card'); s.id = 'problems';
-  s.append(h('h2', 'serif', D.found.length ? "What's stopping you from ranking" : 'Already in place'));
-  let lv = 0;
-  D.found.forEach((f, i) => {
-    if (f.level !== lv) { lv = f.level; s.append(h('div', null, h('span', 'lvl l' + lv, LEVEL[lv]))); }
+  const list = plan().then; if (!list.length && !D.good.length) return null;
+  const s = h('section', 'part'); s.id = 'problems';
+  if (list.length) s.append(h('h2', 'serif', 'After that'), h('p', null, 'Smaller jobs that help once the first ones are done. Tap one to see why it matters.'));
+  list.forEach((f) => {
+    if (f.page) { s.append(step(f, 3)); return; }
     const d = h('div', 'pin', h('p', null, f.why));
     if (f.seen) d.append(h('p', 'seen', f.seen));
-    if (f.fix) d.append(h('div', 'fix', h('b', null, 'How to fix it'), h('ul', null, ...f.fix.map((x) => h('li', null, x)))));
-    else d.append(h('p', 'small', D.selling ? 'The steps to fix this are in the full report.' : 'We can go through the fix together on a call.'));
+    d.append(f.fix ? h('div', 'fix', h('b', null, 'How to do it'), h('ul', null, ...f.fix.map((x) => h('li', null, x)))) : h('p', 'small', D.selling ? 'The steps for this are in the full report.' : 'I can take you through this one on a call.'));
     if (f.pages && f.pages.length > 1) d.append(h('details', 'pg', h('summary', null, `See the ${f.pages.length} pages`), ...f.pages.map(visit)));
-    const box = h('details', 'p1', h('summary', null, cross(), h('h3', null, f.title)), d); box.open = i === 0; s.append(box);
+    s.append(h('details', 'p1', h('summary', null, h('h3', null, doing(f))), d));
   });
-  if (D.good.length) { if (D.found.length) { const t = h('h3', null, 'Already in place'); t.style.marginTop = '26px'; s.append(t); } s.append(h('ul', 'good', ...D.good.map((g) => h('li', null, tick(), h('span', null, g))))); }
-  if (!D.open && D.found.length) { const c = h('div'); c.style.marginTop = '26px'; c.append(cta()); s.append(c); }
+  if (D.good.length) s.append(h('details', 'p1', h('summary', null, tick(), h('h3', null, `What you already have right (${D.good.length})`)), h('div', 'pin', h('ul', 'good', ...D.good.map((g) => h('li', null, tick(), h('span', null, g)))))));
   return s;
 }
 
 function aiCard() {
-  const s = h('section', 'blk sky'); s.id = 'ai';
+  const s = h('section', 'part panel1'); s.id = 'ai';
   s.append(title('Does AI', 'recommend you?'));
   const a = D.ai;
   if (!a) { const w = h('p', 'wait', h('i'), h('span', null, 'Asking AI the questions your customers would ask. This takes about a minute.')); w.setAttribute('role', 'status'); s.append(w); return s; }
   if (!a.ok) { s.append(h('p', null, "We couldn't get answers from AI this time, so this part is left out. Everything else on this page is complete.")); return s; }
-  s.append(h('p', 'lead', `We asked ${a.engine} ${a.byQ.length} questions a customer would ask, a few times each, without mentioning you.`));
+  s.append(h('p', 'lead', `I asked ${a.engine} ${a.byQ.length} questions a customer would ask, a few times each, without mentioning you.`));
   s.append(h('p', 'score', h('strong', 'serif', String(a.you)), h('b', null, `of ${a.answers} answers named ${D.business}`)));
   const max = a.answers, bar = (n, v, me) => { const u = h('u'); u.style.width = Math.max(v ? 3 : 0, v / max * 100) + '%'; return h('div', 'bar' + (me ? ' me' : ''), h('span', null, h('b', null, n), h('em', null, `${v} of ${max}`)), h('i', null, u)); };
   if (a.others.length) s.append(h('h3', null, 'How often each business came up'), h('div', 'bars', bar(D.business, a.you, true), ...a.others.map((o) => bar(o.name, o.n))));
-  s.append(h('h3', null, 'What we asked'), h('ul', 'qs', ...a.byQ.map((q) => h('li', null, h('span', null, q.q), h('em', null, q.you ? `Named ${q.you} of ${q.asked}` : 'Not named')))));
+  s.append(h('h3', null, 'What I asked'), h('ul', 'qs', ...a.byQ.map((q) => h('li', null, h('span', null, q.q), h('em', null, q.you ? `Named ${q.you} of ${q.asked}` : 'Not named')))));
   if (a.sites.length) s.append(h('h3', null, 'Websites AI got its answers from'), h('p', 'small', 'Getting your business listed or written about on these gives AI more reason to name you.'), h('ul', 'good', ...a.sites.map((x) => h('li', null, tick(), visit('https://' + x.site)))), a.moreSites ? h('p', 'small', `And ${a.moreSites} more in the full report.`) : '');
   const note = h('p', 'small', "AI gives different answers each time, so this shows how often you come up. It isn't a ranking, and nobody can promise you a spot."); note.style.marginTop = '16px'; s.append(note);
   return s;
@@ -198,15 +232,15 @@ function last() {
     return s;
   }
   const s = h('section', 'blk butter');
-  if (!D.selling) { s.append(title('Want help', 'fixing this?'), h('p', null, "Book a call and we'll go through it together."), cta()); return s; }
+  if (!D.selling) { s.append(title('Want me to go through this', 'with you?'), h('p', null, "Book a call. We'll look at your results together and you'll leave knowing what to do and in what order."), link('Book a call', '/letstalk', 'go')); return s; }
   s.append(title('The', 'full report'), h('p', null, `Everything written for ${D.host}, ready to paste in. One payment, no subscription.`),
     h('ul', 'good', ...['How to fix all ' + D.found.length + ' problems, step by step' + (D.platform && !/Custom/.test(D.platform) ? ' for ' + D.platform : ''), 'New titles, descriptions and headings for your pages', 'Homepage text, questions and answers, and your business details code', '6 pages to write next, based on what customers search', 'A bigger AI check: 10 questions, 30 answers', '3 repeat checks after you make the changes'].map((t) => h('li', null, tick(), h('span', null, t)))), h('p', 'small', "It can't promise a position on Google or a mention by AI. It shows you what's in the way and how to fix it."));
   s.querySelector('.good').style.marginBottom = '16px'; s.append(cta()); return s;
 }
 
 // The AI part only takes space when there is something to show or it is on its way.
-const showAi = () => D.ready && (D.ai ? D.ai.ok || D.aiOn : D.aiOn);
-const draw = () => out.replaceChildren(...[intro(), D.listings.length ? google() : null, D.found.length || D.good.length ? problems() : null, D.access ? reach() : null, loss(), showAi() ? aiCard() : null, D.ready ? null : you(), D.stats ? compare() : null, D.open && D.ready ? written() : null, D.selling || D.open ? last() : null].filter(Boolean));
+const showAi = () => D.ready && (D.mailed || D.open) && (D.ai ? D.ai.ok || D.aiOn : D.aiOn);
+const draw = () => out.replaceChildren(...[intro(), searchList(), firstThree(), loss(), D.listings.length ? google() : null, problems(), D.access ? reach() : null, D.stats ? compare() : null, showAi() ? aiCard() : null, D.ready && (D.mailed || D.open) ? null : you(), D.open && D.ready ? written() : null, last()].filter(Boolean));
 // A price typed on the page survives a refresh of the results.
 async function refresh() { const p = D && [D.price, D.currency]; D = await api('/api/seo-report?id=' + encodeURIComponent(id)); if (p && !D.price) [D.price, D.currency] = p; }
 async function load() { await refresh(); draw(); }
@@ -225,14 +259,14 @@ function message(t, sub, again) { const s = h('section', 'hero', h('h1', 'serif'
 
 // The slower part runs on the server. If the phone drops the connection, we just keep looking for the result.
 async function slow() {
-  const need = () => D.ready && (D.open ? !D.written : !D.ai);
+  const need = () => D.ready && (D.mailed || D.open) && (D.open ? !D.written : !D.ai);
   if (!need()) return;
   let failed = false; api('/api/seo-ai', { id }).catch((e) => { failed = /didn't finish/.test(e.message); });
   for (let i = 0; i < 70 && need() && !failed; i++) {
     await wait(5000);
     try {
       const had = !!D.ai; await refresh(); const el = document.getElementById('ai');
-      if (!had && D.ai) { if (showAi()) el ? el.replaceWith(aiCard()) : document.getElementById('loss').after(aiCard()); else if (el) el.remove(); }
+      if (!had && D.ai) { if (showAi()) el ? el.replaceWith(aiCard()) : document.getElementById('compare')?.after(aiCard()); else if (el) el.remove(); }
       if (D.written && D.open) document.getElementById('written')?.replaceWith(written());
     } catch {}
   }
