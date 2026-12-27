@@ -1,3 +1,4 @@
+import '../lib/mailguard.js';
 import { sql, json, clean, note } from '../lib/db.js';
 import { QUESTIONS, shown, problems } from '../inquiry-questions.js';
 

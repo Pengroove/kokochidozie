@@ -1,3 +1,4 @@
+import '../lib/mailguard.js';
 import { sql, json, clean, note } from '../lib/db.js';
 
 // The brand strategy form (/brand-strategy). Saves into the same table as the /ecommerce form
