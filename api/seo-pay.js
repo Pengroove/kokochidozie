@@ -8,6 +8,7 @@ export async function POST(request) {
   await ensureSeo();
   const row = await getRow(b.id); if (!row) return json({ error: "We couldn't find that report." }, 404);
   if (row.unlocked_at) return json({ open: true });
+  if (!row.email || !row.sell) return json({ error: 'First tell us what you sell and your email, just above.' }, 400);
   if (!(await selling())) return json({ error: 'The full report is not on sale yet.' }, 400);
   try {
     // Someone who has already paid never gets sent to pay again.

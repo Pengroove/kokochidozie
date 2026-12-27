@@ -1093,7 +1093,7 @@ main.wrap{padding-bottom:90px}
       const act = el('div', 'cact'); const o = el('a', 'cbtn main', x.unlocked_at ? 'Open full report' : 'Open results'); o.href = '/seo-report?id=' + x.id; o.target = '_blank'; act.append(o);
       if (!x.unlocked_at) { const u = el('button', 'cbtn', 'Make full report'); u.type = 'button'; u.onclick = async () => { u.disabled = true; try { await send({ unlock: x.id }); await loadSites(); } catch (e) { alert(e.message); u.disabled = false; } }; act.append(u); }
       if (x.email) { const m = el('a', 'cbtn', 'Email'); m.href = 'mailto:' + x.email; act.append(m); }
-      c.append(act); [['Email', x.email], ['Sells', x.sell], ['Customers in', x.place], ['Main product price', (sym[x.currency] || '') + Number(x.price).toLocaleString('en')]].forEach(([k, v]) => { const r = el('p', 'enqrow'); r.append(el('small', null, k)); r.append(el('span', null, v)); c.append(r); });
+      c.append(act); [['Email', x.email], ['Sells', x.sell], ['Customers in', x.place], ['Main product price', x.price ? (sym[x.currency] || '') + Number(x.price).toLocaleString('en') : '']].filter((r) => r[1]).forEach(([k, v]) => { const r = el('p', 'enqrow'); r.append(el('small', null, k)); r.append(el('span', null, v)); c.append(r); });
       box.append(c);
     });
   }

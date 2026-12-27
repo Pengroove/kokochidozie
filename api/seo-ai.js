@@ -11,6 +11,7 @@ export async function POST(request) {
   if (!goodId(b.id)) return json({ error: 'not found' }, 404);
   await ensureSeo();
   const row = await getRow(b.id); if (!row) return json({ error: 'not found' }, 404);
+  if (!row.sell || !row.place) return json({ error: 'needs details' }, 400);
   const token = tokenFrom(request), biz = bizOf(row);
   if (row.unlocked_at) {
     if (row.written) return json({ ok: true });

@@ -19,78 +19,68 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Figtree:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/seo.css?v=2">
+<link rel="stylesheet" href="/seo.css?v=3">
 <link rel="stylesheet" href="/type.css">
 </head>
 <body>
-<div class="wrap">
+<div class="wrap wide">
 <div class="top"><a class="logo" href="/">koko.</a></div>
-
-<main class="card" id="start">
-<div id="ask">
-<h1 class="serif">What's stopping your website from <span class="it">ranking?</span></h1>
-<p class="lead">Put in your link and I'll show you what's in the way.</p>
+<main>
+<div id="ask" class="hero">
+<h1 class="serif">What's stopping your website from ranking?</h1>
+<p class="lead">Put in your link. You'll see what Google and AI see, and what to fix first.</p>
 <p class="err hidden" id="err" role="alert"></p>
-<form id="f" novalidate>
+<form id="f" class="bar1" novalidate>
 <div class="trap" aria-hidden="true"><label>Leave this empty <input type="text" name="website_url" tabindex="-1" autocomplete="off"></label></div>
-<div class="q" data-q="url"><label class="ql" for="url">Your website</label><input id="url" type="text" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" maxlength="300" placeholder="www.yourbrand.com"></div>
-<div id="more" class="hidden">
-<div class="q" data-q="business"><label class="ql" for="business">Business name</label><input id="business" type="text" autocomplete="organization" maxlength="80"></div>
-<div class="q" data-q="sell"><label class="ql" for="sell">What do you sell?</label><span class="hint" id="h1">Use the words a customer would type into Google.</span><input id="sell" type="text" maxlength="100" aria-describedby="h1" placeholder="e.g. leather bags for women"></div>
-<div class="q" data-q="place"><label class="ql" for="place">Where are your customers?</label><input id="place" type="text" maxlength="80" placeholder="City, country"></div>
-<div class="q" data-q="price"><label class="ql" for="price">Price of your main product or service</label><span class="hint" id="h2">This is how I estimate the sales you could be missing.</span><div class="two"><select id="currency" aria-label="Currency"><option value="NGN">₦</option><option value="USD">$</option><option value="GBP">£</option></select><input id="price" type="text" inputmode="decimal" aria-describedby="h2" placeholder="100,000"></div></div>
-<div class="q" data-q="email"><label class="ql" for="email">Your email</label><span class="hint" id="h3">I'll send you the link to your results.</span><input id="email" type="email" inputmode="email" autocomplete="email" maxlength="160" aria-describedby="h3"></div>
-</div>
-<button class="go" type="submit" id="go">Check my website</button>
+<label class="sr" for="url">Your website</label><input id="url" type="text" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" maxlength="300" placeholder="www.yourbrand.com">
+<button class="go" type="submit">Check my website</button>
 </form>
-<ul class="gets" id="gets"><li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2E45F5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4 10-10"/></svg><span>What's holding you back on Google, most important first</span></li><li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2E45F5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4 10-10"/></svg><span>If AI recommends you, and who it names instead</span></li><li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2E45F5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4 10-10"/></svg><span>An estimate of the sales you could be missing</span></li></ul>
+<p class="small">Free. Takes about 20 seconds.</p>
 </div>
-<div id="busy" class="hidden" tabindex="-1" aria-live="polite">
-<h1 class="serif">Checking <span class="it" id="who"></span></h1>
+<div id="busy" class="hero hidden" tabindex="-1" aria-live="polite">
+<h1 class="serif">Checking <span id="who"></span></h1>
 <p class="lead">This usually takes under a minute. Keep this page open.</p>
-<ol class="steps" id="steps"><li>Opening your website</li><li>Reading your pages</li><li>Checking what Google can see</li><li>Putting your results together</li></ol>
+<ol class="steps" id="steps"><li><i></i>Opening your website</li><li><i></i>Reading your pages</li><li><i></i>Checking what Google can see</li><li><i></i>Checking what AI can read</li></ol>
+</div>
+<div id="show">
+<section class="blk sky split"><div><h2 class="serif">See how Google shows you</h2><p>Your title and description are what people read before they decide to tap. A lot of sites give Google nothing to work with.</p></div>
+<div class="gres" role="img" aria-label="Example of a weak Google result: the title is just Home and there is no description"><p class="ex">Example</p><p class="gs"><span class="gi"></span><span><b>yourbrand.com</b><small>https://www.yourbrand.com</small></span></p><p class="gt">Home</p><p class="gd none">No description, so Google picks random words from your page.</p></div></section>
+<section class="blk lime split"><div><h2 class="serif">See if AI can read you</h2><p>People ask ChatGPT what to buy now. Some websites block it without knowing.</p></div>
+<ul class="eng" aria-label="Example"><li><b>ChatGPT</b><span class="no">Blocked</span></li><li><b>Claude</b><span class="no">Blocked</span></li><li><b>Perplexity</b><span class="yes">Allowed in</span></li><li><b>Google</b><span class="yes">Allowed in</span></li></ul></section>
+<section class="blk navy split"><div><h2 class="serif">See what you could be missing</h2><p>Put in the price of your main product.</p><div class="two"><select id="cur" aria-label="Currency"><option value="NGN">₦</option><option value="USD">$</option><option value="GBP">£</option></select><input id="pr" type="text" inputmode="decimal" aria-label="Price" value="100,000"></div></div>
+<div><p class="big serif" id="mon" aria-live="polite"></p><p class="per">a month</p><p class="small">If 100 more people found you on Google each month and 2 of them bought. It's an estimate: most online stores average 1 to 3 buyers in every 100 visitors.</p></div></section>
+<section class="blk butter split"><div><h2 class="serif">Compare with a competitor</h2><p>Add their link on your results page and see what their site does that yours doesn't.</p></div><div><a class="go" href="#url" id="up">Check my website</a></div></section>
 </div>
 </main>
 </div>
 <script>
 {
   const $ = (id) => document.getElementById(id);
-  const F = ['url', 'business', 'sell', 'place', 'price', 'email'];
-  const fail = (msg, field) => {
-    $('err').textContent = msg; $('err').classList.remove('hidden');
-    if (field) { document.querySelector('[data-q="' + field + '"]').classList.add('bad'); $(field).focus(); }
-    $('err').scrollIntoView({ block: 'center' });
-  };
+  const fail = (msg) => { $('err').textContent = msg; $('err').classList.remove('hidden'); $('url').focus(); };
   const src = (() => { const p = new URLSearchParams(location.search); try { return p.get('utm_source') || JSON.parse(localStorage.getItem('kc_src') || '{}').s || ''; } catch (e) { return p.get('utm_source') || ''; } })();
   const link = () => $('url').value.trim().replace(/\s/g, '');
-  const reveal = () => { $('more').classList.remove('hidden'); $('gets').classList.add('hidden'); };
-  F.forEach((k) => $(k).addEventListener('input', () => document.querySelector('[data-q="' + k + '"]').classList.remove('bad')));
-  $('price').addEventListener('input', () => { const v = $('price').value.replace(/[^\d.]/g, ''); const [a, ...b] = v.split('.'); $('price').value = a.replace(/\B(?=(\d{3})+$)/g, ',') + (b.length ? '.' + b.join('').slice(0, 2) : ''); });
+  const calc = () => { const v = $('pr').value.replace(/[^\d.]/g, ''); const [a, ...b] = v.split('.'); $('pr').value = a.replace(/\B(?=(\d{3})+$)/g, ',') + (b.length ? '.' + b.join('').slice(0, 2) : ''); $('mon').textContent = new Intl.NumberFormat('en', { style: 'currency', currency: $('cur').value, currencyDisplay: 'narrowSymbol', maximumFractionDigits: 0 }).format(Math.min(1e10, +v || 0) * 2); };
+  $('pr').addEventListener('input', calc); $('cur').addEventListener('change', calc); calc();
+  $('up').addEventListener('click', (e) => { e.preventDefault(); window.scrollTo(0, 0); $('url').focus(); });
   let timer;
   $('f').addEventListener('submit', async (e) => {
     e.preventDefault(); $('err').classList.add('hidden');
-    if (!/^(https?:\/\/)?[^\s\/]+\.[a-z]{2,}/i.test(link())) return fail('Please check your website link.', 'url');
-    if ($('more').classList.contains('hidden')) { reveal(); $('business').focus(); return; }
-    const names = { business: 'your business name', sell: 'what you sell', place: 'where your customers are', price: 'the price of your main product or service' };
-    for (const k of ['business', 'sell', 'place', 'price']) if (!$(k).value.trim()) return fail('Please add ' + names[k] + '.', k);
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($('email').value.trim())) return fail('Please check your email address.', 'email');
-    const d = { source: src, currency: $('currency').value, website_url: document.querySelector('[name="website_url"]').value };
-    F.forEach((k) => { d[k] = $(k).value.trim(); });
-    $('who').textContent = link().replace(/^https?:\/\/(www\.)?/i, '').replace(/\/.*$/, '');
-    $('ask').classList.add('hidden'); $('busy').classList.remove('hidden'); window.scrollTo(0, 0); $('busy').focus({ preventScroll: true });
+    if (!/^(https?:\/\/)?[^\s\/]+\.[a-z]{2,}/i.test(link())) return fail('Please check your website link.');
+    $('who').textContent = link().replace(/^https?:\/\//i, '').replace(/^www\./i, '').replace(/\/.*$/, '');
+    const flip = (on) => { $('ask').classList.toggle('hidden', on); $('show').classList.toggle('hidden', on); $('busy').classList.toggle('hidden', !on); };
+    flip(true); window.scrollTo(0, 0); $('busy').focus({ preventScroll: true });
     const li = [...$('steps').children]; let i = 0; const paint = () => li.forEach((x, k) => { x.className = k < i ? 'ok' : k === i ? 'on' : ''; }); paint();
-    clearInterval(timer); timer = setInterval(() => { if (i < li.length - 1) { i++; paint(); } }, 4000);
+    clearInterval(timer); timer = setInterval(() => { if (i < li.length - 1) { i++; paint(); } }, 3500);
     try {
-      const r = await fetch('/api/seo-check', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(d) });
+      const r = await fetch('/api/seo-check', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ url: link(), source: src, website_url: document.querySelector('[name="website_url"]').value }) });
       const j = await r.json().catch(() => ({}));
-      if (!r.ok || !j.id) throw Object.assign(new Error(j.error || "We couldn't finish the check. Please try again in a minute."), { field: j.field });
+      if (!r.ok || !j.id) throw new Error(j.error || "We couldn't finish the check. Please try again in a minute.");
       i = li.length; paint(); location.href = '/seo-report?id=' + j.id;
-    } catch (x) {
-      clearInterval(timer); $('busy').classList.add('hidden'); $('ask').classList.remove('hidden');
-      fail(x instanceof TypeError ? 'Your connection dropped. Please try again.' : x.message, x.field);
-    }
+    } catch (x) { clearInterval(timer); flip(false); fail(x instanceof TypeError ? 'Your connection dropped. Please try again.' : x.message); }
   });
-  const q = new URLSearchParams(location.search).get('url'); if (q) { $('url').value = q.slice(0, 300); reveal(); }
+  // Coming back with the browser's back button shows the form again, not a finished progress list.
+  addEventListener('pageshow', (e) => { if (e.persisted) location.reload(); });
+  const q = new URLSearchParams(location.search).get('url'); if (q) $('url').value = q.slice(0, 300);
 }
 </script>
 <script src="/t.js" defer></script>
