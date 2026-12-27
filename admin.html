@@ -205,7 +205,7 @@ header .tabs{display:none}
 .seg button{padding-left:9px;padding-right:9px}
 .bar{padding-top:8px;padding-bottom:8px}
 .brand b{font-size:26px}
-.bnav{display:grid;grid-template-columns:repeat(6,1fr);position:fixed;left:0;right:0;bottom:0;z-index:20;background:#FFFFFF;border-top:2px solid #17183B;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+.bnav{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:20;background:#FFFFFF;border-top:2px solid #17183B;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
 .bnav button{border:0;background:none;font:inherit;font-size:11px;font-weight:700;color:#3A3C66;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 0;cursor:pointer;position:relative}
 .bnav .i{display:block}
 .bnav button[aria-selected="true"] .i{stroke-width:2.4}
@@ -215,6 +215,15 @@ main.wrap{padding-bottom:90px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
 #bsw{flex-wrap:nowrap;overflow-x:auto;max-width:100%;scrollbar-width:none}#bsw::-webkit-scrollbar{display:none}#bsw button{flex:none;white-space:nowrap}
+.thhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.thhead .title{margin:0}
+.throw{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;max-width:720px;text-align:left;font:inherit;color:inherit;background:#fff;border:2px solid #17183B;border-radius:14px;padding:12px 14px;margin:0 0 10px;cursor:pointer}
+.throw b,.throw small{display:block;overflow-wrap:anywhere}.throw small{color:#5A5C80;font-size:14px}.throw .st{flex:none;border:1.5px solid #17183B;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700;background:#fff}.throw .st.live{background:#DDF56B}.throw .st.schedule{background:#BFE1FF}
+.thl{display:block;font-weight:700;margin:16px 0 6px;padding:0}.thl small{font-weight:400;color:#5A5C80}
+.thi{display:block;width:100%;max-width:720px;font:inherit;font-size:17px;line-height:1.55;color:#17183B;background:#fff;border:2px solid #17183B;border-radius:12px;padding:11px 13px}textarea.thi{resize:vertical;min-height:260px}
+.thbar{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}.thbar button{min-height:40px;padding:0 13px;border:1.5px solid #17183B;border-radius:10px;background:#fff;font:inherit;font-size:15px;color:#17183B;cursor:pointer}
+.thw{border:0;margin:0;padding:0;min-width:0}.thw>label{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}.thw input[type=radio]{width:20px;height:20px;margin:0;accent-color:#2E45F5}#th_when{max-width:300px}
+.thmsg{min-height:24px;margin:10px 0;font-weight:600}.thmsg.bad{color:#B3261E}.thact{display:flex;flex-wrap:wrap;gap:10px}.thdel{color:#B3261E!important}
+#th_frame{width:100%;max-width:720px;height:640px;border:2px solid #17183B;border-radius:14px;background:#fff;margin-top:16px}
 </style>
 </head>
 <body>
@@ -239,6 +248,7 @@ main.wrap{padding-bottom:90px}
 <button class="tab" role="tab" data-tab="live" aria-selected="false"><span class="livedot" aria-hidden="true"></span>Live <span class="count" id="livecount">0</span></button>
 <button class="tab" role="tab" data-tab="bookings" aria-selected="false">Clients <span class="count" id="bookcount">0</span></button>
 <button class="tab" role="tab" data-tab="auto" aria-selected="false">Automations</button>
+<button class="tab" role="tab" data-tab="thoughts" aria-selected="false">Thoughts</button>
 </div>
 <div class="right">
 <div class="seg" id="range" role="group" aria-label="Date range">
@@ -388,6 +398,23 @@ main.wrap{padding-bottom:90px}
 <form id="testform" style="display:flex;gap:10px;flex-wrap:wrap"><input id="testto" type="email" required placeholder="you@email.com" style="flex:1;min-width:200px;padding:10px 12px;border:2px solid #17183B;border-radius:10px;font:inherit"><button type="submit" style="padding:10px 18px;border:2px solid #17183B;border-radius:999px;background:#FF8AD0;font:inherit;font-weight:700;cursor:pointer">Send all test emails</button></form>
 <p id="testmsg" class="sub" style="margin-top:8px"></p></div>
 </div>
+<div id="tab-thoughts" class="hidden">
+<div id="th_list"><div class="thhead"><h2 class="serif title"><span class="it">Thoughts</span></h2><button type="button" class="cbtn main" id="th_new">Write a thought</button></div>
+<p class="sub">They show on <a href="/thoughts" target="_blank">kokochidozie.com/thoughts</a>. The homepage shows the latest three.</p><p class="warn hidden" id="th_left"></p><div id="th_rows"></div></div>
+<div id="th_edit" class="hidden">
+<button type="button" class="cbtn" id="th_back">Back</button>
+<label class="thl" for="th_title">Title <small>(optional)</small></label><input id="th_title" class="thi" maxlength="160" autocomplete="off">
+<label class="thl" for="th_body">What's on your mind?</label>
+<div class="thbar" role="toolbar" aria-label="Formatting"><button type="button" data-f="bold"><b>Bold</b></button><button type="button" data-f="head">Heading</button><button type="button" data-f="list">List</button><button type="button" data-f="quote">Quote</button><button type="button" data-f="link">Link</button><button type="button" data-f="photo">Photo</button></div>
+<input type="file" id="th_file" accept="image/*" class="hidden">
+<textarea id="th_body" class="thi" rows="14" maxlength="60000" placeholder="Just write. Leave an empty line to start a new paragraph."></textarea>
+<fieldset class="thw"><legend class="thl">When should it go out?</legend>
+<label><input type="radio" name="th_mode" value="now" checked> <span id="th_nowl">Publish now</span></label><label><input type="radio" name="th_mode" value="schedule"> Schedule it</label><label><input type="radio" name="th_mode" value="draft"> Keep as a draft</label>
+<div id="th_whenbox" class="hidden"><label class="thl" for="th_when">Day and time (Lagos)</label><input type="datetime-local" id="th_when" class="thi"></div></fieldset>
+<p id="th_msg" class="thmsg" role="status"></p>
+<div class="thact"><button type="button" class="cbtn main" id="th_save">Publish</button><button type="button" class="cbtn" id="th_prev">Preview</button><a class="cbtn hidden" id="th_open" target="_blank">Open it</a><button type="button" class="cbtn thdel hidden" id="th_del">Delete</button></div>
+<iframe id="th_frame" class="hidden" title="Preview" sandbox=""></iframe>
+</div></div>
 </main>
 <nav class="bnav" aria-label="Sections">
 <button data-tab="home" aria-selected="true"><svg class="i" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-6h4v6"/></svg>Home</button>
@@ -396,6 +423,7 @@ main.wrap{padding-bottom:90px}
 <button data-tab="subscribers" aria-selected="false"><svg class="i" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.3-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.8a3.5 3.5 0 0 1 0 6.4M18.5 14.8c1.7.8 2.8 2.5 3 5.2"/></svg>People</button>
 <button data-tab="overview" aria-selected="false"><svg class="i" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Stats</button>
 <button data-tab="live" aria-selected="false"><svg class="i" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2.5" fill="currentColor"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4M4.9 4.9a10 10 0 0 0 0 14.2M19.1 4.9a10 10 0 0 1 0 14.2"/></svg>Live<span class="badge hidden" id="nb_live"></span></button>
+<button data-tab="thoughts" aria-selected="false"><svg class="i" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg>Write</button>
 </nav>
 
 </section>
@@ -937,6 +965,95 @@ main.wrap{padding-bottom:90px}
       c.append(dt); box.append(c);
     });
   }
+  // ---- Thoughts (the blog) ----
+  let th = null, thDirty = false; const THKEY = 'kc_thought_unsaved';
+  const thSay = (t, bad) => { $('th_msg').textContent = t || ''; $('th_msg').classList.toggle('bad', !!bad); };
+  const thState = (t) => (t.status !== 'published' ? 'draft' : new Date(t.publish_at) > new Date() ? 'schedule' : 'live');
+  const thMode = () => document.querySelector('[name=th_mode]:checked').value;
+  // The time box is always Lagos time (UTC+1, no clock changes), wherever the phone is.
+  const toLagos = (d) => new Date(new Date(d).getTime() + 36e5).toISOString().slice(0, 16);
+  const thAt = () => ($('th_when').value ? $('th_when').value.slice(0, 16) + ':00+01:00' : '');
+  async function thPost(body) {
+    const r = await fetch('/api/admin-thoughts', { method: 'POST', headers: { authorization: 'Bearer ' + pw, 'content-type': 'application/json' }, body: JSON.stringify(body) }).catch(() => { throw new Error("You're offline. Your words are kept on this device, so try again in a minute."); });
+    const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.error || "That didn't work. Please try again."); return j;
+  }
+  const thKept = () => { try { return JSON.parse(localStorage.getItem(THKEY) || 'null'); } catch (e) { return null; } };
+  const thKeep = () => { thDirty = true; try { localStorage.setItem(THKEY, JSON.stringify({ id: th && th.id, title: $('th_title').value, body: $('th_body').value })); } catch (e) {} };
+  const thForget = () => { thDirty = false; try { localStorage.removeItem(THKEY); } catch (e) {} };
+  function thPaint() {
+    const live = th && th.id && thState(th) === 'live', m = thMode();
+    $('th_nowl').textContent = live ? 'Keep it live' : 'Publish now';
+    $('th_whenbox').classList.toggle('hidden', m !== 'schedule');
+    $('th_save').textContent = m === 'draft' ? 'Save draft' : m === 'schedule' ? 'Schedule' : live ? 'Save changes' : 'Publish';
+    $('th_open').classList.toggle('hidden', !live); if (live) $('th_open').href = '/thoughts/' + th.slug;
+    $('th_del').classList.toggle('hidden', !(th && th.id));
+  }
+  function thOpen(t, kept) {
+    th = t || {}; $('th_title').value = (kept || th).title || ''; $('th_body').value = (kept || th).body || '';
+    const s = th.id ? thState(th) : 'now'; document.querySelector('[name=th_mode][value=' + (s === 'live' ? 'now' : s) + ']').checked = true;
+    $('th_when').value = s === 'schedule' ? toLagos(th.publish_at) : ''; thDirty = !!kept;
+    $('th_frame').classList.add('hidden'); thSay(''); thPaint(); $('th_list').classList.add('hidden'); $('th_edit').classList.remove('hidden'); window.scrollTo(0, 0);
+  }
+  async function loadThoughts() {
+    if (!$('th_edit').classList.contains('hidden')) return;
+    const k = thKept(); $('th_left').classList.toggle('hidden', !k);
+    if (k) { const b = el('button', 'cbtn', 'Carry on'); b.type = 'button'; b.style.marginLeft = '10px'; b.onclick = async () => { let t = null; if (k.id) { try { t = (await api('/api/admin-thoughts?id=' + k.id)).item; } catch (e) {} } thOpen(t, k); }; $('th_left').replaceChildren("You have one you didn't finish.", b); }
+    const box = $('th_rows'); let d;
+    try { d = await api('/api/admin-thoughts'); } catch (e) { if (e.message === 'Wrong password') return logout('Wrong password.'); box.replaceChildren(el('p', 'empty', "Your thoughts didn't load. Tap the tab to try again.")); return; }
+    box.replaceChildren(); if (!d.items.length) box.append(el('p', 'empty', 'Nothing yet. Write the first one.'));
+    d.items.forEach((t) => {
+      const s = thState(t), b = el('button', 'throw'), x = el('span'); b.type = 'button';
+      x.append(el('b', null, t.name), el('small', null, s === 'draft' ? 'Last edited ' + fmt(t.updated_at) : (s === 'schedule' ? 'Goes out ' : 'Went out ') + fmt(t.publish_at)));
+      b.append(x, el('span', 'st ' + s, { draft: 'Draft', schedule: 'Scheduled', live: 'Live' }[s]));
+      b.onclick = async () => { try { thOpen((await api('/api/admin-thoughts?id=' + t.id)).item); } catch (e) { alert(e.message); } }; box.append(b);
+    });
+  }
+  function thInsert(before, after, ph, block) {
+    const a = $('th_body'), v = a.value, i = a.selectionStart, j = a.selectionEnd, sel = v.slice(i, j) || ph; let pre = '', post = '';
+    if (block) { const L = v.slice(0, i); pre = !L || L.endsWith('\n\n') ? '' : L.endsWith('\n') ? '\n' : '\n\n'; post = v.slice(j).startsWith('\n') || !v.slice(j) ? '' : '\n\n'; }
+    a.focus(); a.setRangeText(pre + before + sel + after + post, i, j, 'end');
+    const st = i + pre.length + before.length; if (ph && i === j) a.setSelectionRange(st, st + sel.length); thKeep();
+  }
+  async function thPhoto(f) {
+    if (!f) return; thSay('Adding your photo');
+    try {
+      const im = await createImageBitmap(f, { imageOrientation: 'from-image' }).catch(() => { throw new Error("That photo can't be used. Try another one."); });
+      let k = Math.min(1, 1800 / Math.max(im.width, im.height)), q = 0.86, u;
+      do { const c = document.createElement('canvas'); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height); u = c.toDataURL('image/jpeg', q); k *= 0.8; q = 0.8; } while (u.length > 3.2e6);
+      const j = await thPost({ action: 'image', data: u }); thInsert('![](' + j.url + ')', '\n\n', '', true); thSay('Photo added.');
+    } catch (e) { thSay(e.message, true); }
+    $('th_file').value = '';
+  }
+  document.querySelector('.thbar').addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return; const f = b.dataset.f, a = $('th_body'), sel = a.value.slice(a.selectionStart, a.selectionEnd);
+    if (f === 'bold') thInsert('**', '**', 'bold words');
+    if (f === 'head') thInsert('## ', '', 'Heading', true);
+    if (f === 'list' || f === 'quote') { const m = f === 'list' ? '- ' : '> '; if (sel.includes('\n')) a.setRangeText(sel.split('\n').map((l) => (l.trim() ? l : '')).filter(Boolean).join('\n' + m), a.selectionStart, a.selectionEnd, 'select'); thInsert(m, '', f === 'list' ? 'First thing' : 'What they said', true); }
+    if (f === 'link') { let u = prompt('Paste the link'); if (!u) return; u = u.trim().replace(/\s/g, ''); if (!/^(https?:\/\/|\/)/i.test(u)) u = 'https://' + u; thInsert('[', '](' + u.replace(/\)/g, '%29') + ')', 'link words'); }
+    if (f === 'photo') $('th_file').click();
+  });
+  $('th_file').addEventListener('change', (e) => thPhoto(e.target.files[0]));
+  ['th_title', 'th_body'].forEach((k) => $(k).addEventListener('input', () => { thKeep(); thSay(''); }));
+  document.querySelectorAll('[name=th_mode]').forEach((r) => r.addEventListener('change', () => { if (thMode() === 'schedule' && !$('th_when').value) { const d = new Date(Date.now() + 864e5 + 36e5); $('th_when').value = d.toISOString().slice(0, 10) + 'T09:00'; } thPaint(); thSay(''); }));
+  $('th_new').addEventListener('click', () => { if (thKept() && !confirm('You have one you didn\'t finish. Start a new one and lose it?')) return; thForget(); thOpen(null); $('th_body').focus(); });
+  $('th_back').addEventListener('click', () => { $('th_edit').classList.add('hidden'); $('th_list').classList.remove('hidden'); if (!$('th_body').value.trim() && !(th && th.id)) thForget(); loadThoughts(); window.scrollTo(0, 0); });
+  $('th_save').addEventListener('click', async () => {
+    const m = thMode(); if (m === 'schedule' && !thAt()) return thSay('Pick a day and time.', true);
+    $('th_save').disabled = true; thSay('Saving');
+    try {
+      th = (await thPost({ action: 'save', id: th && th.id, title: $('th_title').value, body: $('th_body').value, mode: m, at: thAt() })).item; thForget();
+      const s = thState(th); thSay(s === 'draft' ? 'Draft saved. Only you can see it.' : s === 'schedule' ? 'Scheduled for ' + fmt(th.publish_at) + '.' : 'It\'s live. The site can take a minute to show it.'); thPaint();
+    } catch (e) { thSay(e.message, true); }
+    $('th_save').disabled = false;
+  });
+  $('th_prev').addEventListener('click', async () => {
+    if (!$('th_frame').classList.contains('hidden')) { $('th_frame').classList.add('hidden'); $('th_prev').textContent = 'Preview'; return; }
+    try { const j = await thPost({ action: 'preview', title: $('th_title').value, body: $('th_body').value, at: thMode() === 'schedule' ? thAt() : '' }); $('th_frame').srcdoc = j.html.replace('<head>', '<head><base href="' + location.origin + '/">'); $('th_frame').classList.remove('hidden'); $('th_prev').textContent = 'Close preview'; $('th_frame').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    catch (e) { thSay(e.message, true); }
+  });
+  $('th_del').addEventListener('click', async () => { if (!confirm('Delete this for good? This can\'t be undone.')) return; try { await thPost({ action: 'delete', id: th.id }); thForget(); $('th_back').click(); } catch (e) { thSay(e.message, true); } });
+  addEventListener('beforeunload', (e) => { if (thDirty) e.preventDefault(); });
+
   async function loadSites() {
     let d; try { d = await api('/api/admin-seo'); } catch { return; }
     const send = (body) => api('/api/admin-seo', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
@@ -1029,9 +1146,10 @@ main.wrap{padding-bottom:90px}
     const navKey = t === 'behaviour' ? 'overview' : t;
     document.querySelectorAll('.tab').forEach((b) => b.setAttribute('aria-selected', b.dataset.tab === navKey ? 'true' : 'false'));
     document.querySelectorAll('.bnav button').forEach((b) => b.setAttribute('aria-selected', b.dataset.tab === navKey ? 'true' : 'false'));
-    ['home', 'overview', 'behaviour', 'subscribers', 'live', 'bookings', 'auto'].forEach((k) => $('tab-' + k).classList.toggle('hidden', k !== t));
+    ['home', 'overview', 'behaviour', 'subscribers', 'live', 'bookings', 'auto', 'thoughts'].forEach((k) => $('tab-' + k).classList.toggle('hidden', k !== t));
     $('range').classList.toggle('hidden', !['home', 'overview', 'behaviour', 'subscribers', 'auto'].includes(t));
     if (t === 'auto') loadAuto();
+    if (t === 'thoughts') loadThoughts();
     window.scrollTo(0, 0);
     try { history.replaceState(null, '', '#' + t); } catch (e) {}
   }
@@ -1041,7 +1159,7 @@ main.wrap{padding-bottom:90px}
   }
   function enter() {
     $('login').classList.add('hidden'); $('dash').classList.remove('hidden');
-    const h = (location.hash || '').slice(1); show(['overview', 'behaviour', 'subscribers', 'live', 'bookings', 'auto'].includes(h) ? h : 'home');
+    const h = (location.hash || '').slice(1); show(['overview', 'behaviour', 'subscribers', 'live', 'bookings', 'auto', 'thoughts'].includes(h) ? h : 'home');
     loadMain(); startLive();
   }
 

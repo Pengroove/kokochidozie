@@ -8,6 +8,18 @@
     {
       "source": "/chat",
       "destination": "/book"
+    },
+    {
+      "source": "/thoughts",
+      "destination": "/api/thoughts"
+    },
+    {
+      "source": "/thoughts/:slug",
+      "destination": "/api/thoughts?slug=:slug"
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": "/api/sitemap"
     }
   ],
   "crons": [
@@ -45,6 +57,11 @@
       "source": "/consultation",
       "destination": "/letstalk",
       "permanent": true
+    },
+    {
+      "source": "/blog",
+      "destination": "/thoughts",
+      "permanent": false
     }
   ]
 }

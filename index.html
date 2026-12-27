@@ -246,6 +246,13 @@ button:focus-visible,a:focus-visible{outline:3px solid #2E45F5;outline-offset:3p
 @media (max-width:560px){.venn{margin-bottom:120px}.circle span{display:none}.circle{padding:0 20px}.circle b{font-size:26px}.mid{font-size:14px;top:calc(100% + 40px)}.venn.meet .line{height:calc(50% + 40px)}}
 @media (prefers-reduced-motion:reduce){.venn .circle.mk{transform:translateX(-80%)}.venn .circle.ai{transform:translateX(80%)}.venn .mid{opacity:1}.venn .core{transform:none}.venn .line{height:calc(50% + 54px)}}
 </style>
+<style>
+[hidden]{display:none!important}
+.thlist{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:28px 32px;margin:0 0 30px}
+.thlist a{display:block;color:#17183B;text-decoration:none}.thlist a:hover h3{color:#2E45F5}
+.thlist time{display:block;font-size:14px;font-weight:700;color:#5A5C80;margin-bottom:4px}.thlist h3{margin:0 0 6px;overflow-wrap:anywhere}.thlist p{margin:0;color:#3A3C66}
+</style>
+<link rel="stylesheet" href="/type.css">
 </head>
 <body>
 <div id="top" style="background: #BFE1FF; color: #17183B; font-family: Figtree, system-ui, sans-serif; font-size: 17px; line-height: 1.55; -webkit-font-smoothing: antialiased; overflow-x: clip">
@@ -257,6 +264,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #2E45F5;outline-offset:3p
 <a class="navlink" href="#building">What I'm building</a>
 <a class="navlink" href="#thinking">How I think</a>
 <a class="navlink" href="#work">Work with me</a>
+<a class="navlink" href="/thoughts" data-thoughts hidden>Thoughts</a>
 </nav>
 <a class="btn btn-pink" href="/letstalk" style="min-height: 44px; font-size: 15px">Book a call</a>
 </div>
@@ -469,6 +477,15 @@ I grow ecommerce brands <span class="pill" style="background: #DDF56B; border: 2
 <div class="trow"><span class="tlab" style="background:#DDF56B">Content and AI</span><div class="tvp"><div class="ttr"><span class="tt"><span class="ic" style="background:#EEF8B8" aria-hidden="true">C</span>Claude</span><span class="tt"><span class="ic" style="background:#EEF8B8" aria-hidden="true">C</span>ChatGPT</span><span class="tt"><span class="ic" style="background:#EEF8B8" aria-hidden="true">C</span>Canva</span><span class="tt"><span class="ic" style="background:#EEF8B8" aria-hidden="true">F</span>Figma</span><span class="tt"><span class="ic" style="background:#EEF8B8" aria-hidden="true">C</span>CapCut</span><span class="tt"><span class="ic" style="background:#EEF8B8" aria-hidden="true">N</span>Notion</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#EEF8B8" aria-hidden="true">C</span>Claude</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#EEF8B8" aria-hidden="true">C</span>ChatGPT</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#EEF8B8" aria-hidden="true">C</span>Canva</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#EEF8B8" aria-hidden="true">F</span>Figma</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#EEF8B8" aria-hidden="true">C</span>CapCut</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#EEF8B8" aria-hidden="true">N</span>Notion</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#EEF8B8" aria-hidden="true">C</span>Claude</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#EEF8B8" aria-hidden="true">C</span>ChatGPT</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#EEF8B8" aria-hidden="true">C</span>Canva</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#EEF8B8" aria-hidden="true">F</span>Figma</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#EEF8B8" aria-hidden="true">C</span>CapCut</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#EEF8B8" aria-hidden="true">N</span>Notion</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#EEF8B8" aria-hidden="true">C</span>Claude</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#EEF8B8" aria-hidden="true">C</span>ChatGPT</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#EEF8B8" aria-hidden="true">C</span>Canva</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#EEF8B8" aria-hidden="true">F</span>Figma</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#EEF8B8" aria-hidden="true">C</span>CapCut</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#EEF8B8" aria-hidden="true">N</span>Notion</span></div></div></div>
 </section>
 
+<section id="thoughts" class="sec" style="background: #FFFFFF; padding-bottom: 0" data-thoughts hidden>
+<div class="wrap">
+<h2 class="serif h2">Thoughts</h2>
+<p class="lede">What's on my mind. Business, marketing, the things I'm building and life in general.</p>
+<div class="thlist" id="thlist"></div>
+<a class="btn btn-ghost" href="/thoughts">See all thoughts</a>
+</div>
+</section>
+
 <section id="offclock" class="sec" style="background: #FFFFFF">
 <div class="wrap">
 <span class="hand" style="font-size: 26px; color: #2E45F5; display: block; transform: rotate(-2deg); margin-bottom: 4px">tap a card</span>
@@ -485,9 +502,10 @@ I grow ecommerce brands <span class="pill" style="background: #DDF56B; border: 2
 <h2 class="serif" style="font-size: clamp(40px,6vw,76px); line-height: 1; margin: 0; max-width: 680px">Want to talk about <span class="it">your brand?</span></h2>
 <a class="btn btn-ghost" href="/letstalk">Book a consultation</a>
 </div>
-<div class="serif it" style="font-size: clamp(64px,15vw,230px); line-height: 0.9; margin: clamp(40px,6vw,80px) 0 26px; white-space: nowrap; letter-spacing: -0.03em; color: #17183B">koko chidozie.</div>
+<div class="serif it wordmark" style="font-size: clamp(64px,15vw,230px); line-height: 0.9; margin: clamp(40px,6vw,80px) 0 26px; white-space: nowrap; letter-spacing: -0.03em; color: #17183B">koko chidozie.</div>
 <div style="display: flex; flex-wrap: wrap; gap: 14px 28px; justify-content: space-between; font-size: 15px; border-top: 2px solid #17183B; padding-top: 20px">
 <div style="display: flex; flex-wrap: wrap; gap: 20px">
+<a href="/thoughts" data-thoughts hidden>Thoughts</a>
 <a href="https://x.com/kokochidozie">X · @kokochidozie</a>
 <a href="https://www.instagram.com/pengroovemarketing">Instagram · @pengroovemarketing</a>
 <a href="https://www.pengroove.com">pengroove.com</a>
@@ -587,6 +605,22 @@ showPick(0);
     if (!('IntersectionObserver' in window)) v.classList.add('meet');
     else { const io = new IntersectionObserver((e) => { if (e[0].isIntersecting) { v.classList.add('meet'); io.disconnect(); } }, { threshold: 0.4 }); io.observe(v); }
   }
+}
+</script>
+<script>
+{
+  // The latest thoughts. The section and its links only show once there is something to read.
+  fetch('/api/thoughts?latest=1').then((r) => (r.ok ? r.json() : null)).then((d) => {
+    if (!d || !d.posts || !d.posts.length) return;
+    document.getElementById('thlist').append(...d.posts.map((t) => {
+      const a = document.createElement('a'); a.href = '/thoughts/' + encodeURIComponent(t.slug);
+      const time = document.createElement('time'); time.dateTime = t.at; time.textContent = new Date(t.at).toLocaleDateString('en-GB', { timeZone: 'Africa/Lagos', day: 'numeric', month: 'long', year: 'numeric' });
+      const h = document.createElement('h3'); h.textContent = t.name; a.append(time, h);
+      if (t.titled) { const p = document.createElement('p'); p.textContent = t.text; a.append(p); }
+      return a;
+    }));
+    document.querySelectorAll('[data-thoughts]').forEach((e) => { e.hidden = false; });
+  }).catch(() => {});
 }
 </script>
 <script src="/t.js" defer></script>
