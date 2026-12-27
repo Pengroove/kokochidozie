@@ -22,8 +22,8 @@ export async function POST(request) {
     await sql`UPDATE kc_seo SET written = ${JSON.stringify({ ...w.value, code: detailsCode(biz, row.audit) })}::jsonb WHERE id = ${row.id}`;
     return json({ ok: true });
   }
-  if (row.ai) return json({ ok: true });
-  const mine = await sql`UPDATE kc_seo SET ai_started = now() WHERE id = ${row.id} AND ai IS NULL AND (ai_started IS NULL OR ai_started < now() - interval '3 minutes') RETURNING id`;
+  if (row.ai?.ok) return json({ ok: true });
+  const mine = await sql`UPDATE kc_seo SET ai_started = now() WHERE id = ${row.id} AND (ai IS NULL OR ai->>'ok' = 'false') AND (ai_started IS NULL OR ai_started < now() - interval '3 minutes') RETURNING id`;
   if (!mine.length) return json({ busy: true });
   const v = await visibility(token, biz, row.host, false).catch((e) => ({ ok: false, why: e.message }));
   await sql`UPDATE kc_seo SET ai = ${JSON.stringify(v)}::jsonb WHERE id = ${row.id}`;
