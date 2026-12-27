@@ -28,6 +28,7 @@ const city = () => (D.place || '').split(',')[0].trim();
 const DO = { blocked: 'Let Google back into your website', noindex: 'Take your pages out of hiding', empty: 'Make your words readable to Google', https: 'Make your website secure', canonical: 'Stop pointing Google to another website', mobile: 'Make your website fit phones', 'title-missing': 'Give every page a title', 'title-vague': 'Say what you sell in your homepage title', thin: 'Say more about what you sell', slow: 'Make your website open faster', content: 'Answer the questions customers ask before buying', 'title-same': 'Give each page its own title', h1: 'Add a main heading to your homepage', 'h1-vague': 'Say what you sell in your main heading', details: 'Show Google who is behind the business', 'product-data': 'Get your prices showing on Google', 'ai-blocked': 'Let AI tools read your website', desc: 'Write the text people read under your link', sitemap: 'Give Google a list of your pages', dead: 'Fix the broken links', two: 'Use one web address', http: 'Send everyone to the secure version', alt: 'Describe your photos', contact: 'Show people how to reach you' };
 const doing = (f) => (f.id === 'place' && city() ? `Say that you serve ${city()}` : DO[f.id] || f.title);
 const cap = (t) => { for (const p of (D.place || '').split(',').map((x) => x.trim()).filter((x) => x.length > 2)) t = t.replace(new RegExp('\\b' + p.replace(/[^\w\s-]/g, '') + '\\b', 'gi'), p); return t.replace(/^./, (c) => c.toUpperCase()); };
+const service = () => /\b(agency|agencies|services?|consult\w*|coach\w*|training|lessons?|classes|salon|spa|clinic|dent\w+|doctor|law\w*|account\w+|clean\w+|repairs?|photograph\w+|videograph\w+|design\w*|plann\w+|events?|make ?up artist|barber|gym|hotel|apartments?|rental|hire|logistics|marketing|develop\w+|installation)\b/i.test(D.sell || '');
 // Broad searches like "best brands" are hard for one shop to make a page for, so they come last.
 const broad = (q) => /\b(best|brands?|price|prices|cost|sale|how|where|what|cheap|list)\b/.test(q);
 const gaps = () => D.searches.filter((x) => x.has !== 'page');
@@ -58,7 +59,7 @@ function step(f, i) {
     const q = cap(f.page), t = q.length + D.business.length + 3 <= 60 ? `${q} | ${D.business}` : q, others = gaps().filter((g) => g.q !== f.page).length;
     x.append(h('h3', null, `Make a page for "${f.page}"`), h('p', null, "People already search for this and you have nothing for Google to show them."),
       h('ol', null, h('li', null, 'Make a new page and use this as its title and main heading:')), copyBox('Title', t),
-      Object.assign(h('ol', null, h('li', null, 'Show the products or services that match, with photos and prices.'), h('li', null, `Answer what a buyer would ask you: sizes or options, how long it takes, delivery${city() ? ' in ' + city() : ''} and how to pay.`), h('li', null, 'Link to it from your homepage or menu so Google and customers can get to it.')), { start: 2 }));
+      Object.assign(h('ol', null, h('li', null, service() ? 'Say what you do, who it is for and what it costs, with photos or examples of your work.' : 'Show the products that match, with photos and prices.'), h('li', null, service() ? `Answer what people ask before they book: how it works, how long it takes${city() ? ', where in ' + city() + ' you work' : ''} and how to pay.` : `Answer what a buyer would ask you: sizes or options, how long it takes, delivery${city() ? ' in ' + city() : ''} and how to pay.`), h('li', null, 'Link to it from your homepage or menu so Google and customers can get to it.')), { start: 2 }));
     if (others) x.append(h('p', 'small', `Then do the same for the other ${others === 1 ? 'one' : others}, one a week.`));
   } else {
     x.append(h('h3', null, doing(f)), h('p', null, f.why)); if (f.seen) x.append(h('p', 'seen', f.seen));
@@ -147,11 +148,11 @@ function compare() {
 // Keeps the results for them, and lets me follow up. Asking AI costs money, so it waits for this too.
 function you() {
   const s = h('section', 'part panel1 noprint'); s.id = 'you';
-  s.append(h('h2', 'serif', D.aiOn ? 'Find out who AI recommends' : 'Keep these results'), h('p', null, D.aiOn ? "I'll ask AI the questions your customers would ask, show you who it names, and send you the link to this page." : "I'll send you the link, so you can work through the list and come back to it."));
+  s.append(h('h2', 'serif', D.aiOn ? 'Find out who AI recommends' : 'Get this in your email'), h('p', null, D.aiOn ? "I'll ask AI the questions your customers would ask, show you who it names, and send you the link to this page." : "I'll send you the searches you're missing and what to do first, with the link to come back to the rest."));
   const F = [...(D.ready ? [] : [['sell', 'What do you sell?', 'e.g. leather bags for women', 100], ['place', 'Where are your customers?', 'e.g. Lagos, Nigeria', 80]]), ['email', 'Your email', 'Your email', 160]], el = {};
   const box = h('div', D.ready ? 'ask1' : 'g2'), err = h('p', 'err hidden'); err.setAttribute('role', 'alert'); err.style.marginTop = '14px';
   F.forEach(([k, l, ph, m]) => { const i = h('input'); i.id = 'd_' + k; i.type = k === 'email' ? 'email' : 'text'; i.placeholder = ph; i.maxLength = m; if (k === 'email') i.autocomplete = 'email'; el[k] = i; if (D.ready) { i.setAttribute('aria-label', l); box.append(i); } else { const lb = h('label', 'ql', l); lb.htmlFor = i.id; box.append(h('div', 'q', lb, i)); } });
-  const go = h('button', 'go', D.aiOn ? 'Ask AI' : 'Send me the link'), f = h('form', null, box, err); f.noValidate = true; (D.ready ? box : f).append(go);
+  const go = h('button', 'go', D.aiOn ? 'Ask AI' : 'Send it to me'), f = h('form', null, box, err); f.noValidate = true; (D.ready ? box : f).append(go);
   f.addEventListener('submit', async (e) => {
     e.preventDefault(); err.classList.add('hidden'); const label = go.textContent;
     for (const [k, m] of [['sell', 'Please add what you sell.'], ['place', 'Please add where your customers are.']]) if (el[k] && !el[k].value.trim()) { say(err, m); return el[k].focus(); }

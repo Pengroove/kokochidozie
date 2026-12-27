@@ -9,7 +9,7 @@ export async function GET(request) {
   await ensureSeo();
   const items = await sql`SELECT id, created_at, host, business, sell, place, price, currency, email, source, unlocked_at, unlocked_by, (checkout_id IS NOT NULL) AS tried,
     (written IS NOT NULL) AS written, jsonb_array_length(audit->'found') AS problems, ai->>'you' AS you, ai->>'answers' AS answers, ai->>'ok' AS ai_ok, audit->'searches' AS searches, audit->'found'->0 AS top FROM kc_seo ORDER BY created_at DESC LIMIT 200`;
-  for (const x of items) { x.note = outreach({ host: x.host, place: x.place, audit: { searches: x.searches, found: x.top ? [x.top] : [] } }, reportLink(x.id)); delete x.searches; delete x.top; }
+  for (const x of items) { x.note = outreach({ host: x.host, sell: x.sell, place: x.place, audit: { searches: x.searches, found: x.top ? [x.top] : [] } }, reportLink(x.id)); delete x.searches; delete x.top; }
   const err = (await sql`SELECT value, at FROM kc_meta WHERE key = 'seo_ai_error'`)[0] || null;
   return json({ items, selling: await selling(), aiError: err });
 }
