@@ -2,9 +2,12 @@
   "name": "kokochidozie",
   "private": true,
   "type": "module",
-  "engines": { "node": "22.x" },
+  "engines": {
+    "node": "22.x"
+  },
   "dependencies": {
     "@bachs/sdk": "2.0.0",
-    "@neondatabase/serverless": "1.0.2"
+    "@neondatabase/serverless": "1.0.2",
+    "node-html-parser": "^7.1.0"
   }
 }

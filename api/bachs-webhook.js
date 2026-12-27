@@ -1,6 +1,7 @@
 import { webhooks } from '@bachs/sdk';
 import { sql, ensureTables, json, note } from '../lib/db.js';
 import { confirmBooking, markPaid, syncPayments } from '../lib/pay.js';
+import { ensureSeo, goodId, unlock } from '../lib/seo-store.js';
 
 // Bachs calls this when a payment succeeds. The signature is checked before anything happens.
 export async function POST(request) {
@@ -21,6 +22,14 @@ export async function POST(request) {
     const ref = d.reference || d.metadata?.booking_id || d.checkout?.reference;
     const checkoutId = d.checkout_id || d.checkout?.id || d.checkout?.checkout_id;
     try {
+      // Full website reports are kept apart from bookings, so one can never mark a call as paid.
+      const seoId = String(ref || '').startsWith('kcs_') ? String(ref).slice(4) : String(d.metadata?.seo_id || '');
+      if (seoId) { if (goodId(seoId)) { await ensureSeo(); await unlock(seoId, 'paid'); } return json({ ok: true }); }
+      if (checkoutId) {
+        await ensureSeo();
+        const rep = await sql`SELECT id FROM kc_seo WHERE checkout_id = ${String(checkoutId)}`;
+        if (rep[0]) { await unlock(rep[0].id, 'paid'); return json({ ok: true }); }
+      }
       let id = ref && String(ref).startsWith('kc_') ? String(ref) : null;
       if (!id && checkoutId) {
         const r = await sql`SELECT id FROM kc_bookings WHERE checkout_id = ${String(checkoutId)}`;
