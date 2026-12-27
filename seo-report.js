@@ -30,7 +30,7 @@ function ring() {
 }
 function intro() {
   const n = D.found.length, top = D.found.filter((f) => f.level === 1).length, x = h('div');
-  x.append(h('h1', 'serif', n ? `${n} ${n === 1 ? 'thing is' : 'things are'} holding ${D.host} back` : `We found nothing big holding ${D.host} back`));
+  x.append(h('h1', 'serif', n && !top ? `${n} ${n === 1 ? 'thing' : 'things'} to fix on ${D.host}` : n ? `${n} ${n === 1 ? 'thing is' : 'things are'} holding ${D.host} back` : `We found nothing big holding ${D.host} back`));
   x.append(h('p', 'lead', n ? (top ? `${top === 1 ? '1 needs' : top + ' need'} fixing first. ` : '') + `We read ${D.read === 1 ? 'one page' : D.read + ' pages'} of your site.` : `We read ${D.read === 1 ? 'one page' : D.read + ' pages'} and the basics are in place. To rank higher from here, you need more useful pages and other websites linking to you.`));
   const row = h('div', 'row noprint'); row.append(link(D.open && D.ready ? 'Go to my written fixes' : 'See what to fix', D.open && D.ready ? '#written' : n ? '#problems' : '#google', 'go')); if (D.open) row.append(btn('Save as PDF', () => print())); x.append(row);
   if (D.fixed) x.append(h('p', 'fix', D.fixed.length ? `Fixed since your first check: ${D.fixed.join('. ')}.` : "Nothing from your first check has changed yet. If you've just made a change, give it a few minutes and check again."));
