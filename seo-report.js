@@ -31,15 +31,17 @@ const cap = (t) => { for (const p of (D.place || '').split(',').map((x) => x.tri
 const service = () => /\b(agency|agencies|services?|consult\w*|coach\w*|training|lessons?|classes|salon|spa|clinic|dent\w+|doctor|law\w*|account\w+|clean\w+|repairs?|photograph\w+|videograph\w+|design\w*|plann\w+|events?|make ?up artist|barber|gym|hotel|apartments?|rental|hire|logistics|marketing|develop\w+|installation)\b/i.test(D.sell || '');
 // Broad searches like "best brands" are hard for one shop to make a page for, so they come last.
 const broad = (q) => /\b(best|brands?|price|prices|cost|sale|how|where|what|cheap|list)\b/.test(q);
+// If the site couldn't be read, its pages may exist unseen, so nothing is called missing.
+const unread = () => D.found.some((f) => ['empty', 'blocked'].includes(f.id));
 const gaps = () => D.searches.filter((x) => x.has !== 'page');
 // The first three jobs: anything keeping Google out, then a page for a search they're missing, then the rest in order.
 function plan() {
-  const g = [...gaps()].sort((a, b) => (a.q === D.searches[0].q) - (b.q === D.searches[0].q) || (a.has === 'mention') - (b.has === 'mention') || broad(a.q) - broad(b.q))[0], stop = D.found.filter((f) => f.level === 1), rest = D.found.filter((f) => f.level > 1 && !(g && f.id === 'content'));
+  const g = unread() ? null : [...gaps()].sort((a, b) => (a.q === D.searches[0].q) - (b.q === D.searches[0].q) || (a.has === 'mention') - (b.has === 'mention') || broad(a.q) - broad(b.q))[0], stop = D.found.filter((f) => f.level === 1), rest = D.found.filter((f) => f.level > 1 && !(g && f.id === 'content'));
   const all = [...stop.slice(0, 2), ...(g ? [{ page: g.q }] : []), ...stop.slice(2), ...rest]; return { first: all.slice(0, 3), then: all.slice(3) };
 }
 function intro() {
   const n = D.searches.length, has = n - gaps().length, shut = D.found.some((f) => ['blocked', 'empty'].includes(f.id) || (f.id === 'noindex' && f.level === 1)), s = h('section', 'said'); s.id = 'top';
-  const [t, sub] = shut ? [`Google can't read ${D.host} properly`, 'Until that changes, customers searching for what you sell will have a hard time finding you. Start with the first fix below.']
+  const [t, sub] = shut ? [D.found.some((f) => f.id === 'empty') ? `Google and AI open ${D.host} and find almost no words` : `${D.host} is telling Google to stay out`, 'Until that changes, people searching for what you sell will have a hard time finding you. Start with the first fix below.']
     : n >= 4 ? [has === n ? `You have a page for all ${n} of the searches I checked` : `I found ${n} things your customers search for. You have a page for ${has || 'none'}${has ? '' : ' of them'}.`, has === n ? "That's a strong start. The next step is making those pages better than the ones ranking above you." : `When someone types in one of ${has ? `the other ${n - has}` : 'these'}, Google has no page of yours made for it, so they're more likely to buy from someone else.`]
     : [D.found.length ? `Here's what to fix first on ${D.host}` : `${D.host} has the basics right`, `I read ${D.read === 1 ? 'one page' : D.read + ' pages'} of your website.`];
   s.append(h('h1', 'serif', t), h('p', 'lead', sub));
@@ -49,9 +51,9 @@ function intro() {
 function searchList() {
   if (D.searches.length < 4) return null;
   const s = h('section', 'part'); s.id = 'searches';
-  s.append(h('h2', 'serif', 'What people type into Google'), h('p', null, `These are Google's own suggestions around "${D.sell}". The ones marked "No page" are pages you could make.`));
+  s.append(h('h2', 'serif', 'What people type into Google'), h('p', null, `These are Google's own suggestions around "${D.sell}". ${unread() ? "I couldn't read your website properly, so I can't tell which ones you already cover. Once it's fixed, check again." : 'The ones marked "No page" are pages you could make.'}`));
   const say = { page: ['yes', 'You have a page'], mention: ['half', 'Only mentioned'], no: ['no', 'No page'] };
-  s.append(h('div', 'panel1', h('ul', 'srch', ...[...D.searches].sort((a, b) => (a.has === 'page') - (b.has === 'page')).map((x) => h('li', null, h('span', null, x.q), h('b', say[x.has][0], say[x.has][1])))))); return s;
+  s.append(h('div', 'panel1', h('ul', 'srch', ...[...D.searches].sort((a, b) => (a.has === 'page') - (b.has === 'page')).map((x) => h('li', null, h('span', null, x.q), unread() && x.has !== 'page' ? null : h('b', say[x.has][0], say[x.has][1])))))); return s;
 }
 function step(f, i) {
   const x = h('div');
@@ -128,10 +130,10 @@ function loss() {
 
 function compare() {
   const s = h('section', 'part panel1'); s.id = 'compare'; const R = D.rival, me = D.stats;
-  s.append(h('h2', 'serif', R ? `You and ${R.host}` : 'See what your competitor has'), h('p', null, R ? (R.searches?.length >= 4 ? `They have a page for ${R.searches.filter((x) => x.has === 'page').length} of the ${R.searches.length} searches. You have a page for ${D.searches.filter((x) => x.has === 'page').length}.` : 'A tick shows who is ahead on each one.') : 'Who do your customers buy from when they don\'t buy from you? Add their website and see what they have that you don\'t.'));
+  s.append(h('h2', 'serif', R ? `You and ${R.host}` : 'See what your competitor has'), h('p', null, R ? (R.searches?.length >= 4 && !unread() ? `They have a page for ${R.searches.filter((x) => x.has === 'page').length} of the ${R.searches.length} searches. You have a page for ${D.searches.filter((x) => x.has === 'page').length}.` : 'A tick shows who is ahead on each one.') : 'Who do your customers buy from when they don\'t buy from you? Add their website and see what they have that you don\'t.'));
   if (R) {
     const o = R.stats, yn = (v) => (v ? 'Yes' : 'No'), pct = (d) => d[0] / d[1];
-    const pg = (l) => l.filter((x) => x.has === 'page').length, rows = [...(R.searches?.length >= 4 && R.searches.length === D.searches.length ? [['Searches with a page', pg(D.searches), pg(R.searches), (v) => `${v} of ${R.searches.length}`]] : []), ['Pages listed for Google', me.pages, o.pages, (v) => (v == null ? 'No list found' : v >= 3000 ? '3,000+' : v.toLocaleString('en'))], ['Words on a typical page', me.words, o.words, (v) => v.toLocaleString('en')],
+    const pg = (l) => l.filter((x) => x.has === 'page').length, rows = [...(!unread() && R.searches?.length >= 4 && R.searches.length === D.searches.length ? [['Searches with a page', pg(D.searches), pg(R.searches), (v) => `${v} of ${R.searches.length}`]] : []), ['Pages listed for Google', me.pages, o.pages, (v) => (v == null ? 'No list found' : v >= 3000 ? '3,000+' : v.toLocaleString('en'))], ['Words on a typical page', me.words, o.words, (v) => v.toLocaleString('en')],
       ['Pages with a description', pct(me.desc), pct(o.desc), (v) => Math.round(v * 100) + '%'], ['Blog or guides', me.blog, o.blog, yn], ['Business details Google and AI can read', me.details, o.details, yn],
       ['Search and AI tools allowed in', me.ai, o.ai, (v) => v + ' of 5'], ['Time before the page starts loading', -me.reply, -o.reply, (v) => (-v / 1000).toFixed(1) + 's']];
     const cell = (v, w, f) => h('td', f(v) !== f(w) && +(v || 0) > +(w || 0) ? 'win' : '', f(v));
