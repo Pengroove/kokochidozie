@@ -4,7 +4,7 @@ body{margin:0;background:#fff;color:#17183B;font:17px/1.6 Figtree,system-ui,sans
 .wrap{width:min(680px,100%);margin:0 auto;padding:18px max(20px,env(safe-area-inset-right)) 48px max(20px,env(safe-area-inset-left))}
 .top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:0 0 clamp(36px,8vw,64px)}
 .logo{color:#17183B;text-decoration:none}
-.pillbtn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:2px solid #17183B;border-radius:999px;background:#DDF56B;color:#17183B;font-weight:700;font-size:15px;text-decoration:none;box-shadow:3px 3px 0 #17183B}
+.pillbtn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:2px solid #17183B;border-radius:999px;background:#FFD84D;color:#17183B;font-weight:700;font-size:15px;text-decoration:none;box-shadow:3px 3px 0 #17183B}
 .serif,h1,h2,h3{font-family:'Instrument Serif',Georgia,serif;font-weight:400}
 h1{margin:0 0 10px;text-wrap:balance;overflow-wrap:anywhere}
 .lede{margin:0 0 clamp(44px,9vw,68px);color:#3A3C66}

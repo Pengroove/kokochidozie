@@ -10,13 +10,13 @@
 <meta property="og:url" content="https://www.kokochidozie.com">
 <link rel="canonical" href="https://www.kokochidozie.com/">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://www.kokochidozie.com/og-home.png">
+<meta property="og:image" content="https://www.kokochidozie.com/og-home.png?v=2">
 <meta property="og:image:width" content="2400">
 <meta property="og:image:height" content="1260">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Koko Chidozie · Growth marketer">
 <meta name="twitter:description" content="I grow ecommerce brands and build my own things too.">
-<meta name="twitter:image" content="https://www.kokochidozie.com/og-home.png">
+<meta name="twitter:image" content="https://www.kokochidozie.com/og-home.png?v=2">
 <meta name="theme-color" content="#BFE1FF">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
@@ -35,8 +35,8 @@ a{color:#2E45F5}a:hover{color:#1B2BB8}
 .hand{font-family:'Caveat',cursive;font-weight:700}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;border:2px solid #17183B;transition:transform 160ms ease,box-shadow 160ms ease;cursor:pointer;font-family:inherit}
 .btn:hover{transform:translateY(-2px)}
-.btn-pink{background:#FF8AD0;color:#17183B;box-shadow:4px 4px 0 #17183B}
-.btn-pink:hover{color:#17183B;box-shadow:6px 6px 0 #17183B}
+.btn-main{background:#FFD84D;color:#17183B;box-shadow:4px 4px 0 #17183B}
+.btn-main:hover{color:#17183B;box-shadow:6px 6px 0 #17183B}
 .btn-ghost{background:#FFFFFF;color:#17183B;box-shadow:4px 4px 0 #17183B}
 .btn-ghost:hover{color:#17183B;box-shadow:6px 6px 0 #17183B}
 .btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #17183B}
@@ -132,7 +132,7 @@ a{color:#2E45F5}a:hover{color:#1B2BB8}
 @keyframes noteIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .belief{position:relative;padding:26px 22px 20px;border:2px solid #17183B;border-radius:6px;font-size:26px;line-height:1.15;transition:transform 200ms ease}
 .belief:hover{transform:rotate(0deg) scale(1.03) !important}
-.tape{position:absolute;top:-12px;left:50%;width:84px;height:24px;margin-left:-42px;background:rgba(255,138,208,.75);transform:rotate(-4deg)}
+.tape{position:absolute;top:-12px;left:50%;width:84px;height:24px;margin-left:-42px;background:rgba(255,216,77,.75);transform:rotate(-4deg)}
 /* consult + picker */
 .stepcircle{width:72px;height:72px;border-radius:50%;border:2px solid #17183B;display:grid;place-items:center;box-shadow:4px 4px 0 #17183B}
 .chip{min-height:48px;padding:10px 18px;border-radius:999px;border:2px solid #17183B;background:#FFFFFF;color:#17183B;font-weight:600;font-size:16px;cursor:pointer;font-family:inherit;transition:background 160ms ease,transform 160ms ease;text-align:left}
@@ -167,7 +167,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #2E45F5;outline-offset:3p
 .polaroid:hover{transform:rotate(0deg)}
 .polaroid .img{aspect-ratio:4/5;background:repeating-linear-gradient(45deg,#BFE1FF 0 14px,#D6EBFF 14px 28px);display:grid;place-items:center;text-align:center;font-weight:700;color:#17183B;padding:20px}
 .polaroid .cap{position:absolute;left:0;right:0;bottom:12px;text-align:center;font-size:24px;color:#2E45F5}
-.polaroid .tape{position:absolute;top:-14px;left:50%;width:96px;height:26px;margin-left:-48px;background:rgba(255,138,208,.8);transform:rotate(4deg)}
+.polaroid .tape{position:absolute;top:-14px;left:50%;width:96px;height:26px;margin-left:-48px;background:rgba(255,216,77,.8);transform:rotate(4deg)}
 .about p{font-size:18px;color:#3A3C66;margin:0 0 16px;max-width:560px}
 .bignums{display:grid;gap:16px;max-width:380px;width:100%;margin:0 auto;transform:rotate(-2deg)}
 .bignums .stat b{font-size:clamp(56px,7vw,92px)}
@@ -183,29 +183,33 @@ button:focus-visible,a:focus-visible{outline:3px solid #2E45F5;outline-offset:3p
 .stats{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.stat:last-child{grid-column:1/-1}}
 .facts2{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 .facts2 span{background:#FFFFFF;border:2px solid #17183B;border-radius:999px;padding:7px 14px;font-weight:700;font-size:15px;box-shadow:3px 3px 0 #17183B}
-/* work */
-.works{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(280px,360px);gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 6px 18px}
-.work{scroll-snap-align:start;background:#FFFFFF;border:2px solid #17183B;border-radius:20px;overflow:hidden;box-shadow:5px 5px 0 #17183B;transition:transform 200ms ease,box-shadow 200ms ease}
-.work:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 #17183B}
-.work .shot{aspect-ratio:4/3;display:grid;place-items:center;border-bottom:2px solid #17183B;position:relative}
-.work .shot b{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;font-size:42px}
-.work .shot small{position:absolute;bottom:10px;left:12px;right:12px;font-size:13px;font-weight:600;text-align:center}
-.work .body{padding:16px 18px 20px}
-.work .kind{display:inline-block;font-size:13px;font-weight:700;border:1.5px solid #17183B;border-radius:999px;padding:2px 10px;margin-bottom:8px}
-.work h3{margin:0 0 6px;font-size:22px}
-.work p{margin:0;color:#3A3C66;font-size:16px}
-.work .kinds{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
-.work .kinds .kind{margin-bottom:0}
-.work .kind.kl{background:#DDF56B}
-.work .did{display:block;font-size:12px;font-weight:800;color:#2E45F5;letter-spacing:.02em;margin:0 0 2px}
-.work .mets{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:14px}
-.work .met{border:2px solid #17183B;border-radius:12px;padding:10px}
-.work .met b{display:block;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:28px;line-height:1;white-space:nowrap}
-.work .met span{display:block;font-size:12px;font-weight:700;line-height:1.3;margin-top:4px}
-
-.scrollnav{display:flex;gap:10px;margin-top:6px}
-.scrollnav button{width:48px;height:48px;border-radius:50%;border:2px solid #17183B;background:#FFFFFF;font-size:20px;cursor:pointer;box-shadow:3px 3px 0 #17183B}
-.scrollnav button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #17183B}
+/* work: one case per brand, results first */
+.case{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4.5vw,64px);align-items:center;margin:0 0 clamp(52px,8vw,96px)}
+.viz{border-radius:24px;padding:clamp(20px,3vw,34px);min-height:clamp(290px,32vw,400px);display:flex;flex-direction:column}
+.viz .cap{font-size:15px;font-weight:700}
+.cols{flex:1;display:grid;gap:clamp(8px,1.6vw,20px);margin-top:16px}.cols.two{grid-template-columns:repeat(2,minmax(0,1fr))}.cols.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.cols>div{display:flex;flex-direction:column;justify-content:flex-end;min-height:210px;--max:calc(clamp(290px,32vw,400px) - 160px)}
+.cols b{font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:clamp(20px,2.6vw,34px);line-height:1.05;margin-bottom:8px;white-space:nowrap}
+.cols.two b{font-size:clamp(34px,4.6vw,56px)}
+.cols i{display:block;height:max(4px,calc(var(--h)*var(--max)));background:#17183B;border-radius:10px 10px 0 0;transform-origin:bottom;transition:transform 900ms cubic-bezier(.2,.75,.2,1)}
+.cols>div:nth-child(2) i{transition-delay:120ms}.cols>div:nth-child(3) i{transition-delay:240ms}.cols>div:nth-child(4) i{transition-delay:360ms}
+.cols span{font-size:14px;font-weight:600;margin-top:10px;line-height:1.25}
+.rows{flex:1;display:grid;align-content:center;gap:22px}.rows span{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+.rows i{display:flex;align-items:center;width:calc(var(--w)*100%);height:clamp(64px,8vw,92px);background:#fff;border-radius:12px;font-style:normal;padding:0 18px;transform-origin:left;transition:transform 900ms cubic-bezier(.2,.75,.2,1)}
+.rows i.in{background:#17183B;color:#fff;transition-delay:200ms}
+.rows b{font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:clamp(26px,3.6vw,44px);line-height:1;white-space:nowrap}
+.wait .cols i{transform:scaleY(0)}.wait .rows i{transform:scaleX(0)}
+.case .who{margin:0 0 6px;font-weight:700;color:#2E45F5}
+.case .say p{margin:0;color:#3A3C66;max-width:46ch}.case .say p.who{color:#2E45F5;margin-bottom:6px}.case .say h3{margin:0 0 12px;text-wrap:balance}
+.case .say p.tags{margin-top:14px;font-size:14px!important;font-weight:700;color:#17183B}
+.pics{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.small .pics{grid-template-columns:repeat(auto-fit,minmax(90px,1fr))}.small .pics img{aspect-ratio:4/3}
+.pics[hidden]{display:none}.pics img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:18px;background:#F1F3F9}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:0 0 40px;align-items:start}
+.case.small{display:flex;flex-direction:column;align-items:stretch;gap:20px;margin:0;background:#F4F8FF;border-radius:24px;padding:clamp(22px,3vw,34px)}
+.after{margin:0}
+@media (min-width:861px){.flip2 .viz{order:2}.flip2 .pics{order:3}}
+@media (max-width:860px){.case{grid-template-columns:minmax(0,1fr);gap:20px}.duo{grid-template-columns:minmax(0,1fr)}.pics{gap:10px}}
+@media (max-width:340px){.cols.four{gap:5px}.cols.four b{font-size:17px}.cols.four span{font-size:12px}.viz{padding:18px 14px}}
 /* off the clock */
 .flips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:18px}
 .flip{display:block;width:100%;perspective:900px;background:none;border:0;padding:0;cursor:pointer;min-height:190px;font:inherit;color:inherit;text-align:left}
@@ -223,7 +227,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #2E45F5;outline-offset:3p
 /* AI x marketing */
 .venn{position:relative;height:clamp(250px,32vw,360px);max-width:720px;margin:10px auto 110px}
 .circle{position:absolute;top:0;width:clamp(240px,32vw,360px);aspect-ratio:1;border-radius:50%;border:2px solid #17183B;display:flex;flex-direction:column;justify-content:center;padding:0 clamp(28px,4vw,46px);transition:transform 1100ms cubic-bezier(.2,.8,.2,1)}
-.circle.mk{left:50%;transform:translateX(-118%);background:#FF8AD0;align-items:flex-start}
+.circle.mk{left:50%;transform:translateX(-118%);background:#FFD84D;align-items:flex-start}
 .circle.ai{right:50%;transform:translateX(118%);background:#BFE1FF;align-items:flex-end;text-align:right;mix-blend-mode:multiply}
 .venn.meet .circle.mk{transform:translateX(-80%)}
 .venn.meet .circle.ai{transform:translateX(80%)}
@@ -266,7 +270,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #2E45F5;outline-offset:3p
 <a class="navlink" href="#work">Work with me</a>
 <a class="navlink" href="/thoughts" data-thoughts hidden>Thoughts</a>
 </nav>
-<a class="btn btn-pink" href="/letstalk" style="min-height: 44px; font-size: 15px">Book a call</a>
+<a class="btn btn-main" href="/letstalk" style="min-height: 44px; font-size: 15px">Book a call</a>
 </div>
 </header>
 <section style="padding: clamp(28px,5vw,64px) 0 0">
@@ -276,29 +280,29 @@ button:focus-visible,a:focus-visible{outline:3px solid #2E45F5;outline-offset:3p
 <span class="sticker" style="background: #DDF56B">Lagos, Nigeria</span>
 </div>
 <h1 class="serif" style="font-size: clamp(46px,8.4vw,112px); line-height: 1.02; margin: 0 auto; max-width: 1080px; text-wrap: balance">
-<span class="it">Hi,</span> I'm Koko <span class="pill" style="background: #FF8AD0; border: 2px solid #17183B"><span style="position: absolute; inset: 0px; display: grid; place-items: center; font-family: Figtree, sans-serif; font-weight: 800; font-size: 0.62em; line-height: 1">💰</span></span>
-I grow ecommerce brands <span class="pill" style="background: #DDF56B; border: 2px solid #17183B"><span class="minicar"><svg viewBox="0 0 60 30" aria-hidden="true" style="display: block; width: 100%"><rect x="4" y="9" width="50" height="13" rx="6" fill="#FF6A2B" stroke="#17183B" stroke-width="2.5"></rect><path d="M14 10 L20 2 H38 L45 10" fill="#FF6A2B" stroke="#17183B" stroke-width="2.5"></path><circle cx="16" cy="23" r="5" fill="#17183B"></circle><circle cx="42" cy="23" r="5" fill="#17183B"></circle></svg></span></span> and
+<span class="it">Hi,</span> I'm Koko <span class="pill" style="background: #FFFFFF; border: 2px solid #17183B"><span style="position: absolute; inset: 0px; display: grid; place-items: center; font-family: Figtree, sans-serif; font-weight: 800; font-size: 0.62em; line-height: 1">💰</span></span>
+I grow ecommerce brands <span class="pill" style="background: #DDF56B; border: 2px solid #17183B"><span class="minicar"><svg viewBox="0 0 60 30" aria-hidden="true" style="display: block; width: 100%"><rect x="4" y="9" width="50" height="13" rx="6" fill="#BFE1FF" stroke="#17183B" stroke-width="2.5"></rect><path d="M14 10 L20 2 H38 L45 10" fill="#BFE1FF" stroke="#17183B" stroke-width="2.5"></path><circle cx="16" cy="23" r="5" fill="#17183B"></circle><circle cx="42" cy="23" r="5" fill="#17183B"></circle></svg></span></span> and
 <span class="it">build my own things</span> too.
 </h1>
 <p style="font-size: clamp(17px,1.6vw,20px); max-width: 600px; margin: 26px auto 30px; color: #3A3C66">I've spent years helping ecommerce brands grow with ads, email and SEO. This is where I share what I'm building, how I think, and how to work with me.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: center">
-<a class="btn btn-pink" href="/letstalk">Book a consultation</a>
+<a class="btn btn-main" href="/letstalk">Book a consultation</a>
 <a class="btn btn-ghost" href="#building">See what I'm building</a>
 </div>
 </div>
 <div class="scene run-a" id="scene" style="margin-top: clamp(30px,5vw,60px)">
 <span class="tapnote hand">tap the car to drive again ↓</span>
 <a class="sign" href="#building" style="left: 4%; animation-delay: 0.7s"><span class="sign-card" style="background: #2E45F5; color: #FFFFFF">Pengroove</span><span class="post"></span></a>
-<a class="sign" href="#building" style="left: 25%; animation-delay: 1.1s"><span class="sign-card" style="background: #FF6A2B">First Time Renter Guide</span><span class="post"></span></a>
+<a class="sign" href="#building" style="left: 25%; animation-delay: 1.1s"><span class="sign-card" style="background: #FFFFFF">First Time Renter Guide</span><span class="post"></span></a>
 <a class="sign" href="#tools" style="left: 50%; animation-delay: 1.5s"><span class="sign-card" style="background: #DDF56B">Tools &amp; guides</span><span class="post"></span></a>
-<a class="sign" href="#work" style="left: 79%; animation-delay: 2.1s"><span class="sign-card" style="background: #FF8AD0">Your brand?</span><span class="post"></span></a>
+<a class="sign" href="#work" style="left: 79%; animation-delay: 2.1s"><span class="sign-card" style="background: #FFD84D">Your brand?</span><span class="post"></span></a>
 <div class="road"><div class="lane"></div></div>
 <button class="carbtn" type="button" aria-label="Drive the car again" id="carbtn">
 <svg class="carbody" viewBox="0 0 170 84" aria-hidden="true" style="display: block; width: 100%; overflow: visible">
 <ellipse cx="86" cy="80" rx="74" ry="5" fill="#000000" opacity="0.25"></ellipse>
-<path d="M38 34 L58 8 Q62 4 68 4 H108 Q114 4 118 9 L136 34 Z" fill="#FF8AD0" stroke="#17183B" stroke-width="3.5" stroke-linejoin="round"></path>
+<path d="M38 34 L58 8 Q62 4 68 4 H108 Q114 4 118 9 L136 34 Z" fill="#FFD84D" stroke="#17183B" stroke-width="3.5" stroke-linejoin="round"></path>
 <path d="M60 31 L72 14 H92 V31 Z M98 31 V14 H112 L124 31 Z" fill="#BFE1FF" stroke="#17183B" stroke-width="3"></path>
-<rect x="6" y="32" width="158" height="34" rx="15" fill="#FF8AD0" stroke="#17183B" stroke-width="3.5"></rect>
+<rect x="6" y="32" width="158" height="34" rx="15" fill="#FFD84D" stroke="#17183B" stroke-width="3.5"></rect>
 <rect x="148" y="40" width="12" height="8" rx="3" fill="#DDF56B" stroke="#17183B" stroke-width="2.5"></rect>
 <path d="M14 48 H156" stroke="#17183B" stroke-width="2" opacity="0.35"></path>
 <g class="wheel"><circle cx="44" cy="66" r="15" fill="#17183B"></circle><circle cx="44" cy="66" r="6" fill="#DDF56B"></circle><rect x="42" y="53" width="4" height="8" fill="#DDF56B"></rect></g>
@@ -317,7 +321,7 @@ I grow ecommerce brands <span class="pill" style="background: #DDF56B; border: 2
 <div class="wrap about">
 <div class="bignums">
 <div class="stat" style="background:#DDF56B"><b>$2M+</b><span>ad spend managed</span></div>
-<div class="stat" style="background:#FF8AD0"><b>$6M+</b><span>in sales from those ads</span></div>
+<div class="stat" style="background:#FFD84D"><b>$6M+</b><span>in sales from those ads</span></div>
 <p class="statnote">Over the last 3 years.</p>
 </div>
 <div>
@@ -341,7 +345,7 @@ I grow ecommerce brands <span class="pill" style="background: #DDF56B; border: 2
 <p style="margin: 0 0 24px; font-size: 18px; max-width: 440px">My agency. We run ads, email and SEO for ecommerce, fashion and lifestyle brands, and build the creative systems behind them.</p>
 <a class="btn" href="https://www.pengroove.com" style="background: #DDF56B; color: #17183B">Visit Pengroove</a>
 </div>
-<div class="tabcard" style="background: #FF6A2B">
+<div class="tabcard" style="background: #BFE1FF">
 <span class="tab">Live</span>
 <h3 class="serif" style="font-size: clamp(38px,4vw,54px); margin: 10px 0 10px; line-height: 1">First Time Renter Guide</h3>
 <p style="margin: 0 0 24px; font-size: 18px; max-width: 440px">For people renting their first apartment, so they know what to check before they pay.</p>
@@ -366,7 +370,7 @@ I grow ecommerce brands <span class="pill" style="background: #DDF56B; border: 2
 <p class="lede">A paid one-on-one call for brands that want a second pair of eyes before spending more.</p>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 30px">
 <div style="display: flex; flex-direction: column; gap: 14px">
-<div class="stepcircle" style="background: #FF8AD0"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#17183B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg></div>
+<div class="stepcircle" style="background: #FFD84D"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#17183B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg></div>
 <h3 style="margin: 0; font-size: 21px">Book a time</h3>
 <p style="margin: 0; color: #3A3C66">Pick a time that works for you and pay online.</p>
 </div>
@@ -376,7 +380,7 @@ I grow ecommerce brands <span class="pill" style="background: #DDF56B; border: 2
 <p style="margin: 0; color: #3A3C66">A short form: your numbers, your ads, what you've tried.</p>
 </div>
 <div style="display: flex; flex-direction: column; gap: 14px">
-<div class="stepcircle" style="background: #FF6A2B"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#17183B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg></div>
+<div class="stepcircle" style="background: #BFE1FF"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#17183B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg></div>
 <h3 style="margin: 0; font-size: 21px">We go through it together</h3>
 <p style="margin: 0; color: #3A3C66">You leave knowing what to fix first, and in what order.</p>
 </div>
@@ -384,18 +388,43 @@ I grow ecommerce brands <span class="pill" style="background: #DDF56B; border: 2
 </div>
 </section>
 
-<section id="selected" class="sec" style="background: #FFFDF6">
+<section id="selected" class="sec" style="background: #FFFFFF; padding-top: 0">
 <div class="wrap">
-<h2 class="serif h2">Some of the <span class="it">work</span></h2>
-<p class="lede">A few brands I've worked with and what I did for them. Swipe through.</p>
-<div class="works" id="works">
-<article class="work"><div class="shot" style="background:#FF8AD0"><b>Smileys</b></div><div class="body"><div class="kinds"><span class="kind">Email</span><span class="kind">Ads</span><span class="kind kl">Launch</span></div><h3>Smileys</h3><span class="did">What I did</span><p>I ran their email marketing and ads, and the launch of the Deuces in blue and red.</p><div class="mets"><div class="met" style="background:#FFD3EC"><b>~3x</b><span>return on ad spend</span></div><div class="met" style="background:#BFE1FF"><b>10–15%</b><span>of revenue from email</span></div></div></div></article>
-<article class="work"><div class="shot" style="background:#DDF56B"><b>Mofe</b></div><div class="body"><div class="kinds"><span class="kind">Content</span><span class="kind">Website</span><span class="kind kl">Launch</span></div><h3>Mofe</h3><span class="did">What I did</span><p>I created the content for their socials, helped build their website, and I'm advising on the launch of the Nova top.</p></div></article>
-<article class="work"><div class="shot" style="background:#BFE1FF"><b>House of Coco</b></div><div class="body"><div class="kinds"><span class="kind">Ads</span></div><h3>House of Coco</h3><span class="did">What I did</span><p>I ran their ads.</p><div class="mets"><div class="met" style="background:#BFE1FF"><b>+50%</b><span>monthly sales in the first 3 months</span></div><div class="met" style="background:#FFD3EC"><b>3x</b><span>a normal month's sales, in one Black Friday</span></div></div></div></article>
-<article class="work"><div class="shot" style="background:#FF6A2B"><b>Potio Beauty</b></div><div class="body"><div class="kinds"><span class="kind">Ads</span><span class="kind">Consulting</span></div><h3>Potio Beauty</h3><span class="did">What I did</span><p>I ran their ads and consulted on their growth.</p><div class="mets"><div class="met" style="background:#FFD3EC"><b>₦0 → ₦13M</b><span>a month, in 5 months</span></div></div></div></article>
-<article class="work"><div class="shot" style="background:#FFFFFF"><b>Do Bowls</b></div><div class="body"><div class="kinds"><span class="kind">Ads</span></div><h3>Do Bowls</h3><span class="did">What I did</span><p>I ran their ads for the Abuja and Lagos branches.</p><div class="mets"><div class="met" style="background:#DDF56B"><b>More demand</b><span>at the Abuja branch, where the ads were running</span></div></div></div></article>
+<h2 class="serif h2">Some of the work</h2>
+<p class="lede">Brands I've worked with, what I did, and what happened.</p>
+
+<article class="case" data-brand="potio">
+<div class="viz" style="background:#DDF56B" role="img" aria-label="Potio Beauty's monthly sales: ₦0 at the start, ₦13M in month 5">
+<div class="cap">Monthly sales</div>
+<div class="cols two"><div><b>₦0</b><i style="--h:0"></i><span>Start</span></div><div><b>₦13M</b><i style="--h:1"></i><span>Month 5</span></div></div>
 </div>
-<div class="scrollnav"><button type="button" aria-label="Previous" data-dir="-1">←</button><button type="button" aria-label="Next" data-dir="1">→</button></div>
+<div class="say"><p class="who">Potio Beauty</p><h3>₦0 to ₦13M a month in 5 months</h3><p>I ran their ads and consulted on their growth.</p><p class="tags">Ads, consulting</p></div>
+<div class="pics" hidden></div>
+</article>
+
+<article class="case flip2" data-brand="coco">
+<div class="viz" style="background:#BFE1FF" role="img" aria-label="House of Coco's sales compared with month 1: up 25% in month 2, up 50% in month 3, and 5 times month 1 on Black Friday">
+<div class="cap">Sales compared with month 1</div>
+<div class="cols four"><div><b></b><i style="--h:.2"></i><span>Month 1</span></div><div><b>+25%</b><i style="--h:.25"></i><span>Month 2</span></div><div><b>+50%</b><i style="--h:.3"></i><span>Month 3</span></div><div><b>5x</b><i style="--h:1"></i><span>Black Friday</span></div></div>
+</div>
+<div class="say"><p class="who">House of Coco</p><h3>Monthly sales up 50% in 3 months</h3><p>I ran their ads. Black Friday then brought in 5 times what the whole of month 1 did.</p><p class="tags">Ads</p></div>
+<div class="pics" hidden></div>
+</article>
+
+<article class="case" data-brand="smileys">
+<div class="viz" style="background:#FFF4C2" role="img" aria-label="Smileys made about ₦3 in sales for every ₦1 spent on ads">
+<div class="cap">For every ₦1 spent on ads</div>
+<div class="rows"><div><span>Spent</span><i style="--w:.333"><b>₦1</b></i></div><div><span>Sales</span><i class="in" style="--w:1"><b>About ₦3</b></i></div></div>
+</div>
+<div class="say"><p class="who">Smileys</p><h3>About ₦3 back for every ₦1 spent on ads</h3><p>When I came in, each sale was costing too much. I ran their ads and emails, and the launch of the Deuces in blue and red. Email brought in 10 to 15% of sales.</p><p class="tags">Ads, email, launch</p></div>
+<div class="pics" hidden></div>
+</article>
+
+<div class="duo">
+<article class="case small" data-brand="dobowls"><div class="pics" hidden></div><div class="say"><p class="who">Do Bowls</p><h3>More demand at the Abuja branch, where the ads were running</h3><p>I ran their ads for the Abuja and Lagos branches.</p><p class="tags">Ads</p></div></article>
+<article class="case small" data-brand="mofe"><div class="pics" hidden></div><div class="say"><p class="who">Mofe</p><h3>Content, a website and the Nova top launch</h3><p>I created the content for their socials, helped build their website, and I'm advising on the launch of the Nova top.</p><p class="tags">Content, website, launch</p></div></article>
+</div>
+<p class="after"><a class="btn btn-main" href="/letstalk">Book a consultation</a></p>
 </div>
 </section>
 
@@ -408,12 +437,12 @@ I grow ecommerce brands <span class="pill" style="background: #DDF56B; border: 2
 <div style="position: relative; margin: 54px 0 30px">
 <div style="position: absolute; left: 12.5%; right: 12.5%; top: 11px; height: 4px; background: #C9DDF5; border-radius: 4px"></div>
 <div style="position: absolute; left: 12.5%; top: 11px; height: 4px; background: #17183B; border-radius: 4px; transition: width 700ms cubic-bezier(.5,0,.2,1); width: 0%" id="pline"></div>
-<svg class="pcar" viewBox="0 0 60 32" aria-hidden="true" id="pcar" style="left: 12.5%"><rect x="3" y="11" width="54" height="14" rx="7" fill="#FF8AD0" stroke="#17183B" stroke-width="2.5"></rect><path d="M14 12 L21 3 H38 L46 12" fill="#FF8AD0" stroke="#17183B" stroke-width="2.5"></path><circle cx="16" cy="26" r="5" fill="#17183B"></circle><circle cx="44" cy="26" r="5" fill="#17183B"></circle></svg>
+<svg class="pcar" viewBox="0 0 60 32" aria-hidden="true" id="pcar" style="left: 12.5%"><rect x="3" y="11" width="54" height="14" rx="7" fill="#FFD84D" stroke="#17183B" stroke-width="2.5"></rect><path d="M14 12 L21 3 H38 L46 12" fill="#FFD84D" stroke="#17183B" stroke-width="2.5"></path><circle cx="16" cy="26" r="5" fill="#17183B"></circle><circle cx="44" cy="26" r="5" fill="#17183B"></circle></svg>
 <div style="position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px" id="stops">
 </div>
 </div>
 <div class="note" id="note" style="max-width: 720px; margin: 0 auto">
-<div class="hand" style="font-size: 24px; color: #FF6A2B; line-height: 1"><span id="snum"></span></div>
+<div class="hand" style="font-size: 24px; color: #2E45F5; line-height: 1"><span id="snum"></span></div>
 <h3 class="serif" style="font-size: clamp(30px,3.4vw,40px); margin: 4px 0 8px; line-height: 1.05"><span id="stitle"></span></h3>
 <p style="margin: 0 0 20px; font-size: 18px; color: #3A3C66"><span id="stext"></span></p>
 <button type="button" class="btn btn-ghost" id="nextbtn" style="min-height: 44px; font-size: 15px">Next stop →</button>
@@ -421,9 +450,9 @@ I grow ecommerce brands <span class="pill" style="background: #DDF56B; border: 2
 <h3 class="serif" style="font-size: clamp(30px,3.4vw,42px); margin: 80px 0 34px; text-align: center">Things I'll <span class="it">argue about</span></h3>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 30px 22px">
 <div class="belief hand" style="background: #DDF56B; transform: rotate(-2deg)"><span class="tape"></span>A cheaper ad won't fix a website people don't trust.</div>
-<div class="belief hand" style="background: #FF8AD0; transform: rotate(1.5deg)"><span class="tape" style="background: rgba(221,245,107,.85)"></span>If you can't tell where a sale came from, you can't scale it.</div>
+<div class="belief hand" style="background: #FFD84D; transform: rotate(1.5deg)"><span class="tape" style="background: rgba(221,245,107,.85)"></span>If you can't tell where a sale came from, you can't scale it.</div>
 <div class="belief hand" style="background: #BFE1FF; transform: rotate(-1deg)"><span class="tape"></span>The second order is where the profit is.</div>
-<div class="belief hand" style="background: #FFFFFF; transform: rotate(2deg)"><span class="tape" style="background: rgba(255,106,43,.6)"></span>SEO is the traffic you don't pay for every month.</div>
+<div class="belief hand" style="background: #FFFFFF; transform: rotate(2deg)"><span class="tape" style="background: rgba(46,69,245,.6)"></span>SEO is the traffic you don't pay for every month.</div>
 </div>
 </div>
 </section>
@@ -438,7 +467,7 @@ I grow ecommerce brands <span class="pill" style="background: #DDF56B; border: 2
 <div class="mid">Where I spend my time</div>
 </div>
 <div class="aicards">
-<article class="aicard"><div class="ic" style="background:#FF8AD0"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#17183B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h6"/><path d="M17 15l3 3-3 3"/></svg></div>
+<article class="aicard"><div class="ic" style="background:#FFD84D"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#17183B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h6"/><path d="M17 15l3 3-3 3"/></svg></div>
 <h3>A content engine</h3><p>I'm building an AI agent that plans and drafts content. One topic a day becomes six posts, and I approve every one before it goes out.</p></article>
 <article class="aicard"><div class="ic" style="background:#BFE1FF"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#17183B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></div>
 <h3>Showing up in AI search</h3><p>More people now ask ChatGPT and Perplexity what to buy. I help brands give those tools a clear reason to mention them.</p><a href="https://www.pengroove.com">Read the free guide →</a></article>
@@ -461,7 +490,7 @@ I grow ecommerce brands <span class="pill" style="background: #DDF56B; border: 2
 <h3 class="serif" style="font-size: clamp(30px,3.4vw,40px); margin: 2px 0 6px; line-height: 1.05"><span id="atitle"></span></h3>
 <p style="margin: 0; color: #3A3C66"><span id="atext"></span></p>
 </div>
-<a class="btn btn-pink" id="abtn" href="#"></a>
+<a class="btn btn-main" id="abtn" href="#"></a>
 </div>
 </div>
 </div>
@@ -473,7 +502,7 @@ I grow ecommerce brands <span class="pill" style="background: #DDF56B; border: 2
 <p class="lede">The stuff I use every week, from running ads to sending emails to making the content.</p>
 </div>
 <div class="trow"><span class="tlab" style="background:#2E45F5;color:#FFFFFF">Ads and data</span><div class="tvp"><div class="ttr"><span class="tt"><span class="ic" style="background:#BFE1FF" aria-hidden="true">M</span>Meta Ads Manager</span><span class="tt"><span class="ic" style="background:#BFE1FF" aria-hidden="true">T</span>TikTok Ads</span><span class="tt"><span class="ic" style="background:#BFE1FF" aria-hidden="true">G</span>Google Ads</span><span class="tt"><span class="ic" style="background:#BFE1FF" aria-hidden="true">G</span>Google Analytics</span><span class="tt"><span class="ic" style="background:#BFE1FF" aria-hidden="true">S</span>Search Console</span><span class="tt"><span class="ic" style="background:#BFE1FF" aria-hidden="true">M</span>Motion</span><span class="tt"><span class="ic" style="background:#BFE1FF" aria-hidden="true">T</span>Triple Whale</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#BFE1FF" aria-hidden="true">M</span>Meta Ads Manager</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#BFE1FF" aria-hidden="true">T</span>TikTok Ads</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#BFE1FF" aria-hidden="true">G</span>Google Ads</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#BFE1FF" aria-hidden="true">G</span>Google Analytics</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#BFE1FF" aria-hidden="true">S</span>Search Console</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#BFE1FF" aria-hidden="true">M</span>Motion</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#BFE1FF" aria-hidden="true">T</span>Triple Whale</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#BFE1FF" aria-hidden="true">M</span>Meta Ads Manager</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#BFE1FF" aria-hidden="true">T</span>TikTok Ads</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#BFE1FF" aria-hidden="true">G</span>Google Ads</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#BFE1FF" aria-hidden="true">G</span>Google Analytics</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#BFE1FF" aria-hidden="true">S</span>Search Console</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#BFE1FF" aria-hidden="true">M</span>Motion</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#BFE1FF" aria-hidden="true">T</span>Triple Whale</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#BFE1FF" aria-hidden="true">M</span>Meta Ads Manager</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#BFE1FF" aria-hidden="true">T</span>TikTok Ads</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#BFE1FF" aria-hidden="true">G</span>Google Ads</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#BFE1FF" aria-hidden="true">G</span>Google Analytics</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#BFE1FF" aria-hidden="true">S</span>Search Console</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#BFE1FF" aria-hidden="true">M</span>Motion</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#BFE1FF" aria-hidden="true">T</span>Triple Whale</span></div></div></div>
-<div class="trow"><span class="tlab" style="background:#FF8AD0">Email and store</span><div class="tvp"><div class="ttr rev"><span class="tt"><span class="ic" style="background:#FFD3EC" aria-hidden="true">K</span>Klaviyo</span><span class="tt"><span class="ic" style="background:#FFD3EC" aria-hidden="true">B</span>Brevo</span><span class="tt"><span class="ic" style="background:#FFD3EC" aria-hidden="true">M</span>Mailchimp</span><span class="tt"><span class="ic" style="background:#FFD3EC" aria-hidden="true">S</span>Shopify</span><span class="tt"><span class="ic" style="background:#FFD3EC" aria-hidden="true">W</span>WooCommerce</span><span class="tt"><span class="ic" style="background:#FFD3EC" aria-hidden="true">B</span>Bachs</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#FFD3EC" aria-hidden="true">K</span>Klaviyo</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#FFD3EC" aria-hidden="true">B</span>Brevo</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#FFD3EC" aria-hidden="true">M</span>Mailchimp</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#FFD3EC" aria-hidden="true">S</span>Shopify</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#FFD3EC" aria-hidden="true">W</span>WooCommerce</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#FFD3EC" aria-hidden="true">B</span>Bachs</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#FFD3EC" aria-hidden="true">K</span>Klaviyo</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#FFD3EC" aria-hidden="true">B</span>Brevo</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#FFD3EC" aria-hidden="true">M</span>Mailchimp</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#FFD3EC" aria-hidden="true">S</span>Shopify</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#FFD3EC" aria-hidden="true">W</span>WooCommerce</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#FFD3EC" aria-hidden="true">B</span>Bachs</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#FFD3EC" aria-hidden="true">K</span>Klaviyo</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#FFD3EC" aria-hidden="true">B</span>Brevo</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#FFD3EC" aria-hidden="true">M</span>Mailchimp</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#FFD3EC" aria-hidden="true">S</span>Shopify</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#FFD3EC" aria-hidden="true">W</span>WooCommerce</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#FFD3EC" aria-hidden="true">B</span>Bachs</span></div></div></div>
+<div class="trow"><span class="tlab" style="background:#FFD84D">Email and store</span><div class="tvp"><div class="ttr rev"><span class="tt"><span class="ic" style="background:#FFF4C2" aria-hidden="true">K</span>Klaviyo</span><span class="tt"><span class="ic" style="background:#FFF4C2" aria-hidden="true">B</span>Brevo</span><span class="tt"><span class="ic" style="background:#FFF4C2" aria-hidden="true">M</span>Mailchimp</span><span class="tt"><span class="ic" style="background:#FFF4C2" aria-hidden="true">S</span>Shopify</span><span class="tt"><span class="ic" style="background:#FFF4C2" aria-hidden="true">W</span>WooCommerce</span><span class="tt"><span class="ic" style="background:#FFF4C2" aria-hidden="true">B</span>Bachs</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#FFF4C2" aria-hidden="true">K</span>Klaviyo</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#FFF4C2" aria-hidden="true">B</span>Brevo</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#FFF4C2" aria-hidden="true">M</span>Mailchimp</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#FFF4C2" aria-hidden="true">S</span>Shopify</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#FFF4C2" aria-hidden="true">W</span>WooCommerce</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#FFF4C2" aria-hidden="true">B</span>Bachs</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#FFF4C2" aria-hidden="true">K</span>Klaviyo</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#FFF4C2" aria-hidden="true">B</span>Brevo</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#FFF4C2" aria-hidden="true">M</span>Mailchimp</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#FFF4C2" aria-hidden="true">S</span>Shopify</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#FFF4C2" aria-hidden="true">W</span>WooCommerce</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#FFF4C2" aria-hidden="true">B</span>Bachs</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#FFF4C2" aria-hidden="true">K</span>Klaviyo</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#FFF4C2" aria-hidden="true">B</span>Brevo</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#FFF4C2" aria-hidden="true">M</span>Mailchimp</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#FFF4C2" aria-hidden="true">S</span>Shopify</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#FFF4C2" aria-hidden="true">W</span>WooCommerce</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#FFF4C2" aria-hidden="true">B</span>Bachs</span></div></div></div>
 <div class="trow"><span class="tlab" style="background:#DDF56B">Content and AI</span><div class="tvp"><div class="ttr"><span class="tt"><span class="ic" style="background:#EEF8B8" aria-hidden="true">C</span>Claude</span><span class="tt"><span class="ic" style="background:#EEF8B8" aria-hidden="true">C</span>ChatGPT</span><span class="tt"><span class="ic" style="background:#EEF8B8" aria-hidden="true">C</span>Canva</span><span class="tt"><span class="ic" style="background:#EEF8B8" aria-hidden="true">F</span>Figma</span><span class="tt"><span class="ic" style="background:#EEF8B8" aria-hidden="true">C</span>CapCut</span><span class="tt"><span class="ic" style="background:#EEF8B8" aria-hidden="true">N</span>Notion</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#EEF8B8" aria-hidden="true">C</span>Claude</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#EEF8B8" aria-hidden="true">C</span>ChatGPT</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#EEF8B8" aria-hidden="true">C</span>Canva</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#EEF8B8" aria-hidden="true">F</span>Figma</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#EEF8B8" aria-hidden="true">C</span>CapCut</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#EEF8B8" aria-hidden="true">N</span>Notion</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#EEF8B8" aria-hidden="true">C</span>Claude</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#EEF8B8" aria-hidden="true">C</span>ChatGPT</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#EEF8B8" aria-hidden="true">C</span>Canva</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#EEF8B8" aria-hidden="true">F</span>Figma</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#EEF8B8" aria-hidden="true">C</span>CapCut</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#EEF8B8" aria-hidden="true">N</span>Notion</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#EEF8B8" aria-hidden="true">C</span>Claude</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#EEF8B8" aria-hidden="true">C</span>ChatGPT</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#EEF8B8" aria-hidden="true">C</span>Canva</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#EEF8B8" aria-hidden="true">F</span>Figma</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#EEF8B8" aria-hidden="true">C</span>CapCut</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#EEF8B8" aria-hidden="true">N</span>Notion</span></div></div></div>
 </section>
 
@@ -491,12 +520,12 @@ I grow ecommerce brands <span class="pill" style="background: #DDF56B; border: 2
 <span class="hand" style="font-size: 26px; color: #2E45F5; display: block; transform: rotate(-2deg); margin-bottom: 4px">tap a card</span>
 <h2 class="serif h2">Outside the <span class="it">work</span></h2>
 <p class="lede">A few things about me that have nothing to do with marketing.</p>
-<div class="flips"><button type="button" class="flip" aria-pressed="false"><span class="in"><span class="f" style="background:#DDF56B"><span class="q">Food I'll never say no to</span><span class="hint">Tap to flip</span></span><span class="b"><span class="a">Pasta</span><span class="hint">Tap to flip back</span></span></span></button><button type="button" class="flip" aria-pressed="false"><span class="in"><span class="f" style="background:#FF8AD0"><span class="q">On repeat right now</span><span class="hint">Tap to flip</span></span><span class="b"><span class="a">Rema and Wizkid</span><span class="hint">Tap to flip back</span></span></span></button><button type="button" class="flip" aria-pressed="false"><span class="in"><span class="f" style="background:#BFE1FF"><span class="q">How I switch off</span><span class="hint">Tap to flip</span></span><span class="b"><span class="a">TikTok</span><span class="hint">Tap to flip back</span></span></span></button><button type="button" class="flip" aria-pressed="false"><span class="in"><span class="f" style="background:#FF6A2B"><span class="q">A place I'd move to tomorrow</span><span class="hint">Tap to flip</span></span><span class="b"><span class="a">Greece</span><span class="hint">Tap to flip back</span></span></span></button></div>
+<div class="flips"><button type="button" class="flip" aria-pressed="false"><span class="in"><span class="f" style="background:#DDF56B"><span class="q">Food I'll never say no to</span><span class="hint">Tap to flip</span></span><span class="b"><span class="a">Pasta</span><span class="hint">Tap to flip back</span></span></span></button><button type="button" class="flip" aria-pressed="false"><span class="in"><span class="f" style="background:#FFD84D"><span class="q">On repeat right now</span><span class="hint">Tap to flip</span></span><span class="b"><span class="a">Rema and Wizkid</span><span class="hint">Tap to flip back</span></span></span></button><button type="button" class="flip" aria-pressed="false"><span class="in"><span class="f" style="background:#BFE1FF"><span class="q">How I switch off</span><span class="hint">Tap to flip</span></span><span class="b"><span class="a">TikTok</span><span class="hint">Tap to flip back</span></span></span></button><button type="button" class="flip" aria-pressed="false"><span class="in"><span class="f" style="background:#FFFFFF"><span class="q">A place I'd move to tomorrow</span><span class="hint">Tap to flip</span></span><span class="b"><span class="a">Greece</span><span class="hint">Tap to flip back</span></span></span></button></div>
 </div>
 </section>
 
 
-<footer class="foot" style="background: #FF8AD0; color: #17183B; padding: clamp(56px,8vw,96px) 0 28px; border-top: 2px solid #17183B">
+<footer class="foot" style="background: #FFD84D; color: #17183B; padding: clamp(56px,8vw,96px) 0 28px; border-top: 2px solid #17183B">
 <div class="wrap">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px">
 <h2 class="serif" style="font-size: clamp(40px,6vw,76px); line-height: 1; margin: 0; max-width: 680px">Want to talk about <span class="it">your brand?</span></h2>
@@ -552,7 +581,7 @@ $("pcar").style.left = (12.5 + i * 25) + "%";
 $("pline").style.width = (i * 25) + "%";
 [].forEach.call($("stops").children, function (b, j) {
 b.setAttribute("aria-pressed", j === i ? "true" : "false");
-b.firstChild.style.background = j <= i ? "#FF8AD0" : "#FFFFFF";
+b.firstChild.style.background = j <= i ? "#FFD84D" : "#FFFFFF";
 });
 if (anim) replay($("note"), "note");
 }
@@ -594,8 +623,6 @@ showPick(0);
 <script>
 {
   document.querySelectorAll('.flip').forEach(function (b) { b.addEventListener('click', function () { var on = b.classList.toggle('on'); b.setAttribute('aria-pressed', on ? 'true' : 'false'); }); });
-  var w = document.getElementById('works');
-  document.querySelectorAll('.scrollnav button').forEach(function (b) { b.addEventListener('click', function () { w.scrollBy({ left: +b.dataset.dir * 380, behavior: 'smooth' }); }); });
 }
 </script>
 <script>
@@ -620,6 +647,23 @@ showPick(0);
       return a;
     }));
     document.querySelectorAll('[data-thoughts]').forEach((e) => { e.hidden = false; });
+  }).catch(() => {});
+}
+</script>
+<script>
+{
+  // Charts grow once when they come into view, and real photos appear once Koko adds them in the admin.
+  const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  if ('IntersectionObserver' in window && !calm) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting || e.boundingClientRect.top < 0) { e.target.classList.remove('wait'); io.unobserve(e.target); } }), { threshold: 0.2 });
+    document.querySelectorAll('.viz').forEach((v) => { v.classList.add('wait'); io.observe(v); });
+  }
+  fetch('/api/work').then((r) => (r.ok ? r.json() : {})).then((d) => {
+    document.querySelectorAll('.case').forEach((c) => {
+      const list = d[c.dataset.brand] || []; if (!list.length) return;
+      const box = c.querySelector('.pics'), who = c.querySelector('.who').textContent;
+      box.append(...list.map((u) => { const i = new Image(); i.loading = 'lazy'; i.alt = 'Work for ' + who; i.src = u; return i; })); box.hidden = false;
+    });
   }).catch(() => {});
 }
 </script>

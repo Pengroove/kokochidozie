@@ -119,12 +119,12 @@ function written() {
 }
 function last() {
   if (D.open) {
-    const s = h('section', 'card pink noprint'), err = h('p', 'err hidden'); err.style.marginTop = '14px'; err.setAttribute('role', 'alert');
+    const s = h('section', 'card soft noprint'), err = h('p', 'err hidden'); err.style.marginTop = '14px'; err.setAttribute('role', 'alert');
     s.append(title("Made", 'the changes?'), h('p', null, D.rechecksLeft ? `Check your site again to see what's fixed. You have ${D.rechecksLeft} repeat ${D.rechecksLeft === 1 ? 'check' : 'checks'} left. Google can take a few weeks to catch up with changes.` : "You've used all your repeat checks. Google can take a few weeks to catch up with changes."));
     if (D.rechecksLeft) s.append(btn('Check my site again', async (b) => { b.disabled = true; b.textContent = 'Checking your site'; err.classList.add('hidden'); try { await api('/api/seo-check', { again: id }); await load(); window.scrollTo(0, 0); } catch (e) { say(err, e.message); b.disabled = false; b.textContent = 'Check my site again'; } }, 'go'), err);
     return s;
   }
-  const s = h('section', 'card pink');
+  const s = h('section', 'card soft');
   if (!D.selling) { s.append(title('Want help', 'fixing this?'), h('p', null, "Book a call and we'll go through it together."), cta()); return s; }
   s.append(title('The', 'full report'), h('p', null, `Everything written for ${D.host}, ready to paste in. One payment, no subscription.`),
     h('ul', 'good', ...['How to fix all ' + D.found.length + ' problems, step by step' + (D.platform && !/Custom/.test(D.platform) ? ' for ' + D.platform : ''), 'New titles, descriptions and headings for your pages', 'Homepage text, questions and answers, and your business details code', '6 pages to write next, based on what customers search', 'A bigger AI check: 10 questions, 30 answers', '3 repeat checks after you make the changes'].map((t) => h('li', null, tick(), h('span', null, t)))), h('p', 'small', "It can't promise a position on Google or a mention by AI. It shows you what's in the way and how to fix it."));
@@ -139,7 +139,7 @@ function message(t, sub, again) { const s = h('section', 'card', h('h1', 'serif'
   try { await load(); } catch (e) { return /find that report/.test(e.message) ? message("We couldn't find that report", 'Check the link in your email, or run a new check.') : message("Your results didn't open", 'Check your connection and try again.', true); }
   // Back from paying: Bachs can take a few seconds to confirm.
   if (new URLSearchParams(location.search).get('paid') && !D.open) {
-    const note = h('section', 'card pink', h('p', 'wait', h('i'), h('span', null, 'Confirming your payment'))); out.prepend(note);
+    const note = h('section', 'card soft', h('p', 'wait', h('i'), h('span', null, 'Confirming your payment'))); out.prepend(note);
     for (let i = 0; i < 15 && !D.open; i++) { await wait(4000); try { await load(); } catch {} if (!D.open) out.prepend(note); }
     if (!D.open) note.replaceChildren(h('p', null, "Your payment hasn't come through to us yet. We'll email you this link as soon as it does. If you were charged and hear nothing in 30 minutes, reply to your results email."));
   }
