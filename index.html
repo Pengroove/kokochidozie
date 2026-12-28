@@ -154,6 +154,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #2E45F5;outline-offset:3p
 .pcar{width:54px;top:-28px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none !important;transition:none !important}.barfill{width:45%}}
+@media (max-width:560px){.herocta{flex-wrap:nowrap!important;gap:8px!important}.herocta .btn{flex:1 1 0;min-width:0;padding:0 10px;font-size:clamp(13px,3.7vw,15px);white-space:nowrap}}
 </style>
 <style>html{scroll-behavior:smooth}
 /* ---- preview additions ---- */
@@ -324,7 +325,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #2E45F5;outline-offset:3p
 <section style="padding: clamp(28px,5vw,64px) 0 0">
 <div class="wrap" style="text-align: center">
 <div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 28px">
-<a class="open" href="/letstalk"><span class="dot"></span>Let's talk</a>
+<a class="open" href="/work-with-me"><span class="dot"></span>Work with me</a>
 <span class="sticker" style="background: #DDF56B">Lagos, Nigeria</span>
 </div>
 <h1 class="serif" style="font-size: clamp(46px,8.4vw,112px); line-height: 1.02; margin: 0 auto; max-width: 1080px; text-wrap: balance">
@@ -333,7 +334,7 @@ I grow ecommerce brands <span class="pill" style="background: #DDF56B; border: 2
 <span class="it">build my own things</span> too.
 </h1>
 <p style="font-size: clamp(17px,1.6vw,20px); max-width: 600px; margin: 26px auto 30px; color: #3A3C66">I've spent years helping ecommerce brands grow with ads, email and SEO. This is where I share what I'm building, how I think, and how to work with me.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: center">
+<div class="herocta" style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: center">
 <a class="btn btn-main" href="/letstalk">Book a consultation</a>
 <a class="btn btn-ghost" href="#building">See what I'm building</a>
 </div>
@@ -382,6 +383,59 @@ I grow ecommerce brands <span class="pill" style="background: #DDF56B; border: 2
 </div>
 </section>
 
+<section id="selected" class="sec" style="background: #FFFFFF">
+<div class="wrap">
+<h2 class="serif h2">Some of the work</h2>
+<p class="lede">Brands I've worked with, what I did, and what happened.</p>
+
+<div class="wshow" id="works">
+<div class="wnames" role="tablist" aria-label="Brands"><button type="button" role="tab" id="wt0" aria-controls="wp0" aria-selected="true" style="--c:#EEF8B8"><span class="wdot"></span>Smileys<span class="warr" aria-hidden="true">→</span></button><button type="button" role="tab" id="wt1" aria-controls="wp1" aria-selected="false" style="--c:#EEF5FF"><span class="wdot"></span>Mofe<span class="warr" aria-hidden="true">→</span></button><button type="button" role="tab" id="wt2" aria-controls="wp2" aria-selected="false" style="--c:#BFE1FF"><span class="wdot"></span>House of Coco<span class="warr" aria-hidden="true">→</span></button><button type="button" role="tab" id="wt5" aria-controls="wp5" aria-selected="false" style="--c:#E3E5F2"><span class="wdot"></span>CurioClass<span class="warr" aria-hidden="true">→</span></button><button type="button" role="tab" id="wt3" aria-controls="wp3" aria-selected="false" style="--c:#DDF56B"><span class="wdot"></span>Potio Beauty<span class="warr" aria-hidden="true">→</span></button><button type="button" role="tab" id="wt4" aria-controls="wp4" aria-selected="false" style="--c:#FFFFFF"><span class="wdot"></span>Do Bowls<span class="warr" aria-hidden="true">→</span></button><button type="button" role="tab" id="wt6" aria-controls="wp6" aria-selected="false" style="--c:#D6EBFF"><span class="wdot"></span>Suya Truck<span class="warr" aria-hidden="true">→</span></button></div>
+<div class="wpanels">
+<div class="wpanel" role="tabpanel" id="wp0" aria-labelledby="wt0" style="background:#EEF8B8"><div class="wtop"><h3>Smileys</h3><div class="kinds"><span class="kind">Email</span><span class="kind">Ads</span><span class="kind kl">Launch</span></div></div><div class="wlead"><b>~3x</b><span>return on ad spend</span></div><div class="wsub"><b>10–15%</b><span>of revenue from email</span></div><div class="wdid"><span>What I did</span><p>I ran their email marketing and ads, and the launch of the Deuces in blue and red.</p></div></div>
+<div class="wpanel" role="tabpanel" id="wp1" aria-labelledby="wt1" style="background:#EEF5FF" hidden><div class="wtop"><h3>Mofe</h3><div class="kinds"><span class="kind">Content</span><span class="kind">Website</span><span class="kind kl">Launch</span></div></div><div class="wlead now"><b>Now</b><span>the Nova top launch, in progress</span></div><div class="wdid"><span>What I did</span><p>I created the content for their socials, helped build their website, and I'm advising on the launch of the Nova top.</p></div></div>
+<div class="wpanel" role="tabpanel" id="wp2" aria-labelledby="wt2" style="background:#BFE1FF" hidden><div class="wtop"><h3>House of Coco</h3><div class="kinds"><span class="kind">Ads</span></div></div><div class="wlead"><b>+50%</b><span>monthly sales in the first 3 months</span></div><div class="wsub"><b>3x</b><span>a normal month's sales, in one Black Friday</span></div><div class="wdid"><span>What I did</span><p>I ran their ads.</p></div></div>
+<div class="wpanel" role="tabpanel" id="wp5" aria-labelledby="wt5" style="background:#E3E5F2" hidden><div class="wtop"><h3>CurioClass</h3><div class="kinds"><span class="kind">Email</span><span class="kind">SEO</span></div></div><div class="wlead"><b>2x</b><span>revenue, with lower costs</span></div><div class="wsub"><b>Page 1</b><span>on Google for a keyword they targeted</span></div><div class="wdid"><span>What I did</span><p>I set up their email marketing and did some SEO, which got them onto the first page of Google for a keyword.</p></div></div>
+<div class="wpanel" role="tabpanel" id="wp3" aria-labelledby="wt3" style="background:#DDF56B" hidden><div class="wtop"><h3>Potio Beauty</h3><div class="kinds"><span class="kind">Ads</span><span class="kind">Consulting</span></div></div><div class="wlead long"><b>₦0 → ₦13M</b><span>a month, in 5 months</span></div><div class="wdid"><span>What I did</span><p>I ran their ads and consulted on their growth.</p></div></div>
+<div class="wpanel" role="tabpanel" id="wp4" aria-labelledby="wt4" style="background:#FFFFFF" hidden><div class="wtop"><h3>Do Bowls</h3><div class="kinds"><span class="kind">Ads</span></div></div><div class="wlead long"><b>More demand</b><span>at the Abuja branch, where the ads were running</span></div><div class="wdid"><span>What I did</span><p>I ran their ads for the Abuja and Lagos branches.</p></div></div>
+<div class="wpanel" role="tabpanel" id="wp6" aria-labelledby="wt6" style="background:#D6EBFF" hidden><div class="wtop"><h3>Suya Truck</h3><div class="kinds"><span class="kind">SEO</span><span class="kind">Ads</span></div></div><div class="wlead long"><b>More sales</b><span>and more visits, at the Lagos and Abuja trucks</span></div><div class="wdid"><span>What I did</span><p>I ran their local SEO and ads, mostly for the Lagos truck.</p></div></div>
+</div>
+</div>
+<div class="cases-m">
+<article class="case" data-brand="potio">
+<div class="viz" style="background:#DDF56B" role="img" aria-label="Potio Beauty's monthly sales: ₦0 at the start, ₦13M in month 5">
+<div class="cap">Monthly sales</div>
+<div class="cols two"><div><b>₦0</b><i style="--h:0"></i><span>Start</span></div><div><b>₦13M</b><i style="--h:1"></i><span>Month 5</span></div></div>
+</div>
+<div class="say"><p class="who">Potio Beauty</p><h3>₦0 to ₦13M a month in 5 months</h3><p>I ran their ads and consulted on their growth.</p><p class="tags">Ads, consulting</p></div>
+<div class="pics" hidden></div>
+</article>
+
+<article class="case flip2" data-brand="coco">
+<div class="viz" style="background:#BFE1FF" role="img" aria-label="House of Coco's sales compared with month 1: up 25% in month 2, up 50% in month 3, and 5 times month 1 on Black Friday">
+<div class="cap">Sales compared with month 1</div>
+<div class="cols four"><div><b></b><i style="--h:.2"></i><span>Month 1</span></div><div><b>+25%</b><i style="--h:.25"></i><span>Month 2</span></div><div><b>+50%</b><i style="--h:.3"></i><span>Month 3</span></div><div><b>5x</b><i style="--h:1"></i><span>Black Friday</span></div></div>
+</div>
+<div class="say"><p class="who">House of Coco</p><h3>Monthly sales up 50% in 3 months</h3><p>I ran their ads. Black Friday then brought in 5 times what the whole of month 1 did.</p><p class="tags">Ads</p></div>
+<div class="pics" hidden></div>
+</article>
+
+<article class="case" data-brand="smileys">
+<div class="viz" style="background:#EEF8B8" role="img" aria-label="Smileys made about ₦3 in sales for every ₦1 spent on ads">
+<div class="cap">For every ₦1 spent on ads</div>
+<div class="rows"><div><span>Spent</span><i style="--w:.333"><b>₦1</b></i></div><div><span>Sales</span><i class="in" style="--w:1"><b>About ₦3</b></i></div></div>
+</div>
+<div class="say"><p class="who">Smileys</p><h3>About ₦3 back for every ₦1 spent on ads</h3><p>When I came in, each sale was costing too much. I ran their ads and emails, and the launch of the Deuces in blue and red. Email brought in 10 to 15% of sales.</p><p class="tags">Ads, email, launch</p></div>
+<div class="pics" hidden></div>
+</article>
+
+<div class="duo">
+<article class="case small" data-brand="dobowls"><div class="pics" hidden></div><div class="say"><p class="who">Do Bowls</p><h3>More demand at the Abuja branch, where the ads were running</h3><p>I ran their ads for the Abuja and Lagos branches.</p><p class="tags">Ads</p></div></article>
+<article class="case small" data-brand="mofe"><div class="pics" hidden></div><div class="say"><p class="who">Mofe</p><h3>Content, a website and the Nova top launch</h3><p>I created the content for their socials, helped build their website, and I'm advising on the launch of the Nova top.</p><p class="tags">Content, website, launch</p></div></article>
+</div>
+</div>
+<p class="after"><a class="btn btn-main" href="/letstalk">Book a consultation</a></p>
+</div>
+</section>
 <section id="building" class="sec" style="background: #FFFFFF">
 <div class="wrap">
 <h2 class="serif h2">What I'm <span class="it">building</span></h2>
@@ -436,59 +490,7 @@ I grow ecommerce brands <span class="pill" style="background: #DDF56B; border: 2
 </div>
 </section>
 
-<section id="selected" class="sec" style="background: #FFFFFF; padding-top: 0">
-<div class="wrap">
-<h2 class="serif h2">Some of the work</h2>
-<p class="lede">Brands I've worked with, what I did, and what happened.</p>
 
-<div class="wshow" id="works">
-<div class="wnames" role="tablist" aria-label="Brands"><button type="button" role="tab" id="wt0" aria-controls="wp0" aria-selected="true" style="--c:#EEF8B8"><span class="wdot"></span>Smileys<span class="warr" aria-hidden="true">→</span></button><button type="button" role="tab" id="wt1" aria-controls="wp1" aria-selected="false" style="--c:#EEF5FF"><span class="wdot"></span>Mofe<span class="warr" aria-hidden="true">→</span></button><button type="button" role="tab" id="wt2" aria-controls="wp2" aria-selected="false" style="--c:#BFE1FF"><span class="wdot"></span>House of Coco<span class="warr" aria-hidden="true">→</span></button><button type="button" role="tab" id="wt5" aria-controls="wp5" aria-selected="false" style="--c:#E3E5F2"><span class="wdot"></span>CurioClass<span class="warr" aria-hidden="true">→</span></button><button type="button" role="tab" id="wt3" aria-controls="wp3" aria-selected="false" style="--c:#DDF56B"><span class="wdot"></span>Potio Beauty<span class="warr" aria-hidden="true">→</span></button><button type="button" role="tab" id="wt4" aria-controls="wp4" aria-selected="false" style="--c:#FFFFFF"><span class="wdot"></span>Do Bowls<span class="warr" aria-hidden="true">→</span></button><button type="button" role="tab" id="wt6" aria-controls="wp6" aria-selected="false" style="--c:#D6EBFF"><span class="wdot"></span>Suya Truck<span class="warr" aria-hidden="true">→</span></button></div>
-<div class="wpanels">
-<div class="wpanel" role="tabpanel" id="wp0" aria-labelledby="wt0" style="background:#EEF8B8"><div class="wtop"><h3>Smileys</h3><div class="kinds"><span class="kind">Email</span><span class="kind">Ads</span><span class="kind kl">Launch</span></div></div><div class="wlead"><b>~3x</b><span>return on ad spend</span></div><div class="wsub"><b>10–15%</b><span>of revenue from email</span></div><div class="wdid"><span>What I did</span><p>I ran their email marketing and ads, and the launch of the Deuces in blue and red.</p></div></div>
-<div class="wpanel" role="tabpanel" id="wp1" aria-labelledby="wt1" style="background:#EEF5FF" hidden><div class="wtop"><h3>Mofe</h3><div class="kinds"><span class="kind">Content</span><span class="kind">Website</span><span class="kind kl">Launch</span></div></div><div class="wlead now"><b>Now</b><span>the Nova top launch, in progress</span></div><div class="wdid"><span>What I did</span><p>I created the content for their socials, helped build their website, and I'm advising on the launch of the Nova top.</p></div></div>
-<div class="wpanel" role="tabpanel" id="wp2" aria-labelledby="wt2" style="background:#BFE1FF" hidden><div class="wtop"><h3>House of Coco</h3><div class="kinds"><span class="kind">Ads</span></div></div><div class="wlead"><b>+50%</b><span>monthly sales in the first 3 months</span></div><div class="wsub"><b>3x</b><span>a normal month's sales, in one Black Friday</span></div><div class="wdid"><span>What I did</span><p>I ran their ads.</p></div></div>
-<div class="wpanel" role="tabpanel" id="wp5" aria-labelledby="wt5" style="background:#E3E5F2" hidden><div class="wtop"><h3>CurioClass</h3><div class="kinds"><span class="kind">Email</span><span class="kind">SEO</span></div></div><div class="wlead"><b>2x</b><span>revenue, with lower costs</span></div><div class="wsub"><b>Page 1</b><span>on Google for a keyword they targeted</span></div><div class="wdid"><span>What I did</span><p>I set up their email marketing and did some SEO, which got them onto the first page of Google for a keyword.</p></div></div>
-<div class="wpanel" role="tabpanel" id="wp3" aria-labelledby="wt3" style="background:#DDF56B" hidden><div class="wtop"><h3>Potio Beauty</h3><div class="kinds"><span class="kind">Ads</span><span class="kind">Consulting</span></div></div><div class="wlead long"><b>₦0 → ₦13M</b><span>a month, in 5 months</span></div><div class="wdid"><span>What I did</span><p>I ran their ads and consulted on their growth.</p></div></div>
-<div class="wpanel" role="tabpanel" id="wp4" aria-labelledby="wt4" style="background:#FFFFFF" hidden><div class="wtop"><h3>Do Bowls</h3><div class="kinds"><span class="kind">Ads</span></div></div><div class="wlead long"><b>More demand</b><span>at the Abuja branch, where the ads were running</span></div><div class="wdid"><span>What I did</span><p>I ran their ads for the Abuja and Lagos branches.</p></div></div>
-<div class="wpanel" role="tabpanel" id="wp6" aria-labelledby="wt6" style="background:#D6EBFF" hidden><div class="wtop"><h3>Suya Truck</h3><div class="kinds"><span class="kind">SEO</span><span class="kind">Ads</span></div></div><div class="wlead long"><b>More sales</b><span>and more visits, at the Lagos and Abuja trucks</span></div><div class="wdid"><span>What I did</span><p>I ran their local SEO and ads, mostly for the Lagos truck.</p></div></div>
-</div>
-</div>
-<div class="cases-m">
-<article class="case" data-brand="potio">
-<div class="viz" style="background:#DDF56B" role="img" aria-label="Potio Beauty's monthly sales: ₦0 at the start, ₦13M in month 5">
-<div class="cap">Monthly sales</div>
-<div class="cols two"><div><b>₦0</b><i style="--h:0"></i><span>Start</span></div><div><b>₦13M</b><i style="--h:1"></i><span>Month 5</span></div></div>
-</div>
-<div class="say"><p class="who">Potio Beauty</p><h3>₦0 to ₦13M a month in 5 months</h3><p>I ran their ads and consulted on their growth.</p><p class="tags">Ads, consulting</p></div>
-<div class="pics" hidden></div>
-</article>
-
-<article class="case flip2" data-brand="coco">
-<div class="viz" style="background:#BFE1FF" role="img" aria-label="House of Coco's sales compared with month 1: up 25% in month 2, up 50% in month 3, and 5 times month 1 on Black Friday">
-<div class="cap">Sales compared with month 1</div>
-<div class="cols four"><div><b></b><i style="--h:.2"></i><span>Month 1</span></div><div><b>+25%</b><i style="--h:.25"></i><span>Month 2</span></div><div><b>+50%</b><i style="--h:.3"></i><span>Month 3</span></div><div><b>5x</b><i style="--h:1"></i><span>Black Friday</span></div></div>
-</div>
-<div class="say"><p class="who">House of Coco</p><h3>Monthly sales up 50% in 3 months</h3><p>I ran their ads. Black Friday then brought in 5 times what the whole of month 1 did.</p><p class="tags">Ads</p></div>
-<div class="pics" hidden></div>
-</article>
-
-<article class="case" data-brand="smileys">
-<div class="viz" style="background:#EEF8B8" role="img" aria-label="Smileys made about ₦3 in sales for every ₦1 spent on ads">
-<div class="cap">For every ₦1 spent on ads</div>
-<div class="rows"><div><span>Spent</span><i style="--w:.333"><b>₦1</b></i></div><div><span>Sales</span><i class="in" style="--w:1"><b>About ₦3</b></i></div></div>
-</div>
-<div class="say"><p class="who">Smileys</p><h3>About ₦3 back for every ₦1 spent on ads</h3><p>When I came in, each sale was costing too much. I ran their ads and emails, and the launch of the Deuces in blue and red. Email brought in 10 to 15% of sales.</p><p class="tags">Ads, email, launch</p></div>
-<div class="pics" hidden></div>
-</article>
-
-<div class="duo">
-<article class="case small" data-brand="dobowls"><div class="pics" hidden></div><div class="say"><p class="who">Do Bowls</p><h3>More demand at the Abuja branch, where the ads were running</h3><p>I ran their ads for the Abuja and Lagos branches.</p><p class="tags">Ads</p></div></article>
-<article class="case small" data-brand="mofe"><div class="pics" hidden></div><div class="say"><p class="who">Mofe</p><h3>Content, a website and the Nova top launch</h3><p>I created the content for their socials, helped build their website, and I'm advising on the launch of the Nova top.</p><p class="tags">Content, website, launch</p></div></article>
-</div>
-</div>
-<p class="after"><a class="btn btn-main" href="/letstalk">Book a consultation</a></p>
-</div>
-</section>
 
 <section id="thinking" class="sec paper">
 <div class="wrap">
