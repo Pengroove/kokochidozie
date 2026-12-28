@@ -184,6 +184,41 @@ button:focus-visible,a:focus-visible{outline:3px solid #2E45F5;outline-offset:3p
 .stats{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.stat:last-child{grid-column:1/-1}}
 .facts2{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 .facts2 span{background:#FFFFFF;border:2px solid #17183B;border-radius:999px;padding:7px 14px;font-weight:700;font-size:15px;box-shadow:3px 3px 0 #17183B}
+/* work, desktop: pick a brand */
+.wshow{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:28px;align-items:stretch}
+.wnames{display:flex;flex-direction:column;border-top:2px solid #17183B}
+.wnames button{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:none;border:0;border-bottom:2px solid #17183B;padding:18px 6px;font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-size:clamp(30px,3.2vw,42px);line-height:1;color:#7A7C99;cursor:pointer;transition:color 200ms ease,padding 250ms ease}
+.wnames button:hover{color:#17183B}
+.wnames button[aria-selected=true]{color:#17183B;padding-left:14px}
+.wdot{flex:none;width:16px;height:16px;border-radius:50%;border:2px solid #17183B;background:var(--c);transition:transform 250ms ease}
+.wnames button[aria-selected=true] .wdot{transform:scale(1.35)}
+.warr{margin-left:auto;font-family:Figtree,system-ui,sans-serif;font-style:normal;font-size:22px;opacity:0;transform:translateX(-8px);transition:opacity 200ms ease,transform 250ms ease}
+.wnames button[aria-selected=true] .warr{opacity:1;transform:none}
+.wnames button:focus-visible{outline:3px solid #2E45F5;outline-offset:-3px}
+.wpanels{position:relative}
+.wpanel{height:100%;border:2px solid #17183B;border-radius:24px;box-shadow:6px 6px 0 #17183B;padding:clamp(22px,3vw,36px);display:flex;flex-direction:column;gap:18px;color:#17183B}
+.wpanel[hidden]{display:none}
+.wpanel .wtop{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.wpanel h3{margin:0;font-size:18px;font-weight:800}
+.wpanel .kinds{display:flex;gap:6px;flex-wrap:wrap}
+.wpanel .kind{font-size:12px;font-weight:700;border:1.5px solid #17183B;border-radius:999px;padding:2px 10px;background:#FFFFFF}
+.wpanel .kind.kl{background:#17183B;color:#FFFFFF}
+.wlead b{display:block;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:clamp(64px,9vw,120px);line-height:.95;letter-spacing:-.02em}
+.wlead span{display:block;font-size:clamp(16px,1.6vw,19px);font-weight:700;margin-top:8px;max-width:30ch}
+.wlead.now b{font-style:italic}
+.wlead.long b{font-size:clamp(48px,6.4vw,88px)}
+.wpanel{min-height:480px}
+.wsub{display:flex;align-items:baseline;gap:14px;border-top:2px solid rgba(23,24,59,.25);padding-top:14px}
+.wsub b{font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:clamp(36px,4vw,48px);line-height:1;white-space:nowrap}
+.wsub span{font-size:15px;font-weight:700;line-height:1.35}
+.wdid{margin-top:auto;background:#FFFFFF;border:2px solid #17183B;border-radius:16px;padding:14px 16px}
+.wdid span{display:block;font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#2E45F5;margin-bottom:4px}
+.wdid p{margin:0;font-size:16px;line-height:1.5;color:#3A3C66}
+@media (prefers-reduced-motion:no-preference){.wpanel.in>*{animation:wIn 420ms cubic-bezier(.2,.7,.2,1) both}.wpanel.in>*:nth-child(2){animation-delay:60ms}.wpanel.in>*:nth-child(3){animation-delay:120ms}.wpanel.in>*:nth-child(4){animation-delay:180ms}}
+@keyframes wIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (max-width:820px){.wshow{display:none}}
+@media (min-width:821px){.cases-m{display:none}}
+.wpanel.white{background:#FFFFFF}
 /* work: one case per brand, results first */
 .case{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4.5vw,64px);align-items:center;margin:0 0 clamp(52px,8vw,96px)}
 .viz{border-radius:24px;padding:clamp(20px,3vw,34px);min-height:clamp(290px,32vw,400px);display:flex;flex-direction:column}
@@ -321,8 +356,8 @@ I grow ecommerce brands <span class="pill" style="background: #DDF56B; border: 2
 <section id="about" class="sec" style="background: #BFE1FF">
 <div class="wrap about">
 <div class="bignums">
-<div class="stat" style="background:#DDF56B"><b>$2M+</b><span>ad spend managed</span></div>
-<div class="stat" style="background:#FFFFFF"><b>$6M+</b><span>in sales from those ads</span></div>
+<div class="stat" style="background:#2E45F5;color:#FFFFFF"><b>$1M+</b><span>ad spend managed</span></div>
+<div class="stat" style="background:#FFFFFF"><b>$3M+</b><span>in sales from those ads</span></div>
 <p class="statnote">Over the last 3 years.</p>
 </div>
 <div>
@@ -394,6 +429,17 @@ I grow ecommerce brands <span class="pill" style="background: #DDF56B; border: 2
 <h2 class="serif h2">Some of the work</h2>
 <p class="lede">Brands I've worked with, what I did, and what happened.</p>
 
+<div class="wshow" id="works">
+<div class="wnames" role="tablist" aria-label="Brands"><button type="button" role="tab" id="wt0" aria-controls="wp0" aria-selected="true" style="--c:#EEF8B8"><span class="wdot"></span>Smileys<span class="warr" aria-hidden="true">→</span></button><button type="button" role="tab" id="wt1" aria-controls="wp1" aria-selected="false" style="--c:#EEF5FF"><span class="wdot"></span>Mofe<span class="warr" aria-hidden="true">→</span></button><button type="button" role="tab" id="wt2" aria-controls="wp2" aria-selected="false" style="--c:#BFE1FF"><span class="wdot"></span>House of Coco<span class="warr" aria-hidden="true">→</span></button><button type="button" role="tab" id="wt3" aria-controls="wp3" aria-selected="false" style="--c:#DDF56B"><span class="wdot"></span>Potio Beauty<span class="warr" aria-hidden="true">→</span></button><button type="button" role="tab" id="wt4" aria-controls="wp4" aria-selected="false" style="--c:#FFFFFF"><span class="wdot"></span>Do Bowls<span class="warr" aria-hidden="true">→</span></button></div>
+<div class="wpanels">
+<div class="wpanel" role="tabpanel" id="wp0" aria-labelledby="wt0" style="background:#EEF8B8"><div class="wtop"><h3>Smileys</h3><div class="kinds"><span class="kind">Email</span><span class="kind">Ads</span><span class="kind kl">Launch</span></div></div><div class="wlead"><b>~3x</b><span>return on ad spend</span></div><div class="wsub"><b>10–15%</b><span>of revenue from email</span></div><div class="wdid"><span>What I did</span><p>I ran their email marketing and ads, and the launch of the Deuces in blue and red.</p></div></div>
+<div class="wpanel" role="tabpanel" id="wp1" aria-labelledby="wt1" style="background:#EEF5FF" hidden><div class="wtop"><h3>Mofe</h3><div class="kinds"><span class="kind">Content</span><span class="kind">Website</span><span class="kind kl">Launch</span></div></div><div class="wlead now"><b>Now</b><span>the Nova top launch, in progress</span></div><div class="wdid"><span>What I did</span><p>I created the content for their socials, helped build their website, and I'm advising on the launch of the Nova top.</p></div></div>
+<div class="wpanel" role="tabpanel" id="wp2" aria-labelledby="wt2" style="background:#BFE1FF" hidden><div class="wtop"><h3>House of Coco</h3><div class="kinds"><span class="kind">Ads</span></div></div><div class="wlead"><b>+50%</b><span>monthly sales in the first 3 months</span></div><div class="wsub"><b>3x</b><span>a normal month's sales, in one Black Friday</span></div><div class="wdid"><span>What I did</span><p>I ran their ads.</p></div></div>
+<div class="wpanel" role="tabpanel" id="wp3" aria-labelledby="wt3" style="background:#DDF56B" hidden><div class="wtop"><h3>Potio Beauty</h3><div class="kinds"><span class="kind">Ads</span><span class="kind">Consulting</span></div></div><div class="wlead long"><b>₦0 → ₦13M</b><span>a month, in 5 months</span></div><div class="wdid"><span>What I did</span><p>I ran their ads and consulted on their growth.</p></div></div>
+<div class="wpanel" role="tabpanel" id="wp4" aria-labelledby="wt4" style="background:#FFFFFF" hidden><div class="wtop"><h3>Do Bowls</h3><div class="kinds"><span class="kind">Ads</span></div></div><div class="wlead long"><b>More demand</b><span>at the Abuja branch, where the ads were running</span></div><div class="wdid"><span>What I did</span><p>I ran their ads for the Abuja and Lagos branches.</p></div></div>
+</div>
+</div>
+<div class="cases-m">
 <article class="case" data-brand="potio">
 <div class="viz" style="background:#DDF56B" role="img" aria-label="Potio Beauty's monthly sales: ₦0 at the start, ₦13M in month 5">
 <div class="cap">Monthly sales</div>
@@ -424,6 +470,7 @@ I grow ecommerce brands <span class="pill" style="background: #DDF56B; border: 2
 <div class="duo">
 <article class="case small" data-brand="dobowls"><div class="pics" hidden></div><div class="say"><p class="who">Do Bowls</p><h3>More demand at the Abuja branch, where the ads were running</h3><p>I ran their ads for the Abuja and Lagos branches.</p><p class="tags">Ads</p></div></article>
 <article class="case small" data-brand="mofe"><div class="pics" hidden></div><div class="say"><p class="who">Mofe</p><h3>Content, a website and the Nova top launch</h3><p>I created the content for their socials, helped build their website, and I'm advising on the launch of the Nova top.</p><p class="tags">Content, website, launch</p></div></article>
+</div>
 </div>
 <p class="after"><a class="btn btn-main" href="/letstalk">Book a consultation</a></p>
 </div>
@@ -667,6 +714,40 @@ showPick(0);
     });
   }).catch(() => {});
 }
+</script>
+<script>
+  // Work: pick a brand to see its results.
+  (function () {
+    var tabs = [].slice.call(document.querySelectorAll('.wnames [role=tab]'));
+    function pick(t, focus) {
+      tabs.forEach(function (x) {
+        var on = x === t, p = document.getElementById(x.getAttribute('aria-controls'));
+        x.setAttribute('aria-selected', on ? 'true' : 'false'); x.tabIndex = on ? 0 : -1;
+        p.hidden = !on; p.classList.toggle('in', on);
+      });
+      place();
+      if (focus) t.focus();
+      if (mq.matches && !focus) { var r = t.getBoundingClientRect(); if (r.top < 70) window.scrollBy({ top: r.top - 80, behavior: 'smooth' }); }
+    }
+    // On phones each brand's panel opens right under its name; on bigger screens it sits beside the list.
+    var mq = window.matchMedia('(max-width:820px)'), holder = document.querySelector('.wpanels');
+    function place() {
+      tabs.forEach(function (x) {
+        var p = document.getElementById(x.getAttribute('aria-controls'));
+        if (mq.matches) x.after(p); else holder.append(p);
+      });
+    }
+    if (mq.addEventListener) mq.addEventListener('change', place); else mq.addListener(place);
+    place();
+    tabs.forEach(function (t, i) {
+      t.tabIndex = i ? -1 : 0;
+      t.addEventListener('click', function () { pick(t); });
+      t.addEventListener('keydown', function (e) {
+        var d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+        if (d) { e.preventDefault(); pick(tabs[(i + d + tabs.length) % tabs.length], true); }
+      });
+    });
+  })();
 </script>
 <script src="/t.js" defer></script>
 <script src="/pop.js" defer></script>
