@@ -2,6 +2,7 @@ import { Bachs } from '@bachs/sdk';
 import { randomUUID } from 'node:crypto';
 import { sql, ensureTables, json, clean, note } from '../lib/db.js';
 import { PRODUCTS, discount, priceOf } from '../lib/products.js';
+import { goodStart } from '../lib/calbook.js';
 
 const CURRENCY = 'NGN';
 const SITE = 'https://www.kokochidozie.com';
@@ -32,9 +33,9 @@ export async function POST(request) {
   const vid = clean(b.vid, 40);
   try {
     await ensureTables();
-    await sql`INSERT INTO kc_bookings (id, name, email, phone, brand, website, notes, source, campaign, amount, currency, product, code)
+    await sql`INSERT INTO kc_bookings (id, name, email, phone, brand, website, notes, source, campaign, amount, currency, product, code, want_at)
               VALUES (${id}, ${name}, ${email}, ${phone}, ${brand}, ${website || ''}, ${notes},
-                      ${source}, ${clean(b.campaign, 80) || null}, ${PRICE}, ${CURRENCY}, ${kind}, ${deal ? deal.code : null})`;
+                      ${source}, ${clean(b.campaign, 80) || null}, ${PRICE}, ${CURRENCY}, ${kind}, ${deal ? deal.code : null}, ${goodStart(b.start)})`;
     // The form was submitted, so this is no longer an abandoned form.
     await sql`UPDATE kc_leads SET booking_id = ${id}, updated_at = now() WHERE (vid = ${vid || ''} OR lower(email) = lower(${email})) AND booking_id IS NULL`;
     if (vid) {

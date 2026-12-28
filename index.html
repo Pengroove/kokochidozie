@@ -35,8 +35,8 @@ a{color:#2E45F5}a:hover{color:#1B2BB8}
 .hand{font-family:'Caveat',cursive;font-weight:700}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;border:2px solid #17183B;transition:transform 160ms ease,box-shadow 160ms ease;cursor:pointer;font-family:inherit}
 .btn:hover{transform:translateY(-2px)}
-.btn-main{background:#FFD84D;color:#17183B;box-shadow:4px 4px 0 #17183B}
-.btn-main:hover{color:#17183B;box-shadow:6px 6px 0 #17183B}
+.btn-main{background:#2E45F5;color:#FFFFFF;box-shadow:4px 4px 0 #17183B}
+.btn-main:hover{color:#FFFFFF;box-shadow:6px 6px 0 #17183B}
 .btn-ghost{background:#FFFFFF;color:#17183B;box-shadow:4px 4px 0 #17183B}
 .btn-ghost:hover{color:#17183B;box-shadow:6px 6px 0 #17183B}
 .btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #17183B}
@@ -132,15 +132,16 @@ a{color:#2E45F5}a:hover{color:#1B2BB8}
 @keyframes noteIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .belief{position:relative;padding:26px 22px 20px;border:2px solid #17183B;border-radius:6px;font-size:26px;line-height:1.15;transition:transform 200ms ease}
 .belief:hover{transform:rotate(0deg) scale(1.03) !important}
-.tape{position:absolute;top:-12px;left:50%;width:84px;height:24px;margin-left:-42px;background:rgba(255,216,77,.75);transform:rotate(-4deg)}
+.tape{position:absolute;top:-12px;left:50%;width:84px;height:24px;margin-left:-42px;background:rgba(46,69,245,.75);transform:rotate(-4deg)}
 /* consult + picker */
 .stepcircle{width:72px;height:72px;border-radius:50%;border:2px solid #17183B;display:grid;place-items:center;box-shadow:4px 4px 0 #17183B}
 .chip{min-height:48px;padding:10px 18px;border-radius:999px;border:2px solid #17183B;background:#FFFFFF;color:#17183B;font-weight:600;font-size:16px;cursor:pointer;font-family:inherit;transition:background 160ms ease,transform 160ms ease;text-align:left}
 .chip:hover{transform:translateY(-2px)}
 .chip-on{background:#17183B;color:#FFFFFF}
 .answer{animation:noteIn 380ms ease both}
-.foot a{color:#17183B}
-.foot a:hover{color:#2E45F5}
+.foot a{color:#FFFFFF}
+.foot a:hover{color:#DDF56B}
+.foot .btn-ghost{color:#17183B}
 button:focus-visible,a:focus-visible{outline:3px solid #2E45F5;outline-offset:3px}
 @media (max-width:700px){
 .scene{height:210px}
@@ -156,7 +157,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #2E45F5;outline-offset:3p
 </style>
 <style>html{scroll-behavior:smooth}
 /* ---- preview additions ---- */
-.ph{background:#FFF4C2;outline:2px dashed #17183B;outline-offset:2px;border-radius:6px;padding:0 4px}
+.ph{background:#EEF8B8;outline:2px dashed #17183B;outline-offset:2px;border-radius:6px;padding:0 4px}
 .new{display:inline-block;background:#DDF56B;border:2px solid #17183B;border-radius:999px;font:700 12px/1 Figtree,sans-serif;padding:5px 10px;margin-bottom:12px;letter-spacing:.02em}
 /* about */
 .about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:center}
@@ -167,7 +168,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #2E45F5;outline-offset:3p
 .polaroid:hover{transform:rotate(0deg)}
 .polaroid .img{aspect-ratio:4/5;background:repeating-linear-gradient(45deg,#BFE1FF 0 14px,#D6EBFF 14px 28px);display:grid;place-items:center;text-align:center;font-weight:700;color:#17183B;padding:20px}
 .polaroid .cap{position:absolute;left:0;right:0;bottom:12px;text-align:center;font-size:24px;color:#2E45F5}
-.polaroid .tape{position:absolute;top:-14px;left:50%;width:96px;height:26px;margin-left:-48px;background:rgba(255,216,77,.8);transform:rotate(4deg)}
+.polaroid .tape{position:absolute;top:-14px;left:50%;width:96px;height:26px;margin-left:-48px;background:rgba(46,69,245,.8);transform:rotate(4deg)}
 .about p{font-size:18px;color:#3A3C66;margin:0 0 16px;max-width:560px}
 .bignums{display:grid;gap:16px;max-width:380px;width:100%;margin:0 auto;transform:rotate(-2deg)}
 .bignums .stat b{font-size:clamp(56px,7vw,92px)}
@@ -227,7 +228,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #2E45F5;outline-offset:3p
 /* AI x marketing */
 .venn{position:relative;height:clamp(250px,32vw,360px);max-width:720px;margin:10px auto 110px}
 .circle{position:absolute;top:0;width:clamp(240px,32vw,360px);aspect-ratio:1;border-radius:50%;border:2px solid #17183B;display:flex;flex-direction:column;justify-content:center;padding:0 clamp(28px,4vw,46px);transition:transform 1100ms cubic-bezier(.2,.8,.2,1)}
-.circle.mk{left:50%;transform:translateX(-118%);background:#FFD84D;align-items:flex-start}
+.circle.mk{left:50%;transform:translateX(-118%);background:#DDF56B;align-items:flex-start}
 .circle.ai{right:50%;transform:translateX(118%);background:#BFE1FF;align-items:flex-end;text-align:right;mix-blend-mode:multiply}
 .venn.meet .circle.mk{transform:translateX(-80%)}
 .venn.meet .circle.ai{transform:translateX(80%)}
@@ -295,14 +296,14 @@ I grow ecommerce brands <span class="pill" style="background: #DDF56B; border: 2
 <a class="sign" href="#building" style="left: 4%; animation-delay: 0.7s"><span class="sign-card" style="background: #2E45F5; color: #FFFFFF">Pengroove</span><span class="post"></span></a>
 <a class="sign" href="#building" style="left: 25%; animation-delay: 1.1s"><span class="sign-card" style="background: #FFFFFF">First Time Renter Guide</span><span class="post"></span></a>
 <a class="sign" href="#tools" style="left: 50%; animation-delay: 1.5s"><span class="sign-card" style="background: #DDF56B">Tools &amp; guides</span><span class="post"></span></a>
-<a class="sign" href="#work" style="left: 79%; animation-delay: 2.1s"><span class="sign-card" style="background: #FFD84D">Your brand?</span><span class="post"></span></a>
+<a class="sign" href="#work" style="left: 79%; animation-delay: 2.1s"><span class="sign-card" style="background: #DDF56B">Your brand?</span><span class="post"></span></a>
 <div class="road"><div class="lane"></div></div>
 <button class="carbtn" type="button" aria-label="Drive the car again" id="carbtn">
 <svg class="carbody" viewBox="0 0 170 84" aria-hidden="true" style="display: block; width: 100%; overflow: visible">
 <ellipse cx="86" cy="80" rx="74" ry="5" fill="#000000" opacity="0.25"></ellipse>
-<path d="M38 34 L58 8 Q62 4 68 4 H108 Q114 4 118 9 L136 34 Z" fill="#FFD84D" stroke="#17183B" stroke-width="3.5" stroke-linejoin="round"></path>
+<path d="M38 34 L58 8 Q62 4 68 4 H108 Q114 4 118 9 L136 34 Z" fill="#DDF56B" stroke="#17183B" stroke-width="3.5" stroke-linejoin="round"></path>
 <path d="M60 31 L72 14 H92 V31 Z M98 31 V14 H112 L124 31 Z" fill="#BFE1FF" stroke="#17183B" stroke-width="3"></path>
-<rect x="6" y="32" width="158" height="34" rx="15" fill="#FFD84D" stroke="#17183B" stroke-width="3.5"></rect>
+<rect x="6" y="32" width="158" height="34" rx="15" fill="#DDF56B" stroke="#17183B" stroke-width="3.5"></rect>
 <rect x="148" y="40" width="12" height="8" rx="3" fill="#DDF56B" stroke="#17183B" stroke-width="2.5"></rect>
 <path d="M14 48 H156" stroke="#17183B" stroke-width="2" opacity="0.35"></path>
 <g class="wheel"><circle cx="44" cy="66" r="15" fill="#17183B"></circle><circle cx="44" cy="66" r="6" fill="#DDF56B"></circle><rect x="42" y="53" width="4" height="8" fill="#DDF56B"></rect></g>
@@ -321,7 +322,7 @@ I grow ecommerce brands <span class="pill" style="background: #DDF56B; border: 2
 <div class="wrap about">
 <div class="bignums">
 <div class="stat" style="background:#DDF56B"><b>$2M+</b><span>ad spend managed</span></div>
-<div class="stat" style="background:#FFD84D"><b>$6M+</b><span>in sales from those ads</span></div>
+<div class="stat" style="background:#FFFFFF"><b>$6M+</b><span>in sales from those ads</span></div>
 <p class="statnote">Over the last 3 years.</p>
 </div>
 <div>
@@ -370,7 +371,7 @@ I grow ecommerce brands <span class="pill" style="background: #DDF56B; border: 2
 <p class="lede">A paid one-on-one call for brands that want a second pair of eyes before spending more.</p>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 30px">
 <div style="display: flex; flex-direction: column; gap: 14px">
-<div class="stepcircle" style="background: #FFD84D"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#17183B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg></div>
+<div class="stepcircle" style="background: #DDF56B"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#17183B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg></div>
 <h3 style="margin: 0; font-size: 21px">Book a time</h3>
 <p style="margin: 0; color: #3A3C66">Pick a time that works for you and pay online.</p>
 </div>
@@ -412,7 +413,7 @@ I grow ecommerce brands <span class="pill" style="background: #DDF56B; border: 2
 </article>
 
 <article class="case" data-brand="smileys">
-<div class="viz" style="background:#FFF4C2" role="img" aria-label="Smileys made about ₦3 in sales for every ₦1 spent on ads">
+<div class="viz" style="background:#EEF8B8" role="img" aria-label="Smileys made about ₦3 in sales for every ₦1 spent on ads">
 <div class="cap">For every ₦1 spent on ads</div>
 <div class="rows"><div><span>Spent</span><i style="--w:.333"><b>₦1</b></i></div><div><span>Sales</span><i class="in" style="--w:1"><b>About ₦3</b></i></div></div>
 </div>
@@ -437,7 +438,7 @@ I grow ecommerce brands <span class="pill" style="background: #DDF56B; border: 2
 <div style="position: relative; margin: 54px 0 30px">
 <div style="position: absolute; left: 12.5%; right: 12.5%; top: 11px; height: 4px; background: #C9DDF5; border-radius: 4px"></div>
 <div style="position: absolute; left: 12.5%; top: 11px; height: 4px; background: #17183B; border-radius: 4px; transition: width 700ms cubic-bezier(.5,0,.2,1); width: 0%" id="pline"></div>
-<svg class="pcar" viewBox="0 0 60 32" aria-hidden="true" id="pcar" style="left: 12.5%"><rect x="3" y="11" width="54" height="14" rx="7" fill="#FFD84D" stroke="#17183B" stroke-width="2.5"></rect><path d="M14 12 L21 3 H38 L46 12" fill="#FFD84D" stroke="#17183B" stroke-width="2.5"></path><circle cx="16" cy="26" r="5" fill="#17183B"></circle><circle cx="44" cy="26" r="5" fill="#17183B"></circle></svg>
+<svg class="pcar" viewBox="0 0 60 32" aria-hidden="true" id="pcar" style="left: 12.5%"><rect x="3" y="11" width="54" height="14" rx="7" fill="#DDF56B" stroke="#17183B" stroke-width="2.5"></rect><path d="M14 12 L21 3 H38 L46 12" fill="#DDF56B" stroke="#17183B" stroke-width="2.5"></path><circle cx="16" cy="26" r="5" fill="#17183B"></circle><circle cx="44" cy="26" r="5" fill="#17183B"></circle></svg>
 <div style="position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px" id="stops">
 </div>
 </div>
@@ -450,7 +451,7 @@ I grow ecommerce brands <span class="pill" style="background: #DDF56B; border: 2
 <h3 class="serif" style="font-size: clamp(30px,3.4vw,42px); margin: 80px 0 34px; text-align: center">Things I'll <span class="it">argue about</span></h3>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 30px 22px">
 <div class="belief hand" style="background: #DDF56B; transform: rotate(-2deg)"><span class="tape"></span>A cheaper ad won't fix a website people don't trust.</div>
-<div class="belief hand" style="background: #FFD84D; transform: rotate(1.5deg)"><span class="tape" style="background: rgba(221,245,107,.85)"></span>If you can't tell where a sale came from, you can't scale it.</div>
+<div class="belief hand" style="background: #2E45F5; color: #FFFFFF; transform: rotate(1.5deg)"><span class="tape" style="background: rgba(221,245,107,.85)"></span>If you can't tell where a sale came from, you can't scale it.</div>
 <div class="belief hand" style="background: #BFE1FF; transform: rotate(-1deg)"><span class="tape"></span>The second order is where the profit is.</div>
 <div class="belief hand" style="background: #FFFFFF; transform: rotate(2deg)"><span class="tape" style="background: rgba(46,69,245,.6)"></span>SEO is the traffic you don't pay for every month.</div>
 </div>
@@ -467,7 +468,7 @@ I grow ecommerce brands <span class="pill" style="background: #DDF56B; border: 2
 <div class="mid">Where I spend my time</div>
 </div>
 <div class="aicards">
-<article class="aicard"><div class="ic" style="background:#FFD84D"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#17183B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h6"/><path d="M17 15l3 3-3 3"/></svg></div>
+<article class="aicard"><div class="ic" style="background:#DDF56B"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#17183B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h6"/><path d="M17 15l3 3-3 3"/></svg></div>
 <h3>A content engine</h3><p>I'm building an AI agent that plans and drafts content. One topic a day becomes six posts, and I approve every one before it goes out.</p></article>
 <article class="aicard"><div class="ic" style="background:#BFE1FF"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#17183B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></div>
 <h3>Showing up in AI search</h3><p>More people now ask ChatGPT and Perplexity what to buy. I help brands give those tools a clear reason to mention them.</p><a href="https://www.pengroove.com">Read the free guide →</a></article>
@@ -502,7 +503,7 @@ I grow ecommerce brands <span class="pill" style="background: #DDF56B; border: 2
 <p class="lede">The stuff I use every week, from running ads to sending emails to making the content.</p>
 </div>
 <div class="trow"><span class="tlab" style="background:#2E45F5;color:#FFFFFF">Ads and data</span><div class="tvp"><div class="ttr"><span class="tt"><span class="ic" style="background:#BFE1FF" aria-hidden="true">M</span>Meta Ads Manager</span><span class="tt"><span class="ic" style="background:#BFE1FF" aria-hidden="true">T</span>TikTok Ads</span><span class="tt"><span class="ic" style="background:#BFE1FF" aria-hidden="true">G</span>Google Ads</span><span class="tt"><span class="ic" style="background:#BFE1FF" aria-hidden="true">G</span>Google Analytics</span><span class="tt"><span class="ic" style="background:#BFE1FF" aria-hidden="true">S</span>Search Console</span><span class="tt"><span class="ic" style="background:#BFE1FF" aria-hidden="true">M</span>Motion</span><span class="tt"><span class="ic" style="background:#BFE1FF" aria-hidden="true">T</span>Triple Whale</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#BFE1FF" aria-hidden="true">M</span>Meta Ads Manager</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#BFE1FF" aria-hidden="true">T</span>TikTok Ads</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#BFE1FF" aria-hidden="true">G</span>Google Ads</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#BFE1FF" aria-hidden="true">G</span>Google Analytics</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#BFE1FF" aria-hidden="true">S</span>Search Console</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#BFE1FF" aria-hidden="true">M</span>Motion</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#BFE1FF" aria-hidden="true">T</span>Triple Whale</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#BFE1FF" aria-hidden="true">M</span>Meta Ads Manager</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#BFE1FF" aria-hidden="true">T</span>TikTok Ads</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#BFE1FF" aria-hidden="true">G</span>Google Ads</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#BFE1FF" aria-hidden="true">G</span>Google Analytics</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#BFE1FF" aria-hidden="true">S</span>Search Console</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#BFE1FF" aria-hidden="true">M</span>Motion</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#BFE1FF" aria-hidden="true">T</span>Triple Whale</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#BFE1FF" aria-hidden="true">M</span>Meta Ads Manager</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#BFE1FF" aria-hidden="true">T</span>TikTok Ads</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#BFE1FF" aria-hidden="true">G</span>Google Ads</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#BFE1FF" aria-hidden="true">G</span>Google Analytics</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#BFE1FF" aria-hidden="true">S</span>Search Console</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#BFE1FF" aria-hidden="true">M</span>Motion</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#BFE1FF" aria-hidden="true">T</span>Triple Whale</span></div></div></div>
-<div class="trow"><span class="tlab" style="background:#FFD84D">Email and store</span><div class="tvp"><div class="ttr rev"><span class="tt"><span class="ic" style="background:#FFF4C2" aria-hidden="true">K</span>Klaviyo</span><span class="tt"><span class="ic" style="background:#FFF4C2" aria-hidden="true">B</span>Brevo</span><span class="tt"><span class="ic" style="background:#FFF4C2" aria-hidden="true">M</span>Mailchimp</span><span class="tt"><span class="ic" style="background:#FFF4C2" aria-hidden="true">S</span>Shopify</span><span class="tt"><span class="ic" style="background:#FFF4C2" aria-hidden="true">W</span>WooCommerce</span><span class="tt"><span class="ic" style="background:#FFF4C2" aria-hidden="true">B</span>Bachs</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#FFF4C2" aria-hidden="true">K</span>Klaviyo</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#FFF4C2" aria-hidden="true">B</span>Brevo</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#FFF4C2" aria-hidden="true">M</span>Mailchimp</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#FFF4C2" aria-hidden="true">S</span>Shopify</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#FFF4C2" aria-hidden="true">W</span>WooCommerce</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#FFF4C2" aria-hidden="true">B</span>Bachs</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#FFF4C2" aria-hidden="true">K</span>Klaviyo</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#FFF4C2" aria-hidden="true">B</span>Brevo</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#FFF4C2" aria-hidden="true">M</span>Mailchimp</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#FFF4C2" aria-hidden="true">S</span>Shopify</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#FFF4C2" aria-hidden="true">W</span>WooCommerce</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#FFF4C2" aria-hidden="true">B</span>Bachs</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#FFF4C2" aria-hidden="true">K</span>Klaviyo</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#FFF4C2" aria-hidden="true">B</span>Brevo</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#FFF4C2" aria-hidden="true">M</span>Mailchimp</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#FFF4C2" aria-hidden="true">S</span>Shopify</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#FFF4C2" aria-hidden="true">W</span>WooCommerce</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#FFF4C2" aria-hidden="true">B</span>Bachs</span></div></div></div>
+<div class="trow"><span class="tlab" style="background:#DDF56B">Email and store</span><div class="tvp"><div class="ttr rev"><span class="tt"><span class="ic" style="background:#EEF8B8" aria-hidden="true">K</span>Klaviyo</span><span class="tt"><span class="ic" style="background:#EEF8B8" aria-hidden="true">B</span>Brevo</span><span class="tt"><span class="ic" style="background:#EEF8B8" aria-hidden="true">M</span>Mailchimp</span><span class="tt"><span class="ic" style="background:#EEF8B8" aria-hidden="true">S</span>Shopify</span><span class="tt"><span class="ic" style="background:#EEF8B8" aria-hidden="true">W</span>WooCommerce</span><span class="tt"><span class="ic" style="background:#EEF8B8" aria-hidden="true">B</span>Bachs</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#EEF8B8" aria-hidden="true">K</span>Klaviyo</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#EEF8B8" aria-hidden="true">B</span>Brevo</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#EEF8B8" aria-hidden="true">M</span>Mailchimp</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#EEF8B8" aria-hidden="true">S</span>Shopify</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#EEF8B8" aria-hidden="true">W</span>WooCommerce</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#EEF8B8" aria-hidden="true">B</span>Bachs</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#EEF8B8" aria-hidden="true">K</span>Klaviyo</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#EEF8B8" aria-hidden="true">B</span>Brevo</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#EEF8B8" aria-hidden="true">M</span>Mailchimp</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#EEF8B8" aria-hidden="true">S</span>Shopify</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#EEF8B8" aria-hidden="true">W</span>WooCommerce</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#EEF8B8" aria-hidden="true">B</span>Bachs</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#EEF8B8" aria-hidden="true">K</span>Klaviyo</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#EEF8B8" aria-hidden="true">B</span>Brevo</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#EEF8B8" aria-hidden="true">M</span>Mailchimp</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#EEF8B8" aria-hidden="true">S</span>Shopify</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#EEF8B8" aria-hidden="true">W</span>WooCommerce</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#EEF8B8" aria-hidden="true">B</span>Bachs</span></div></div></div>
 <div class="trow"><span class="tlab" style="background:#DDF56B">Content and AI</span><div class="tvp"><div class="ttr"><span class="tt"><span class="ic" style="background:#EEF8B8" aria-hidden="true">C</span>Claude</span><span class="tt"><span class="ic" style="background:#EEF8B8" aria-hidden="true">C</span>ChatGPT</span><span class="tt"><span class="ic" style="background:#EEF8B8" aria-hidden="true">C</span>Canva</span><span class="tt"><span class="ic" style="background:#EEF8B8" aria-hidden="true">F</span>Figma</span><span class="tt"><span class="ic" style="background:#EEF8B8" aria-hidden="true">C</span>CapCut</span><span class="tt"><span class="ic" style="background:#EEF8B8" aria-hidden="true">N</span>Notion</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#EEF8B8" aria-hidden="true">C</span>Claude</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#EEF8B8" aria-hidden="true">C</span>ChatGPT</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#EEF8B8" aria-hidden="true">C</span>Canva</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#EEF8B8" aria-hidden="true">F</span>Figma</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#EEF8B8" aria-hidden="true">C</span>CapCut</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#EEF8B8" aria-hidden="true">N</span>Notion</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#EEF8B8" aria-hidden="true">C</span>Claude</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#EEF8B8" aria-hidden="true">C</span>ChatGPT</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#EEF8B8" aria-hidden="true">C</span>Canva</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#EEF8B8" aria-hidden="true">F</span>Figma</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#EEF8B8" aria-hidden="true">C</span>CapCut</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#EEF8B8" aria-hidden="true">N</span>Notion</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#EEF8B8" aria-hidden="true">C</span>Claude</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#EEF8B8" aria-hidden="true">C</span>ChatGPT</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#EEF8B8" aria-hidden="true">C</span>Canva</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#EEF8B8" aria-hidden="true">F</span>Figma</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#EEF8B8" aria-hidden="true">C</span>CapCut</span><span class="tt" aria-hidden="true"><span class="ic" style="background:#EEF8B8" aria-hidden="true">N</span>Notion</span></div></div></div>
 </section>
 
@@ -520,19 +521,19 @@ I grow ecommerce brands <span class="pill" style="background: #DDF56B; border: 2
 <span class="hand" style="font-size: 26px; color: #2E45F5; display: block; transform: rotate(-2deg); margin-bottom: 4px">tap a card</span>
 <h2 class="serif h2">Outside the <span class="it">work</span></h2>
 <p class="lede">A few things about me that have nothing to do with marketing.</p>
-<div class="flips"><button type="button" class="flip" aria-pressed="false"><span class="in"><span class="f" style="background:#DDF56B"><span class="q">Food I'll never say no to</span><span class="hint">Tap to flip</span></span><span class="b"><span class="a">Pasta</span><span class="hint">Tap to flip back</span></span></span></button><button type="button" class="flip" aria-pressed="false"><span class="in"><span class="f" style="background:#FFD84D"><span class="q">On repeat right now</span><span class="hint">Tap to flip</span></span><span class="b"><span class="a">Rema and Wizkid</span><span class="hint">Tap to flip back</span></span></span></button><button type="button" class="flip" aria-pressed="false"><span class="in"><span class="f" style="background:#BFE1FF"><span class="q">How I switch off</span><span class="hint">Tap to flip</span></span><span class="b"><span class="a">TikTok</span><span class="hint">Tap to flip back</span></span></span></button><button type="button" class="flip" aria-pressed="false"><span class="in"><span class="f" style="background:#FFFFFF"><span class="q">A place I'd move to tomorrow</span><span class="hint">Tap to flip</span></span><span class="b"><span class="a">Greece</span><span class="hint">Tap to flip back</span></span></span></button></div>
+<div class="flips"><button type="button" class="flip" aria-pressed="false"><span class="in"><span class="f" style="background:#DDF56B"><span class="q">Food I'll never say no to</span><span class="hint">Tap to flip</span></span><span class="b"><span class="a">Pasta</span><span class="hint">Tap to flip back</span></span></span></button><button type="button" class="flip" aria-pressed="false"><span class="in"><span class="f" style="background:#EEF8B8"><span class="q">On repeat right now</span><span class="hint">Tap to flip</span></span><span class="b"><span class="a">Rema and Wizkid</span><span class="hint">Tap to flip back</span></span></span></button><button type="button" class="flip" aria-pressed="false"><span class="in"><span class="f" style="background:#BFE1FF"><span class="q">How I switch off</span><span class="hint">Tap to flip</span></span><span class="b"><span class="a">TikTok</span><span class="hint">Tap to flip back</span></span></span></button><button type="button" class="flip" aria-pressed="false"><span class="in"><span class="f" style="background:#FFFFFF"><span class="q">A place I'd move to tomorrow</span><span class="hint">Tap to flip</span></span><span class="b"><span class="a">Greece</span><span class="hint">Tap to flip back</span></span></span></button></div>
 </div>
 </section>
 
 
-<footer class="foot" style="background: #FFD84D; color: #17183B; padding: clamp(56px,8vw,96px) 0 28px; border-top: 2px solid #17183B">
+<footer class="foot" style="background: #17183B; color: #FFFFFF; padding: clamp(56px,8vw,96px) 0 28px; border-top: 2px solid #17183B">
 <div class="wrap">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px">
 <h2 class="serif" style="font-size: clamp(40px,6vw,76px); line-height: 1; margin: 0; max-width: 680px">Want to talk about <span class="it">your brand?</span></h2>
 <a class="btn btn-ghost" href="/letstalk">Book a consultation</a>
 </div>
-<div class="serif it wordmark" style="font-size: clamp(64px,15vw,230px); line-height: 0.9; margin: clamp(40px,6vw,80px) 0 26px; white-space: nowrap; letter-spacing: -0.03em; color: #17183B">koko chidozie.</div>
-<div style="display: flex; flex-wrap: wrap; gap: 14px 28px; justify-content: space-between; font-size: 15px; border-top: 2px solid #17183B; padding-top: 20px">
+<div class="serif it wordmark" style="font-size: clamp(64px,15vw,230px); line-height: 0.9; margin: clamp(40px,6vw,80px) 0 26px; white-space: nowrap; letter-spacing: -0.03em; color: #FFFFFF">koko chidozie.</div>
+<div style="display: flex; flex-wrap: wrap; gap: 14px 28px; justify-content: space-between; font-size: 15px; border-top: 2px solid rgba(255,255,255,.3); padding-top: 20px">
 <div style="display: flex; flex-wrap: wrap; gap: 20px">
 <a href="/thoughts" data-thoughts hidden>Thoughts</a>
 <a href="https://x.com/kokochidozie">X · @kokochidozie</a>
@@ -581,7 +582,7 @@ $("pcar").style.left = (12.5 + i * 25) + "%";
 $("pline").style.width = (i * 25) + "%";
 [].forEach.call($("stops").children, function (b, j) {
 b.setAttribute("aria-pressed", j === i ? "true" : "false");
-b.firstChild.style.background = j <= i ? "#FFD84D" : "#FFFFFF";
+b.firstChild.style.background = j <= i ? "#DDF56B" : "#FFFFFF";
 });
 if (anim) replay($("note"), "note");
 }

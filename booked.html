@@ -20,7 +20,7 @@ body{margin:0;min-height:100vh;background:#BFE1FF;color:#17183B;font:17px/1.55 F
 .it{font-style:italic}
 h1{font-size:clamp(40px,7vw,58px);line-height:1.02;margin:12px 0 10px}
 p{color:#3A3C66;margin:0 0 22px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:999px;border:2px solid #17183B;background:#FFD84D;color:#17183B;font-weight:800;text-decoration:none;box-shadow:4px 4px 0 #17183B}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:999px;border:2px solid #17183B;background:#2E45F5;color:#FFFFFF;font-weight:800;text-decoration:none;box-shadow:4px 4px 0 #17183B}
 .btn:hover{transform:translateY(-2px)}
 .ghost{background:#FFFFFF;box-shadow:none;margin-top:12px}
 .spin{width:44px;height:44px;border-radius:50%;border:4px solid #BFE1FF;border-top-color:#2E45F5;margin:6px auto 0;animation:s 900ms linear infinite}
@@ -43,7 +43,7 @@ p{color:#3A3C66;margin:0 0 22px}
 <div id="paid" class="hidden">
 <div class="tick" aria-hidden="true"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#17183B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></div>
 <h1 class="serif">You're <span class="it">booked</span><span id="who"></span></h1>
-<p>Payment received. Now pick the time that works for you. Bachs will email your receipt.</p>
+<p id="paidtxt">Payment received. Now pick the time that works for you. Bachs will email your receipt.</p>
 <a class="btn" id="cal" href="https://cal.com/kokochidozie/1hourconsultation">Pick your time</a>
 <p class="small" id="aftertxt">After you pick a time, I'll look through your brand before the call.</p>
 </div>
@@ -75,6 +75,19 @@ p{color:#3A3C66;margin:0 0 22px}
         if (j.email) u.searchParams.set('email', j.email);
         u.searchParams.set('notes', 'Booking ref ' + ref);
         $('cal').href = u.toString();
+        const fmtL = (t) => new Intl.DateTimeFormat('en-GB', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Africa/Lagos' }).format(new Date(t));
+        if (j.call_at) {
+          // The time they picked before paying is booked on Cal.com already.
+          $('paidtxt').innerHTML = 'Payment received. Your call is set for <b>' + fmtL(j.call_at) + '</b> (Lagos time). The calendar invite and call link are on their way to your email.';
+          $('cal').classList.add('hidden');
+          $('aftertxt').textContent = chat ? 'Bachs will email your receipt.' : "I'll look through your brand before the call. Bachs will email your receipt.";
+        } else if (j.want_at && tries < 4) { timer = setTimeout(check, 2500); return; }
+        else if (j.want_at) {
+          // Booking the picked time didn't go through (it may have just been taken): let them pick again.
+          $('paidtxt').textContent = "Payment received. That time couldn't be held, so please pick a time below. Bachs will email your receipt.";
+          const w = new Date(j.want_at), dk = new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Lagos' }).format(w);
+          u.searchParams.set('month', dk.slice(0, 7)); u.searchParams.set('date', dk); $('cal').href = u.toString();
+        }
         view('paid'); if (window.kcStage) window.kcStage('booked'); return;
       }
     } catch (e) {}
