@@ -216,8 +216,15 @@ button:focus-visible,a:focus-visible{outline:3px solid #2E45F5;outline-offset:3p
 .wdid p{margin:0;font-size:16px;line-height:1.5;color:#3A3C66}
 @media (prefers-reduced-motion:no-preference){.wpanel.in>*{animation:wIn 420ms cubic-bezier(.2,.7,.2,1) both}.wpanel.in>*:nth-child(2){animation-delay:60ms}.wpanel.in>*:nth-child(3){animation-delay:120ms}.wpanel.in>*:nth-child(4){animation-delay:180ms}}
 @keyframes wIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-@media (max-width:820px){.wshow{display:none}}
-@media (min-width:821px){.cases-m{display:none}}
+.cases-m{display:none}
+#selected .after{margin-top:28px}
+@media (max-width:820px){.wshow{grid-template-columns:1fr;gap:0}
+.wpanels{display:none}
+.wnames button{font-size:clamp(28px,8vw,36px);padding:16px 4px}
+.wnames button[aria-selected=true]{padding-left:10px}
+.wnames button[aria-selected=true] .warr{transform:rotate(90deg)}
+.wnames .wpanel{height:auto;min-height:0;margin:2px 0 18px;box-shadow:4px 4px 0 #17183B;border-radius:20px}
+.wlead b{font-size:clamp(60px,17vw,96px)}.wlead.long b{font-size:clamp(40px,11.5vw,64px)}}
 .wpanel.white{background:#FFFFFF}
 /* work: one case per brand, results first */
 .case{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4.5vw,64px);align-items:center;margin:0 0 clamp(52px,8vw,96px)}
