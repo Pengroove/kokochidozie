@@ -33,9 +33,9 @@ export async function GET(request) {
 <p style="margin:0 0 14px">You said: <strong>${valid ? esc(REASONS[reason]) : 'something else'}</strong>.</p>
 <label for="n" style="display:block;font-weight:700;font-size:15px;margin:0 0 6px">Anything you'd like to add? (optional)</label>
 <textarea id="n" maxlength="500" style="width:100%;box-sizing:border-box;min-height:90px;font:inherit;font-size:16px;border:2px solid #17183B;border-radius:12px;padding:10px 12px;margin:0 0 12px"></textarea>
-<button id="s" style="font:inherit;font-weight:800;border:2px solid #17183B;border-radius:999px;background:#2E45F5;color:#FFFFFF;padding:10px 20px;cursor:pointer;box-shadow:3px 3px 0 #17183B">Send</button>
+<button id="s" style="font:inherit;font-weight:800;border:2px solid #17183B;border-radius:999px;background:#17183B;color:#FFFFFF;padding:10px 20px;cursor:pointer;box-shadow:3px 3px 0 #17183B">Send</button>
 <p id="ok" style="display:none;margin:12px 0 0;font-weight:700">Got it. I'll read this myself.</p>
-<p style="margin:18px 0 0;font-size:15px">Still keen? <a href="${back}" style="color:#2E45F5">Finish booking</a></p>
+<p style="margin:18px 0 0;font-size:15px">Still keen? <a href="${back}" style="color:#17183B">Finish booking</a></p>
 </main>
 <script>
 var body = ${JSON.stringify({ kind, ref, reason, via: 'email' })};
