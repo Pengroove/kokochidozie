@@ -1,0 +1,17 @@
+name: Timed jobs
+# Vercel's free plan only runs scheduled jobs once a day, so GitHub calls them instead.
+# Add the same CRON_SECRET value as in Vercel to this repo's Actions secrets (if Vercel has one).
+on:
+  schedule:
+    - cron: '*/5 * * * *'   # follow-ups for people who left the booking or payment page
+  workflow_dispatch:
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Every 5 minutes
+        run: curl -fsS -m 90 -H "Authorization: Bearer ${{ secrets.CRON_SECRET }}" https://www.kokochidozie.com/api/cron-quick
+      - name: Every hour
+        if: github.event_name == 'workflow_dispatch' || startsWith(github.event.schedule, '*/5') && (github.run_number % 12 == 0)
+        run: curl -fsS -m 90 -H "Authorization: Bearer ${{ secrets.CRON_SECRET }}" https://www.kokochidozie.com/api/cron
