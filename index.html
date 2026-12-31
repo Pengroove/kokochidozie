@@ -35,10 +35,10 @@ a{color:#2E45F5}a:hover{color:#1B2BB8}
 .hand{font-family:'Caveat',cursive;font-weight:700}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;border:2px solid #17183B;transition:transform 160ms ease,box-shadow 160ms ease;cursor:pointer;font-family:inherit}
 .btn:hover{transform:translateY(-2px)}
-.btn-main{background:#0E3A66;color:#FFFFFF;border-color:#0E3A66;}
+.btn-main{background:#17183B;color:#FFFFFF;border-color:#17183B;}
 .btn-main:hover{color:#FFFFFF;}
-.btn-ghost{background:#FFFFFF;color:#0E3A66;border-color:#0E3A66;box-shadow:4px 4px 0 #0E3A66}
-.btn-ghost:hover{color:#0E3A66;box-shadow:6px 6px 0 #0E3A66}
+.btn-ghost{background:#FFFFFF;color:#17183B;border-color:#17183B;box-shadow:4px 4px 0 #17183B}
+.btn-ghost:hover{color:#17183B;box-shadow:6px 6px 0 #17183B}
 .btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #17183B}
 .navlink{display:inline-flex;align-items:center;min-height:44px;color:#17183B;background:#DDF56B;text-decoration:none;font-weight:700;padding:0 18px;border-radius:999px;border:2px solid #17183B;font-size:15px;transition:transform 160ms ease,box-shadow 160ms ease}
 .navlink:hover{color:#FFFFFF;transform:translateY(-2px);}
@@ -141,7 +141,7 @@ a{color:#2E45F5}a:hover{color:#1B2BB8}
 .answer{animation:noteIn 380ms ease both}
 .foot a{color:#FFFFFF}
 .foot a:hover{color:#DDF56B}
-.foot .btn-ghost{color:#0E3A66}
+.foot .btn-ghost{color:#17183B}
 button:focus-visible,a:focus-visible{outline:3px solid #2E45F5;outline-offset:3px}
 @media (max-width:700px){
 .scene{height:210px}
@@ -166,14 +166,16 @@ button:focus-visible,a:focus-visible{outline:3px solid #2E45F5;outline-offset:3p
 }
 /* hero buttons, Pengroove style: two solid pills, same size, no hard shadow */
 @media (min-width:561px){.herocta{gap:16px!important}}
-.herocta .btn{box-shadow:none!important;border:2px solid #0E3A66;min-width:0;min-height:62px;padding:0 34px;font-weight:500;font-size:17px;text-transform:uppercase;letter-spacing:.01em}
+.herocta .btn{box-shadow:none!important;border:2px solid #17183B;min-width:0;min-height:62px;padding:0 34px;font-weight:500;font-size:17px;text-transform:uppercase;letter-spacing:.01em}
 .herocta .btn:hover{transform:translateY(-1px);box-shadow:none!important}
-.herocta .btn-main{background:#0E3A66;color:#FFFFFF}
+.herocta .btn-main{background:#17183B;color:#FFFFFF}
 .herocta .btn-main:hover{color:#FFFFFF}
-.herocta .btn-ghost{background:#FFFFFF;color:#0E3A66;border-color:#0E3A66}
-.herocta .btn-ghost:hover{color:#0E3A66}
+.herocta .btn-ghost{background:#FFFFFF;color:#17183B;border-color:#17183B}
+.herocta .btn-ghost:hover{color:#17183B}
 .hdrcta{box-shadow:none!important}
 .navlink{box-shadow:none!important}.navlink:hover{transform:translateY(-1px)}
+.tlink{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:#17183B;font-weight:700;font-size:17px;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}.tlink:hover{text-decoration-thickness:3px}.tlink span{display:inline-block;text-decoration:none;transition:transform 160ms ease}.tlink:hover span{transform:translateX(3px)}
+.herocta{align-items:center}@media (max-width:560px){.herocta .tlink{flex:none;font-size:15px}}
 </style>
 <style>html{scroll-behavior:smooth}
 /* ---- preview additions ---- */
@@ -355,7 +357,7 @@ I grow ecommerce brands <span class="pill" style="background: #DDF56B; border: 2
 <p style="font-size: clamp(17px,1.6vw,20px); max-width: 600px; margin: 26px auto 30px; color: #3A3C66">I've spent years helping ecommerce brands grow with ads, email and SEO. This is where I share what I'm building, how I think, and how to work with me.</p>
 <div class="herocta" style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: center">
 <a class="btn btn-main" href="/letstalk">Book a consultation</a>
-<a class="btn btn-ghost" href="#building">See what I'm building</a>
+<a class="tlink" href="#building">See what I'm building <span aria-hidden="true">→</span></a>
 </div>
 </div>
 <div class="scene run-a" id="scene" style="margin-top: clamp(30px,5vw,60px)">
@@ -388,8 +390,8 @@ I grow ecommerce brands <span class="pill" style="background: #DDF56B; border: 2
 <section id="about" class="sec" style="background: #BFE1FF">
 <div class="wrap about">
 <div class="bignums">
-<div class="stat" style="background:#2E45F5;color:#FFFFFF"><b>$1M+</b><span>ad spend managed</span></div>
-<div class="stat" style="background:#FFFFFF"><b>$3M+</b><span>in sales from those ads</span></div>
+<div class="stat" style="background:#17183B;color:#FFFFFF"><b>$1M+</b><span>ad spend managed</span></div>
+<div class="stat" style="background:#E3E5F2"><b>$3M+</b><span>in sales from those ads</span></div>
 <p class="statnote">Over the last 3 years.</p>
 </div>
 <div>
@@ -460,17 +462,17 @@ I grow ecommerce brands <span class="pill" style="background: #DDF56B; border: 2
 <h2 class="serif h2">What I'm <span class="it">building</span></h2>
 <p class="lede">A mix of businesses, products and small tools. Most of the tools started as questions clients kept asking me.</p>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 44px 28px; margin-top: 30px">
-<div class="tabcard" style="background: #2E45F5; color: #FFFFFF">
+<div class="tabcard" style="background: #17183B; color: #FFFFFF">
 <span class="tab" style="color: #17183B">Agency · running</span>
 <h3 class="serif" style="font-size: clamp(38px,4vw,54px); margin: 10px 0 10px; line-height: 1">Pengroove</h3>
 <p style="margin: 0 0 24px; font-size: 18px; max-width: 440px">My agency. We run ads, email and SEO for ecommerce, fashion and lifestyle brands, and build the creative systems behind them.</p>
-<a class="btn" href="https://www.pengroove.com" style="background: #DDF56B; color: #17183B">Visit Pengroove</a>
+<a class="tlink" href="https://www.pengroove.com" style="color: #FFFFFF">Visit Pengroove <span aria-hidden="true">→</span></a>
 </div>
-<div class="tabcard" style="background: #BFE1FF">
+<div class="tabcard" style="background: #E3E5F2">
 <span class="tab">Live</span>
 <h3 class="serif" style="font-size: clamp(38px,4vw,54px); margin: 10px 0 10px; line-height: 1">First Time Renter Guide</h3>
 <p style="margin: 0 0 24px; font-size: 18px; max-width: 440px">For people renting their first apartment, so they know what to check before they pay.</p>
-<a class="btn" href="https://www.firsttimerenter.online/" style="background: #FFFFFF; color: #17183B">Visit the guide</a>
+<a class="tlink" href="https://www.firsttimerenter.online/">Visit the guide <span aria-hidden="true">→</span></a>
 </div>
 </div>
 <div id="tools" style="margin-top: 56px">

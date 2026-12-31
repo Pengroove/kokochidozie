@@ -22,7 +22,7 @@
     '.kp input{width:100%;box-sizing:border-box;height:46px;border:2px solid #17183B;border-radius:12px;padding:0 12px;font:16px Figtree,system-ui,sans-serif;color:#17183B;margin:0 0 6px}' +
     '.kp .er{font-size:13px;color:#C0262D;min-height:18px;margin:0 0 6px}' +
     '.kp .row{display:flex;align-items:center;gap:14px}' +
-    '.kp .go{background:#0E3A66;color:#FFFFFF;border:2px solid #0E3A66;border-radius:999px;padding:10px 20px;font:800 15px Figtree,system-ui,sans-serif;cursor:pointer;}' +
+    '.kp .go{background:#17183B;color:#FFFFFF;border:2px solid #17183B;border-radius:999px;padding:10px 20px;font:800 15px Figtree,system-ui,sans-serif;cursor:pointer;}' +
     '.kp .sk{border:0;background:none;font:14px Figtree,system-ui,sans-serif;color:#3B3D66;text-decoration:underline;cursor:pointer;padding:6px 0}' +
     '.kp .st{display:none}.kp .st.on{display:block;animation:kpin .35s ease}' +
     '@keyframes kpin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}' +

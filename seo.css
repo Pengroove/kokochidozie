@@ -20,7 +20,7 @@ input,select{width:100%;min-width:0;font:inherit;font-size:16px;color:#17183B;bo
 input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #2E45F5;outline-offset:2px}
 .bad input{border-color:#B3261E}
 .err{background:#FFE1E1;border:2px solid #B3261E;color:#7A1A14;border-radius:12px;padding:10px 14px;margin:0 0 16px;font-size:15px}
-.go{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;padding:8px 22px;border:2px solid #0E3A66;border-radius:999px;background:#0E3A66;color:#FFFFFF;font:inherit;font-weight:800;font-size:18px;line-height:1.2;text-align:center;text-decoration:none;cursor:pointer;}
+.go{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;padding:8px 22px;border:2px solid #17183B;border-radius:999px;background:#17183B;color:#FFFFFF;font:inherit;font-weight:800;font-size:18px;line-height:1.2;text-align:center;text-decoration:none;cursor:pointer;}
 .go:disabled{opacity:.6;cursor:wait}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:6px 16px;border:2px solid #17183B;border-radius:999px;background:#fff;color:#17183B;font:inherit;font-size:15px;font-weight:700;cursor:pointer;text-decoration:none}
 .btn[aria-pressed=true]{background:#17183B;color:#fff}
