@@ -176,6 +176,16 @@ button:focus-visible,a:focus-visible{outline:3px solid #2E45F5;outline-offset:3p
 .navlink{box-shadow:none!important}.navlink:hover{transform:translateY(-1px)}
 .tlink{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:#17183B;font-weight:700;font-size:17px;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}.tlink:hover{text-decoration-thickness:3px}.tlink span{display:inline-block;text-decoration:none;transition:transform 160ms ease}.tlink:hover span{transform:translateX(3px)}
 .herocta{align-items:center}@media (max-width:560px){.herocta .tlink{flex:none;font-size:15px}}
+/* hero + header buttons: panel style */
+.herocta{gap:14px!important;align-items:center}
+.herocta .btn{min-height:50px!important;padding:0 24px!important;font-size:16px!important;font-weight:700!important;text-transform:none!important;letter-spacing:0!important;border:2px solid #17183B!important;border-radius:14px!important;color:#17183B!important;box-shadow:3px 3px 0 #17183B!important;flex:none!important;white-space:nowrap}
+.herocta .btn-main{background:#EEF5FF!important}
+.herocta .btn-ghost{background:#E3E5F2!important}
+.herocta .btn:hover{transform:translate(-1px,-1px)!important;box-shadow:4px 4px 0 #17183B!important}
+.herocta .btn:active{transform:translate(2px,2px)!important;box-shadow:1px 1px 0 #17183B!important}
+.btn.hdrcta{background:#EEF5FF!important;color:#17183B!important;border:2px solid #17183B!important;border-radius:14px!important;min-height:42px!important;padding:0 16px!important;font-size:15px!important;box-shadow:3px 3px 0 #17183B!important}
+.btn.hdrcta:hover{color:#17183B!important;transform:translate(-1px,-1px)}
+@media (max-width:560px){.herocta{flex-wrap:nowrap!important;gap:10px!important}.herocta .btn{flex:1 1 0!important;min-width:0;min-height:46px!important;padding:0 10px!important;font-size:clamp(13px,3.7vw,15px)!important}.btn.hdrcta{min-height:40px!important;font-size:14px!important;padding:0 14px!important}}
 </style>
 <style>html{scroll-behavior:smooth}
 /* ---- preview additions ---- */
@@ -325,6 +335,11 @@ button:focus-visible,a:focus-visible{outline:3px solid #2E45F5;outline-offset:3p
 .thlist{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:28px 32px;margin:0 0 30px}
 .thlist a{display:block;color:#17183B;text-decoration:none}.thlist a:hover h3{color:#2E45F5}
 .thlist time{display:block;font-size:14px;font-weight:700;color:#5A5C80;margin-bottom:4px}.thlist h3{margin:0 0 6px;overflow-wrap:anywhere}.thlist p{margin:0;color:#3A3C66}
+.navlink{background:transparent!important;border:0!important;box-shadow:none!important;padding:0 10px!important;color:#17183B!important;font-weight:600!important;text-decoration:none}
+.navlink:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px;transform:none!important}
+.toprow .open{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+.toprow .sticker{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
+.toprow{gap:18px!important;align-items:center}
 </style>
 <link rel="stylesheet" href="/type.css">
 </head>
@@ -357,7 +372,7 @@ I grow ecommerce brands <span class="pill" style="background: #DDF56B; border: 2
 <p style="font-size: clamp(17px,1.6vw,20px); max-width: 600px; margin: 26px auto 30px; color: #3A3C66">I've spent years helping ecommerce brands grow with ads, email and SEO. This is where I share what I'm building, how I think, and how to work with me.</p>
 <div class="herocta" style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: center">
 <a class="btn btn-main" href="/letstalk">Book a consultation</a>
-<a class="tlink" href="#building">See what I'm building <span aria-hidden="true">→</span></a>
+<a class="btn btn-ghost" href="#building">See what I'm building</a>
 </div>
 </div>
 <div class="scene run-a" id="scene" style="margin-top: clamp(30px,5vw,60px)">
